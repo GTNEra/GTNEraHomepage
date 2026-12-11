@@ -95,9 +95,9 @@
         font: inherit;
       }
     }
-    .gtn-intro { max-width: 62rem; margin: clamp(2rem,6vw,5rem) auto; padding: 0 1.5rem; display:grid; grid-template-columns: 9rem minmax(0,1fr); align-items:center; gap:clamp(1.5rem,4vw,3rem); }
-    .gtn-emblem { width:100%; height:auto; }
-    #gtn-title { color:#1e344d; font-weight:750; font-size:clamp(2.4rem,5vw,4rem); line-height:1.05; letter-spacing:-.04em; margin-bottom:.65rem; }
+    .gtn-intro { max-width: 62rem; margin: clamp(2rem,6vw,5rem) auto; padding: 0 1.5rem; }
+    .gtn-emblem { width:1.15em; height:auto; flex:none; }
+    #gtn-title { display:flex; align-items:center; gap:.22em; white-space:nowrap; color:#1e344d; font-weight:750; font-size:clamp(2.4rem,5vw,4rem); line-height:1.05; letter-spacing:-.04em; margin-bottom:.65rem; }
     .gtn-start { display:flex; flex-wrap:wrap; align-items:center; gap:1.1rem; margin-top:1.45rem; }
     .gtn-start a { color:#233b56; font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
     .gtn-start a:first-child { background:#994000; color:white; padding:.7rem 1.1rem; border-radius:.5rem; text-decoration:none; }
@@ -108,7 +108,7 @@
     @media (min-width: 1024px) {
       .gtn-intro { max-width: 50rem; }
     }
-    @media(max-width:640px){.gtn-intro{grid-template-columns:1fr;gap:.8rem;margin:1.5rem auto}.gtn-emblem{width:5rem}.gtn-start{gap:.9rem}}
+    @media(max-width:640px){.gtn-intro{margin:1.5rem auto}.gtn-start{gap:.9rem}}
   </style>
 </head>
 <body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
@@ -415,9 +415,8 @@
 
  <!-- INTRO -->
 <section class="gtn-intro" aria-labelledby="gtn-title">
-  <img class="gtn-emblem" src="/assets/images/logo.png" width="144" height="144" alt="">
   <div>
-    <h1 id="gtn-title">GTNEra®</h1>
+    <h1 id="gtn-title"><img class="gtn-emblem" src="/assets/images/logo.png" width="72" height="72" alt="">GTNEra®</h1>
     <p class="text-lg md:text-xl font-semibold mb-2">
       The world’s first ethical ecosystem and living brand for Human–AI symbiosis.
     </p>
