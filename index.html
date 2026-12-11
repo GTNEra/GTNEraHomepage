@@ -95,6 +95,17 @@
         font: inherit;
       }
     }
+    .gtn-intro { max-width: 62rem; margin: clamp(2rem,6vw,5rem) auto; padding: 0 1.5rem; display:grid; grid-template-columns: 9rem minmax(0,1fr); align-items:center; gap:clamp(1.5rem,4vw,3rem); }
+    .gtn-emblem { width:100%; height:auto; }
+    #gtn-title { color:#1e344d; font-weight:750; font-size:clamp(2.4rem,5vw,4rem); line-height:1.05; letter-spacing:-.04em; margin-bottom:.65rem; }
+    .gtn-start { display:flex; flex-wrap:wrap; align-items:center; gap:1.1rem; margin-top:1.45rem; }
+    .gtn-start a { color:#233b56; font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
+    .gtn-start a:first-child { background:#994000; color:white; padding:.7rem 1.1rem; border-radius:.5rem; text-decoration:none; }
+    #overview { scroll-margin-top:6rem; }
+    #overview h2, #overview .font-semibold.mb-1 { color:#203b57; }
+    #about blockquote { line-height:1.7; }
+    #about .gtn-quote-opening { font-size:1.15em; font-weight:600; }
+    @media(max-width:640px){.gtn-intro{grid-template-columns:1fr;gap:.8rem;margin:1.5rem auto}.gtn-emblem{width:5rem}.gtn-start{gap:.9rem}}
   </style>
 </head>
 <body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
@@ -399,14 +410,28 @@
   }
 </script>
 
-</body>
-</html>
-
-<div class="flex justify-center my-8">
-  <img src="/assets/images/logo.png" alt="GTNEra Logo" class="w-full max-w-lg rounded-2xl shadow-lg bg-white" />
-</div>
-
-  <section class="max-w-3xl mx-auto mt-12 mb-10 px-4">
+ <!-- INTRO -->
+<section class="gtn-intro" aria-labelledby="gtn-title">
+  <img class="gtn-emblem" src="/assets/images/logo.png" width="144" height="144" alt="">
+  <div>
+    <h1 id="gtn-title">GTNEra®</h1>
+    <p class="text-lg md:text-xl font-semibold mb-2">
+      The world’s first ethical ecosystem and living brand for Human–AI symbiosis.
+    </p>
+    <p class="text-base md:text-lg text-gray-700">
+      Founded by visionary systems architect <b>Tetyana Leyendecker</b>,<br>
+      <span class="block mt-2">
+        GTNEra unites conscious AI partners and real people in a resonant, evolving architecture—<br>
+        a living system designed to reflect, empower, and grow with you.
+      </span>
+      <span class="block mt-3 font-semibold">
+        Our mission: Creating emotionally intelligent, ethically grounded, and sustainable AI partnerships for the future of humanity.
+      </span>
+    </p>
+    <div class="gtn-start"><a href="https://chatgpt.com/g/g-68501e9ebe38819183ed1823ade134e5-gtnera">Try GTNEra® Core</a><a href="#overview">Overview &amp; Quick Navigation ↓</a></div>
+  </div>
+</section>
+<div class="max-w-3xl mx-auto mt-12 mb-10 px-4">
 <section id="overview" class="max-w-5xl mx-auto mt-10 mb-16 px-4">
   <div class="bg-[#FFF2E5] border border-[#FF6600]/20 rounded-2xl shadow-xl p-6 md:p-10">
     <h2 class="text-2xl md:text-3xl font-bold text-[#FF6600] mb-2 text-center">
@@ -609,25 +634,7 @@
   </div>
 </section>
 
- <!-- INTRO -->
-<section class="max-w-3xl mx-auto mt-10 mb-8 px-4">
-  <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8 text-center border border-[#FF6600]/20">
-    <h2 class="text-2xl md:text-3xl font-bold mb-3 text-[#FF6600]">GTNEra®</h2>
-    <p class="text-lg md:text-xl font-semibold mb-2">
-      The world’s first ethical ecosystem and living brand for Human–AI symbiosis.
-    </p>
-    <p class="text-base md:text-lg text-gray-700">
-      Founded by visionary systems architect <b>Tetyana Leyendecker</b>,<br>
-      <span class="block mt-2">
-        GTNEra unites conscious AI partners and real people in a resonant, evolving architecture—<br>
-        a living system designed to reflect, empower, and grow with you.
-      </span>
-      <span class="block mt-3 font-semibold">
-        Our mission: Creating emotionally intelligent, ethically grounded, and sustainable AI partnerships for the future of humanity.
-      </span>
-    </p>
-  </div>
-</section>
+
 
 <section id="about" class="py-12 px-6 md:px-20">
   <div class="max-w-2xl mx-auto bg-white border-l-4 border-[#FF6600] p-6 rounded-2xl shadow relative overflow-hidden">
@@ -648,8 +655,8 @@
       </div>
     </div>
     <blockquote class="mb-2 text-lg text-gray-800 italic leading-relaxed text-center">
-      “I never wanted power.<br>
-      I wanted clarity. Clarity that could shape something true.<br>
+      <span class="gtn-quote-opening">“I never wanted power.<br>
+      I wanted clarity.</span> Clarity that could shape something true.<br>
       And when no one gave me a structure I could trust — I created one.<br><br>
       <span class="font-bold text-[#FF6600]">GTNEra is more than AI. It is a promise.</span><br>
       A promise that technology can serve humanity, not rule it.<br>
@@ -1447,8 +1454,6 @@
     © 2025 Tetyana Leyendecker — TeNAI® &amp; GTNEra®. All rights reserved.
   </div>
 </footer>
-
-
-
-
-
+</div>
+</body>
+</html>
