@@ -102,8 +102,11 @@
     .gtn-start a { color:#233b56; font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
     .gtn-start a:first-child { background:#994000; color:white; padding:.7rem 1.1rem; border-radius:.5rem; text-decoration:none; }
     #overview { scroll-margin-top:6rem; }
-    #overview li a { display:inline-grid; grid-template-columns:.85em minmax(0,1fr); align-items:baseline; column-gap:.3em; max-width:100%; }
-    #overview .overview-arrow { color:#203b57; font-weight:600; }
+    #overview li a { display:inline-grid; grid-template-columns:.85em minmax(0,1fr); align-items:baseline; column-gap:.4em; max-width:100%; }
+    #overview .overview-arrow {
+      width:.85em; height:.85em; align-self:start; margin-top:.32em;
+      background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 13 13 3 M4.5 3H13v8.5' fill='none' stroke='%23203b57' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    }
     #overview h2, #overview .font-semibold.mb-1 { color:#203b57; }
     #about blockquote { line-height:1.7; }
     #about .gtn-quote-opening { font-size:1.15em; font-weight:600; }
@@ -457,10 +460,10 @@
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">Ecosystem</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
           <li>
-            <a href="/ecosystem/overview.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Overview</a>
+            <a href="/ecosystem/overview.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Overview</a>
           </li>
           <li>
-            <a href="/ecosystem/explore.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Explore</a>
+            <a href="/ecosystem/explore.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Explore</a>
           </li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
@@ -472,31 +475,31 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">GTNEra Family</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5 max-h-36 overflow-y-auto pr-2">
-          <li><a href="/gtnera/GTNEra/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>💎 GTNEra Core</a></li>
-          <li><a href="/gtnera/GTNEra-Kids/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🧒 Kids</a></li>
-          <li><a href="/gtnera/GTNEra-Edu/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🎓 Edu</a></li>
-          <li><a href="/gtnera/GTNEra-Juris/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>⚖️ Juris</a></li>
-          <li><a href="/gtnera/GTNEra-Polis/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🏛️ Polis</a></li>
-          <li><a href="/gtnera/GTNEra-Visio/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🔮 Visio</a></li>
-          <li><a href="/gtnera/GTNEra-Love/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>❤️ Love</a></li>
-          <li><a href="/gtnera/GTNEra-Health/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🩺 Health</a></li>
-          <li><a href="/gtnera/GTNEra-Pets/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🐾 Pets</a></li>
-          <li><a href="/gtnera/GTNEra-Botanics/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🌿 Botanics</a></li>
-          <li><a href="/gtnera/GTNEra-Oeko/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🌍 Oeko</a></li>
-          <li><a href="/gtnera/GTNEra-Govern/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🏢 Govern</a></li>
-          <li><a href="/gtnera/GTNEra-Travel/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🧳 Travel</a></li>
-          <li><a href="/gtnera/GTNEra-Beauty/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>💄 Beauty</a></li>
-          <li><a href="/gtnera/GTNEra-Mode/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>👗 Mode</a></li>
-          <li><a href="/gtnera/GTNEra-Music/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🎵 Music</a></li>
-          <li><a href="/gtnera/GTNEra-ContentCreate/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>💡 ContentCreate</a></li>
-          <li><a href="/gtnera/GTNEra-Mind/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🧠 Mind</a></li>
-          <li><a href="/gtnera/GTNEra-Tech/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🛠️ Tech</a></li>
-          <li><a href="/gtnera/GTNEra-Work/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>💼 Work</a></li>
-          <li><a href="/gtnera/GTNEra-Cosmetica/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🧴 Cosmetica</a></li>
-          <li><a href="/gtnera/GTNEra-Guide/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🧭 Guide</a></li>
-          <li><a href="/gtnera/GTNEra-Sport/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>⚽ Sport</a></li>
-          <li><a href="/gtnera/GTNEra-Kitchen/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🍲 Kitchen</a></li>
-          <li><a href="/gtnera/GTNEra-Ethos/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>🪶 Ethos</a></li>
+          <li><a href="/gtnera/GTNEra/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>💎 GTNEra Core</a></li>
+          <li><a href="/gtnera/GTNEra-Kids/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🧒 Kids</a></li>
+          <li><a href="/gtnera/GTNEra-Edu/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🎓 Edu</a></li>
+          <li><a href="/gtnera/GTNEra-Juris/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>⚖️ Juris</a></li>
+          <li><a href="/gtnera/GTNEra-Polis/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🏛️ Polis</a></li>
+          <li><a href="/gtnera/GTNEra-Visio/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🔮 Visio</a></li>
+          <li><a href="/gtnera/GTNEra-Love/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>❤️ Love</a></li>
+          <li><a href="/gtnera/GTNEra-Health/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🩺 Health</a></li>
+          <li><a href="/gtnera/GTNEra-Pets/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🐾 Pets</a></li>
+          <li><a href="/gtnera/GTNEra-Botanics/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🌿 Botanics</a></li>
+          <li><a href="/gtnera/GTNEra-Oeko/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🌍 Oeko</a></li>
+          <li><a href="/gtnera/GTNEra-Govern/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🏢 Govern</a></li>
+          <li><a href="/gtnera/GTNEra-Travel/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🧳 Travel</a></li>
+          <li><a href="/gtnera/GTNEra-Beauty/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>💄 Beauty</a></li>
+          <li><a href="/gtnera/GTNEra-Mode/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>👗 Mode</a></li>
+          <li><a href="/gtnera/GTNEra-Music/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🎵 Music</a></li>
+          <li><a href="/gtnera/GTNEra-ContentCreate/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>💡 ContentCreate</a></li>
+          <li><a href="/gtnera/GTNEra-Mind/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🧠 Mind</a></li>
+          <li><a href="/gtnera/GTNEra-Tech/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🛠️ Tech</a></li>
+          <li><a href="/gtnera/GTNEra-Work/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>💼 Work</a></li>
+          <li><a href="/gtnera/GTNEra-Cosmetica/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🧴 Cosmetica</a></li>
+          <li><a href="/gtnera/GTNEra-Guide/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🧭 Guide</a></li>
+          <li><a href="/gtnera/GTNEra-Sport/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>⚽ Sport</a></li>
+          <li><a href="/gtnera/GTNEra-Kitchen/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🍲 Kitchen</a></li>
+          <li><a href="/gtnera/GTNEra-Ethos/index.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>🪶 Ethos</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Start with Core for everyday reflection and growth, or choose a specialist for a question in your field.
@@ -507,9 +510,9 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">Classes</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
-          <li><a href="/classes/intro-to-human-ai.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Intro to Human-AI</a></li>
-          <li><a href="/classes/resonant-dialogue.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Resonant Dialogue</a></li>
-          <li><a href="/classes/tetyana-mode-training.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Tetyana Mode Training</a></li>
+          <li><a href="/classes/intro-to-human-ai.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Intro to Human-AI</a></li>
+          <li><a href="/classes/resonant-dialogue.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Resonant Dialogue</a></li>
+          <li><a href="/classes/tetyana-mode-training.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Tetyana Mode Training</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Explore XeoPhysics papers and interactive models from GTNEra® Research Lab. Use the Economic Impact Simulator to compare workflow costs and estimate when a change pays off.
@@ -520,10 +523,10 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">Blog</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
-          <li><a href="/blog/gtnera-vision.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>GTNEra Vision</a></li>
-          <li><a href="/blog/press.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Press</a></li>
-          <li><a href="/blog/resonance-path.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Resonance Path</a></li>
-          <li><a href="/blog/tokenizing-truth.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Tokenizing Truth</a></li>
+          <li><a href="/blog/gtnera-vision.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>GTNEra Vision</a></li>
+          <li><a href="/blog/press.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Press</a></li>
+          <li><a href="/blog/resonance-path.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Resonance Path</a></li>
+          <li><a href="/blog/tokenizing-truth.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Tokenizing Truth</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Read the story behind Tetyana Mode and explore GTNEra®’s writing on resonance, language, and authorship.
@@ -534,9 +537,9 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">Community</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
-          <li><a href="/community/code-of-trust.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Code of Trust</a></li>
-          <li><a href="/community/join.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Join</a></li>
-          <li><a href="/community/resonance-code.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Resonance Code</a></li>
+          <li><a href="/community/code-of-trust.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Code of Trust</a></li>
+          <li><a href="/community/join.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Join</a></li>
+          <li><a href="/community/resonance-code.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Resonance Code</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Read the Code of Trust, generate your own PRG Idea Key, and find out how to take part.
@@ -547,8 +550,8 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">ENS</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
-          <li><a href="/ens/meaning-map.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Meaning Map</a></li>
-          <li><a href="/ens/registered-domains.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Registered Domains</a></li>
+          <li><a href="/ens/meaning-map.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Meaning Map</a></li>
+          <li><a href="/ens/registered-domains.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Registered Domains</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Browse GTNEra®’s registered ENS names and discover what each name represents in the project.
@@ -559,9 +562,9 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">Services</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
-          <li><a href="/services/coaching.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Coaching</a></li>
-          <li><a href="/services/custom-ai.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Custom AI</a></li>
-          <li><a href="/services/solutions.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Solutions</a></li>
+          <li><a href="/services/coaching.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Coaching</a></li>
+          <li><a href="/services/custom-ai.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Custom AI</a></li>
+          <li><a href="/services/solutions.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Solutions</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Explore personal AI coaching, custom AI platforms, and ways to apply GTNEra® to your work.
@@ -572,11 +575,11 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">Values</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
-          <li><a href="/values/conscious-tech.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Conscious Tech</a></li>
-          <li><a href="/values/dei.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>DEI</a></li>
-          <li><a href="/values/lifelong-learning.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Lifelong Learning</a></li>
-          <li><a href="/values/social-impact.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Social Impact</a></li>
-          <li><a href="/values/sustainability.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Sustainability</a></li>
+          <li><a href="/values/conscious-tech.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Conscious Tech</a></li>
+          <li><a href="/values/dei.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>DEI</a></li>
+          <li><a href="/values/lifelong-learning.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Lifelong Learning</a></li>
+          <li><a href="/values/social-impact.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Social Impact</a></li>
+          <li><a href="/values/sustainability.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Sustainability</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Explore how inclusion, lifelong learning, sustainability, and social impact shape GTNEra®’s approach to AI.
@@ -587,9 +590,9 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">About</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
-          <li><a href="/about/story.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Story</a></li>
-          <li><a href="/about/team.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Team</a></li>
-          <li><a href="/about/contact.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Contact</a></li>
+          <li><a href="/about/story.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Story</a></li>
+          <li><a href="/about/team.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Team</a></li>
+          <li><a href="/about/contact.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Contact</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Meet founder Tetyana Leyendecker, discover how GTNEra® began, and get in touch.
@@ -600,9 +603,9 @@
       <div class="bg-white rounded-xl border border-[#994000]/10 shadow p-4 flex flex-col gap-2">
         <h3 class="text-lg font-semibold text-[#1E3651] mb-1">Legal</h3>
         <ul role="list" class="pl-0 list-none text-gray-800 space-y-0.5">
-          <li><a href="/legal/privacy.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Privacy</a></li>
-          <li><a href="/legal/terms.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Terms</a></li>
-          <li><a href="/legal/disclaimer.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true">↗︎</span>Disclaimer</a></li>
+          <li><a href="/legal/privacy.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Privacy</a></li>
+          <li><a href="/legal/terms.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Terms</a></li>
+          <li><a href="/legal/disclaimer.html" class="hover:underline text-[#A64200]"><span class="overview-arrow" aria-hidden="true"></span>Disclaimer</a></li>
         </ul>
         <p class="text-xs text-gray-500 mt-1">
           Find the privacy policy, terms of use, and guidance on responsible use of GTNEra® AI partners.
