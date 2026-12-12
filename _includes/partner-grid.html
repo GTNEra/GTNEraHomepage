@@ -1,0 +1,14 @@
+<div class="grid gap-2 sm:gap-3" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));">
+  {% for partner in site.data.partners %}
+    {% if page.path == partner.path %}
+      <span aria-current="page" class="flex flex-col justify-center px-3 py-2 rounded-xl border border-[#1E3651] bg-[#1E3651] text-white leading-tight">
+        <strong><span aria-hidden="true">{{ partner.icon }}</span> {{ partner.name }}</strong>
+        <small>Current profile</small>
+      </span>
+    {% else %}
+      <a href="/{{ partner.path }}" class="flex items-center gap-2 px-3 py-2 bg-white border border-[#994000]/20 rounded-xl font-semibold text-[#994000] hover:bg-[#994000] hover:text-white shadow-sm transition">
+        <span aria-hidden="true">{{ partner.icon }}</span> {{ partner.name }}
+      </a>
+    {% endif %}
+  {% endfor %}
+</div>

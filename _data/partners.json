@@ -1,0 +1,127 @@
+[
+  {
+    "path": "gtnera/GTNEra/index.html",
+    "icon": "💎",
+    "name": "GTNEra Core"
+  },
+  {
+    "path": "gtnera/GTNEra-Kids/index.html",
+    "icon": "🧒",
+    "name": "Kids"
+  },
+  {
+    "path": "gtnera/GTNEra-Edu/index.html",
+    "icon": "🎓",
+    "name": "Edu"
+  },
+  {
+    "path": "gtnera/GTNEra-Juris/index.html",
+    "icon": "⚖️",
+    "name": "Juris"
+  },
+  {
+    "path": "gtnera/GTNEra-Polis/index.html",
+    "icon": "🏛️",
+    "name": "Polis"
+  },
+  {
+    "path": "gtnera/GTNEra-Visio/index.html",
+    "icon": "🔮",
+    "name": "Visio"
+  },
+  {
+    "path": "gtnera/GTNEra-Love/index.html",
+    "icon": "❤️",
+    "name": "Love"
+  },
+  {
+    "path": "gtnera/GTNEra-Health/index.html",
+    "icon": "🩺",
+    "name": "Health"
+  },
+  {
+    "path": "gtnera/GTNEra-Pets/index.html",
+    "icon": "🐾",
+    "name": "Pets"
+  },
+  {
+    "path": "gtnera/GTNEra-Botanics/index.html",
+    "icon": "🌿",
+    "name": "Botanics"
+  },
+  {
+    "path": "gtnera/GTNEra-Oeko/index.html",
+    "icon": "🌍",
+    "name": "Oeko"
+  },
+  {
+    "path": "gtnera/GTNEra-Govern/index.html",
+    "icon": "🏢",
+    "name": "Govern"
+  },
+  {
+    "path": "gtnera/GTNEra-Travel/index.html",
+    "icon": "🧳",
+    "name": "Travel"
+  },
+  {
+    "path": "gtnera/GTNEra-Beauty/index.html",
+    "icon": "💄",
+    "name": "Beauty"
+  },
+  {
+    "path": "gtnera/GTNEra-Mode/index.html",
+    "icon": "👗",
+    "name": "Mode"
+  },
+  {
+    "path": "gtnera/GTNEra-Music/index.html",
+    "icon": "🎵",
+    "name": "Music"
+  },
+  {
+    "path": "gtnera/GTNEra-ContentCreate/index.html",
+    "icon": "💡",
+    "name": "ContentCreate"
+  },
+  {
+    "path": "gtnera/GTNEra-Mind/index.html",
+    "icon": "🧠",
+    "name": "Mind"
+  },
+  {
+    "path": "gtnera/GTNEra-Tech/index.html",
+    "icon": "🛠️",
+    "name": "Tech"
+  },
+  {
+    "path": "gtnera/GTNEra-Work/index.html",
+    "icon": "💼",
+    "name": "Work"
+  },
+  {
+    "path": "gtnera/GTNEra-Cosmetica/index.html",
+    "icon": "🧴",
+    "name": "Cosmetica"
+  },
+  {
+    "path": "gtnera/GTNEra-Guide/index.html",
+    "icon": "🧭",
+    "name": "Guide"
+  },
+  {
+    "path": "gtnera/GTNEra-Sport/index.html",
+    "icon": "⚽",
+    "name": "Sport"
+  },
+  {
+    "path": "gtnera/GTNEra-Kitchen/index.html",
+    "icon": "🍲",
+    "name": "Kitchen"
+  },
+  {
+    "path": "gtnera/GTNEra-Ethos/index.html",
+    "icon": "🪶",
+    "name": "Ethos"
+  }
+]
