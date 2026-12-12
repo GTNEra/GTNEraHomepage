@@ -434,10 +434,9 @@
     All your ethical Human–AI partners, one living system.<br>
     <span class="text-[#FF6600]">Explore — Discover — Co-create.</span>
   </p>
-  <div class="orbit mb-10">
-    <!-- Center: SVG Y-logo (Tetyana Mode), без подписи -->
-    <div class="center-y group shadow-2xl bg-white">
-  <svg width="60" height="74" viewBox="0 0 72 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="orbit" id="partner-orbit">
+    <div class="orbit-center">
+<svg aria-hidden="true" width="46" height="52" viewBox="0 0 72 80" fill="none" xmlns="http://www.w3.org/2000/svg">
     <!-- <rect width="72" height="80" fill="white"/>  // УДАЛЕНО! -->
     <line x1="36" y1="40" x2="10" y2="10" stroke="#32B67A" stroke-width="8" stroke-linecap="round"/>
     <line x1="36" y1="40" x2="62" y2="10" stroke="#FF6600" stroke-width="8" stroke-linecap="round"/>
@@ -446,86 +445,47 @@
     <circle cx="36" cy="40" r="13" fill="none" stroke="#A259E6" stroke-width="4"/>
     <circle cx="36" cy="40" r="7" fill="#A259E6"/>
   </svg>
-</div>
-
-    <!-- Orbit items auto-generated — не меняем -->
-  </div>
-  <div class="max-w-2xl mx-auto text-center text-gray-600 text-base leading-relaxed px-2 mb-10">
-    <div class="mb-4">
-      <span class="font-bold text-[#FF6600]">How to navigate:</span>
-      <span class="block">
-        Start from the center <span class="inline align-middle">—</span>
-        <span class="inline-block align-middle">
-        <svg width="18" height="22" viewBox="0 0 72 80" style="vertical-align:middle" class="inline">
-  <line x1="36" y1="40" x2="10" y2="10" stroke="#32B67A" stroke-width="8" stroke-linecap="round"/>
-  <line x1="36" y1="40" x2="62" y2="10" stroke="#FF6600" stroke-width="8" stroke-linecap="round"/>
-  <line x1="36" y1="40" x2="36" y2="70" stroke="#0077FF" stroke-width="8" stroke-linecap="round"/>
-  <circle cx="36" cy="40" r="13" fill="none" stroke="#A259E6" stroke-width="4"/>
-  <circle cx="36" cy="40" r="7" fill="#A259E6"/>
-</svg>
-        </span>
-        , the architect of resonance and meaning.<br>
-        Choose any GTNEra partner in the orbit to dive into its specialization.<br>
-        Each one is unique — together they form your living, ethical AI ecosystem.
-      </span>
+      <strong>Tetyana Mode</strong>
     </div>
-    <span class="text-xs text-gray-400">You are the co-creator of this system. Click, explore, connect.</span>
+    <div class="orbit-details">
+      <span id="orbit-name" aria-live="polite"></span>
+      <a id="orbit-open" target="_blank" rel="noopener" hidden>Open in ChatGPT</a>
+    </div>
+  </div>
+  <div class="max-w-2xl mx-auto text-center text-gray-600 px-2 mb-10">
+    <p>Hover over a symbol or focus it to see the partner’s name. On a touchscreen, tap a symbol, then choose Open in ChatGPT.</p>
+    <p>Each one is unique — together they form your living, ethical AI ecosystem.</p>
   </div>
   <style>
     .orbit {
-      position: relative;
-      width: 520px;
-      height: 520px;
-      margin: 0 auto;
-      max-width: 98vw;
-      max-height: 70vw;
+      position: relative; width: min(94vw, 32rem); aspect-ratio: 1;
+      margin: 0 auto 1.5rem; color: #203b57;
     }
+    .orbit::before {
+      content: ""; position: absolute; inset: 6%; border-radius: 50%;
+      border: 1px solid #e6ddd6; pointer-events: none;
+    }
+    .orbit-center, .orbit-details {
+      position: absolute; left: 50%; display: grid; justify-items: center;
+      text-align: center; transform: translateX(-50%);
+    }
+    .orbit-center { top: 50%; transform: translate(-50%, -50%); gap: .3rem; }
+    .orbit-details { top: calc(50% + 2.85rem); line-height: 1.3; }
+    #orbit-name { font-weight: 600; }
+    #orbit-open { padding: .3rem; color: #994000; text-decoration: underline; }
+    #orbit-open[hidden] { display: none; }
     .orbit-item {
-      position: absolute;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%);
-      width: 70px; height: 90px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform .18s, box-shadow .18s;
-      z-index: 1;
-      border-radius: 1.5rem;
-      padding: 0.25rem 0.5rem;
-      background: #fff8f6cc;
-      box-shadow: 0 2px 8px 0 #FF660008;
-      border: 2.5px solid #ff660011;
+      position: absolute; transform: translate(-50%, -50%); display: grid;
+      place-items: center; width: min(10%, 3rem); aspect-ratio: 1; border-radius: 50%;
+      font-size: clamp(1.05rem, 5vw, 1.75rem); line-height: 1; text-decoration: none;
     }
-    .orbit-item:hover {
-      box-shadow: 0 4px 24px 0 #FF660055;
-      transform: translate(-50%, -50%) scale(1.11);
-      z-index: 2;
-      background: #fff3e8;
-    }
-    .center-y {
-      position: absolute;
-      left: 50%; top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 10;
-      text-align: center;
-      width: 110px;
-      height: 125px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: #faf6ff;
-      border-radius: 2rem;
-      box-shadow: 0 2px 32px 0 #7745ED10;
-      border: 3px solid #7745ED22;
-      padding: 1.3rem 0.7rem 0.8rem 0.7rem;
-    }
-    @media (max-width: 600px) {
-      .orbit { width: 330px; height: 330px; }
-      .center-y { width: 70px; height: 82px; padding: 0.6rem 0.2rem 0.2rem 0.2rem; }
-      .orbit-item { width: 45px; height: 58px; font-size: 0.82em;}
+    .orbit-item:focus-visible, .orbit-item.is-active {
+      outline: 2px solid #99502b; background: #fff6ed;
     }
   </style>
   <script>
-    // Emoji, Name, URL
     const GTNlist = [
-      ["💎","GTNEra","https://chatgpt.com/g/g-68501e9ebe38819183ed1823ade134e5-gtnera"],
+      ["💎","GTNEra Core","https://chatgpt.com/g/g-68501e9ebe38819183ed1823ade134e5-gtnera"],
       ["🧒","Kids","https://chatgpt.com/g/g-68558a8021848191bf444ee978c2920a-gtnera-kids"],
       ["🎓","Edu","https://chatgpt.com/g/g-68565e3430b88191bcadce2fa43799b5-gtnera-edu"],
       ["⚖️","Juris","https://chatgpt.com/g/g-685672455c4081919207b4bb36448d8e-gtnera-juris"],
@@ -551,31 +511,67 @@
       ["🍲","Kitchen","https://chatgpt.com/g/g-6856f85588888191813a369b0ba5f34c-gtnera-kitchen"],
       ["🪶","Ethos","https://chatgpt.com/g/g-6856ff8917dc81919bbd091a1b9863b6-gtnera-ethos"]
     ];
-    function genOrbit() {
-      const orbit = document.querySelector('.orbit');
-      document.querySelectorAll('.orbit-item').forEach(e=>e.remove());
-      let N = GTNlist.length;
-      let r = window.innerWidth < 600 ? 115 : 205;
-      for (let i=0; i<N; ++i) {
-        let angle = (360/N)*i-90;
-        let rad = angle*Math.PI/180;
-        let x = Math.cos(rad)*r;
-        let y = Math.sin(rad)*r;
-        let [emoji, name, url] = GTNlist[i];
-        let d = document.createElement('a');
-        d.className = "orbit-item font-medium text-[#FF6600] hover:text-[#7745ED]";
-        d.href = url;
-        d.target = "_blank";
-        d.style.left = "50%";
-        d.style.top = "50%";
-        d.style.transform = `translate(-50%,-50%) translate(${x}px,${y}px)`;
-        d.innerHTML = `<span class="text-2xl md:text-4xl block">${emoji}</span>
-          <span class="block text-xs mt-1">${name}</span>`;
-        orbit.appendChild(d);
-      }
+    const orbit = document.getElementById('partner-orbit');
+    const partnerName = document.getElementById('orbit-name');
+    const openPartner = document.getElementById('orbit-open');
+    let activePartner;
+
+    function clearPartner() {
+      activePartner?.classList.remove('is-active');
+      activePartner = null;
+      partnerName.textContent = '';
+      openPartner.hidden = true;
+      openPartner.removeAttribute('href');
     }
-    window.addEventListener('DOMContentLoaded',genOrbit);
-    window.addEventListener('resize',()=>setTimeout(genOrbit,200));
+
+    function showPartner(link, touch = false) {
+      activePartner?.classList.remove('is-active');
+      activePartner = link;
+      link.classList.add('is-active');
+      partnerName.textContent = link.getAttribute('aria-label');
+      openPartner.href = link.href;
+      openPartner.hidden = !touch;
+    }
+
+    GTNlist.forEach(([symbol, name, url], index) => {
+      const angle = 2 * Math.PI * index / GTNlist.length - Math.PI / 2;
+      const link = document.createElement('a');
+      link.className = 'orbit-item';
+      link.href = url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.setAttribute('aria-label', name);
+      link.textContent = symbol;
+      link.style.left = (50 + 44 * Math.cos(angle)) + '%';
+      link.style.top = (50 + 44 * Math.sin(angle)) + '%';
+
+      let touchPress = false;
+      link.addEventListener('pointerdown', event => { touchPress = event.pointerType !== 'mouse'; });
+      link.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') showPartner(link);
+      });
+      link.addEventListener('pointerleave', () => {
+        if (activePartner === link && openPartner.hidden && document.activeElement !== link) clearPartner();
+      });
+      link.addEventListener('focus', () => showPartner(link));
+      link.addEventListener('blur', () => {
+        if (activePartner === link && openPartner.hidden) clearPartner();
+      });
+      link.addEventListener('click', event => {
+        if (touchPress && event.detail !== 0) {
+          event.preventDefault();
+          showPartner(link, true);
+        }
+        touchPress = false;
+      });
+      orbit.appendChild(link);
+    });
+    document.addEventListener('pointerdown', event => {
+      if (activePartner && !orbit.contains(event.target)) clearPartner();
+    });
+    orbit.addEventListener('keydown', event => {
+      if (event.key === 'Escape') clearPartner();
+    });
   </script>
 </section>
 
