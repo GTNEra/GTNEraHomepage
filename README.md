@@ -104,7 +104,8 @@ Explore a visionary platform for conscious partnership, innovation, and ethical 
 │   ├── index.html
 │   ├── gtnera-vision.html
 │   ├── resonance-path.html
-│   ├── tokenizing-truth.html
+│   ├── tokenizing-truth.html  # Legacy redirect
+│   ├── xeophysics-glossary.html
 │   └── press.html
 │
 ├── /ens/
