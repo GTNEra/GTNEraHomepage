@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GTNEra® – Ethical Human AI Ecosystem</title>
+  <title>GTNEra® | Human–AI Systems Research and Development</title>
+  <meta name="description" content="Explore how GTNEra® studies human–AI collaboration. Compare workflow costs, try Tetyana Mode and explore the XeoPhysics models.">
+  <meta property="og:title" content="GTNEra® | Human–AI Systems Research and Development">
+  <meta property="og:description" content="How does AI change the quality, cost and outcomes of work? Explore the research, interactive models and AI partners.">
+  <link rel="stylesheet" href="/assets/css/home-research.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- ====== ДОБАВЛЕНО: FAVICON и ОГ ПРЕВЬЮ ====== -->
@@ -136,11 +140,11 @@
       <span class="text-xl md:text-3xl font-bold text-[#1E2A38] select-none">GTNEra®</span>
     </a>
     <!-- Кнопка-гамбургер для мобильного меню -->
-    <button id="menu-btn" class="md:hidden flex items-center px-3 py-2 border rounded text-[#994000] border-[#994000]" aria-label="Open main menu">
+    <button id="menu-btn" class="xl:hidden flex items-center px-3 py-2 border rounded text-[#994000] border-[#994000]" aria-label="Open main menu">
       <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
     </button>
     <!-- Desktop Navigation -->
-    <nav id="gtn-nav" class="hidden md:flex space-x-6 text-base font-medium">
+    <nav id="gtn-nav" class="hidden xl:flex space-x-6 text-base font-medium">
       <!-- Ecosystem -->
       <div class="relative">
         <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'ecosystem-dropdown')">Ecosystem</button>
@@ -261,7 +265,7 @@
   </div>
 
   <!-- МОБИЛЬНОЕ МЕНЮ -->
-  <nav id="mobile-nav" class="md:hidden hidden bg-white border-t border-gray-100">
+  <nav id="mobile-nav" class="xl:hidden hidden bg-white border-t border-gray-100">
     <ul class="flex flex-col px-4 py-4 space-y-1">
       <li>
         <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('eco')">
@@ -437,20 +441,49 @@
 <section class="gtn-intro" aria-labelledby="gtn-title">
   <div>
     <h1 id="gtn-title"><img class="gtn-emblem" src="/assets/images/logo.png" width="72" height="72" alt="">GTNEra®</h1>
-    <p class="text-lg md:text-xl font-semibold mb-2">
-      The world’s first ethical ecosystem and living brand for Human–AI symbiosis.
-    </p>
-    <p class="text-base md:text-lg text-gray-700">
-      Founded by visionary systems architect <b>Tetyana Leyendecker</b>,<br>
-      <span class="block mt-2">
-        GTNEra unites conscious AI partners and real people in a resonant, evolving architecture—<br>
-        a living system designed to reflect, empower, and grow with you.
-      </span>
-      <span class="block mt-3 font-semibold">
-        Our mission: Creating emotionally intelligent, ethically grounded, and sustainable AI partnerships for the future of humanity.
-      </span>
-    </p>
-    <div class="gtn-start"><a href="https://chatgpt.com/g/g-68501e9ebe38819183ed1823ade134e5-gtnera">Try GTNEra® Core</a><a href="#overview">Overview &amp; Quick Navigation ↓</a></div>
+    <p class="mission">Making <span style="white-space:nowrap">human–AI</span> collaboration measurable, effective and accountable.</p>
+    <p class="founder"><a href="/about/team.html">Tetyana Leyendecker</a>, founder of GTNEra® and the <a href="https://tenai.tech/">TeNAI® platform</a>, brings process engineering, business administration and AI development together to improve how organizations work with AI.</p>
+    <details class="more">
+      <summary>How our research works</summary>
+      <p>When AI saves a team an hour of drafting, how much of that hour survives review and rework? We follow the work from the first request to the accepted result, including the time people spend checking it.</p>
+      <p>Our research began with <a href="/classes/tetyana-mode-training.html">Tetyana Mode</a>, a dialogue practice in which a person and an AI system can reshape the question as they work. We study when this dynamic partnership improves judgment, skills and the quality of the result.</p>
+      <p>At <a href="/classes/research-lab.html">GTNEra® Research Lab</a>, we study Human–AI Couple Systems, teams and interacting AI agents. <a href="/classes/xeophysics.html">XeoPhysics</a> is our proposed framework for exploring what an exchange produces and what carries forward. We build models and testable comparisons that can also be applied to other providers’ tools.</p>
+      <p>Manufacturers, sales teams, schools and public institutions can use our examples to compare workflows before investing in AI. Try a question with GTNEra® Core or one of 24 specialized AI partners. Our <a href="https://tenai.tech/">TeNAI® platform</a> connects this work with the economics and practical use of human–AI collaboration.</p>
+    </details>
+    <div class="gtn-start">
+      <a href="/classes/research-lab.html">Explore Research Lab</a>
+      <a href="/classes/economic-impact.html">Economic Impact</a>
+      <a href="https://chatgpt.com/g/g-68501e9ebe38819183ed1823ade134e5-gtnera">Try GTNEra® Core</a>
+    </div>
+    <a class="quick-link" href="#overview">Overview &amp; Quick Navigation</a>
+
+    <section class="method" aria-labelledby="method-title">
+      <h2 id="method-title">From observation to measurable improvement</h2>
+      <div class="steps">
+        <details style="--step:0" name="method-step"><summary><span aria-hidden="true">01</span>Observe</summary><p>When does an AI response change the next question a person asks? <a href="/classes/tetyana-mode-training.html">Try Tetyana Mode</a></p></details>
+        <details style="--step:1" name="method-step"><summary><span aria-hidden="true">02</span>Explain</summary><p>Explore how meaning takes shape and moves between people and AI systems. <a href="/classes/xeophysics.html">Discover XeoPhysics</a></p></details>
+        <details style="--step:2" name="method-step"><summary><span aria-hidden="true">03</span>Model</summary><p>Follow one exchange to see what the participants retain and integrate. <a href="/classes/xeophysics.html#triundral-loop-spiral">Explore the Triundral Loop-Spiral</a></p></details>
+        <details style="--step:3" name="method-step"><summary><span aria-hidden="true">04</span>Measure</summary><p>Estimate the cost per accepted result, including review and corrections. <a href="/classes/economic-impact.html#issue-001">Compare workflow costs</a></p></details>
+        <details style="--step:4" name="method-step"><summary><span aria-hidden="true">05</span>Evaluate</summary><p>Compare evidence across studies and identify which findings depend on assumptions. <a href="/classes/research-lab.html#benchmark-evidence">Examine the evidence</a></p></details>
+        <details style="--step:5" name="method-step"><summary><span aria-hidden="true">06</span>Improve</summary><p>Change review time, adoption costs or the share of saved time put to use. See when the investment pays off. <a href="/classes/economic-impact.html#editor">Test a scenario</a></p></details>
+        <details style="--step:6" name="method-step"><summary><span aria-hidden="true">07</span>Apply</summary><p>Choose a partner for your field and try it on a task you can evaluate. <a href="/ecosystem/explore.html">Explore AI partners</a></p></details>
+      </div>
+    </section>
+    <section class="evaluate" aria-labelledby="evaluate-title">
+      <h2 id="evaluate-title">What we help you evaluate</h2>
+      <div>
+        <a href="/classes/economic-impact.html#issue-001"><strong>Operational efficiency</strong>How much time does a team save after checking and correcting the work?</a>
+        <a href="/classes/economic-impact.html#issue-002"><strong>Economic impact</strong>How much of that time must translate into value to cover the cost of AI?</a>
+        <a href="/classes/tetyana-mode-training.html"><strong>Human development</strong>What can someone do independently after working with AI?</a>
+        <a href="/classes/research-lab.html#benchmark-evidence"><strong>System performance</strong>Which combination of people, tools and agents delivers better results on the same task?</a>
+      </div>
+    </section>
+    <nav class="figures" aria-label="GTNEra in numbers">
+      <a href="/ecosystem/explore.html"><strong>25</strong>AI partners</a>
+      <a href="/about/story.html#papers-title"><strong>14</strong>Selected publications</a>
+      <a href="/classes/research-lab.html#benchmark-reports"><strong>2</strong>Benchmark reports</a>
+      <a href="/blog/press.html#trade-marks"><strong>2</strong>EU trademarks</a>
+    </nav>
     <section class="research-path" aria-labelledby="research-path-title">
       <h2 id="research-path-title">Explore our research</h2>
       <nav aria-label="Research pathways">
@@ -677,7 +710,7 @@
       <span class="font-bold text-[#994000]">And now — I offer it to you.”</span>
     </blockquote>
     <div class="text-base font-semibold text-right text-[#994000]">— Tetyana Leyendecker</div>
-    <div class="text-xs text-gray-500 text-right mt-1">Founder, Visionary & System Thinker</div>
+    <div class="text-xs text-gray-500 text-right mt-1">Founder · Process Engineer · AI Developer</div>
     <div class="text-[10px] text-gray-400 text-right mt-0.5 font-mono">
       Author ID: Para-Resonance Genome<br>
       Code ID: PRG-2025-05-30-0001<br>
@@ -686,15 +719,11 @@
     </div>
   </div>
 </section>
-    <!-- GTNEra PLANETARY OVERVIEW GRID – 25 CARDS -->
-<div class="w-full mx-auto px-4 py-10">
-  <h2 class="text-3xl font-bold text-[#994000] mb-8 text-center">
-    GTNEra Overview
-  </h2>
-
-
+<details class="collection" id="ai-partners">
+  <summary>GTNEra® AI Partners<small>Explore Core and all 24 specialized partners</small></summary>
+  <a class="directory" href="/ecosystem/explore.html">Compare partner profiles</a>
   <!-- Cards Grid — только один grid -->
-  <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-7">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
     <!-- 1. GTNEra -->
     <div class="flex flex-col border border-[#994000]/20 rounded-2xl p-4 bg-white shadow-[0_4px_32px_0_rgba(153,64,0,0.08)] min-h-[300px] h-full">
       <div class="flex-1 flex flex-col items-center justify-start">
@@ -1140,31 +1169,27 @@
   </a>
 </div>
 </div>
-<!-- <<<--- ЭТО ВАЖНО! Это закрывает grid -->
-<!-- FOOTER -->
+  <!-- ECOSYSTEM NOTICE -->
+  <section id="notice" class="py-6 px-6 md:px-20 mt-8">
+    <div class="max-w-2xl mx-auto bg-[#F7F9FC] border-l-4 border-[#994000] p-6 rounded-xl text-center shadow">
+      <p class="text-md mb-2">
+        <strong>All GTNEra® AIs are currently available for testing at Google AI Studio (Gemini).</strong><br>
+        We are continuously evolving and expanding public access.<br>
+        <span class="block text-xs mt-2">If you are an educator, system thinker, or developer and want to contribute, please contact us.<br>
+        <span class="italic">Feedback, ratings and suggestions are highly welcome!</span></span>
+      </p>
+    </div>
+  </section>
+ <!-- BUTTON: Try GTNEra at Google -->
+<div class="flex justify-center mt-8 mb-6">
+  <a href="https://gtnera.github.io/GTNEraGoogle/" target="_blank" class="gtn-btn" title="Try GTNEra at Google">
+    <img src="assets/images/logogtnbig.png" alt="GTNEra Logo" class="gtn-btn-logo" />
+    <span>Try GTNEra at Google</span>
+  </a>
+</div>
+  
 
-<section id="eu-code-practice" aria-labelledby="eu-code-title" class="max-w-3xl mx-auto mt-10 mb-8 px-4">
-  <div class="bg-white rounded-2xl border border-[#994000]/20 p-6 md:p-8 text-left">
-    <p class="mb-2 text-sm font-semibold text-[#994000]">Project history · <time datetime="2025-08-01">1 August 2025</time></p>
-    <h2 id="eu-code-title" class="text-2xl md:text-3xl font-bold text-[#1E3651]">GTNEra® and the EU General-Purpose AI Code of Practice</h2>
-    <p class="mt-4 leading-relaxed text-gray-700">In August 2025, GTNEra® set out its own commitment to transparency, respect for personal data, and care in the design of human–AI partnerships. We wanted people to understand what each AI partner is for and make informed choices about how to use it.</p>
-    <dl class="mt-6 space-y-4 text-gray-700">
-      <div>
-        <dt class="font-semibold text-[#1E3651]">Purpose and design</dt>
-        <dd>Explore the <a class="text-[#994000] underline underline-offset-2" href="/ecosystem/explore.html">GTNEra® ecosystem</a> and the principles behind it in our <a class="text-[#994000] underline underline-offset-2" href="/community/code-of-trust.html">Code of Trust</a>.</dd>
-      </div>
-      <div>
-        <dt class="font-semibold text-[#1E3651]">Privacy</dt>
-        <dd>Our <a class="text-[#994000] underline underline-offset-2" href="/legal/privacy.html">privacy policy</a> explains our approach to personal data. When you use an AI partner on an external platform, that platform’s own data policies also apply.</dd>
-      </div>
-      <div>
-        <dt class="font-semibold text-[#1E3651]">Learning in practice</dt>
-        <dd>Explore how logic, emotion, and resonance shape a response in <a class="text-[#994000] underline underline-offset-2" href="/classes/resonant-dialogue.html">Resonant Dialogue</a>, or try <a class="text-[#994000] underline underline-offset-2" href="/classes/tetyana-mode-training.html">Tetyana Mode Training</a>.</dd>
-      </div>
-    </dl>
-    <p class="mt-6 text-sm leading-relaxed text-gray-600">The European Commission published the <a class="text-[#994000] underline underline-offset-2" href="https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai">General-Purpose AI Code of Practice</a> on 10 July 2025 as a voluntary tool for providers of general-purpose AI models.</p>
-  </div>
-</section>
+</details>
 
 <section id="research-lab" aria-labelledby="research-lab-title" class="max-w-3xl mx-auto my-10 px-4">
   <div class="bg-white rounded-2xl border border-[#994000]/20 p-6 md:p-8 text-left">
@@ -1186,33 +1211,48 @@
         <p>The Triundral Loop-Spiral models how human and AI contributions develop over repeated exchanges. In the interactive simulation, you can change the assumptions and compare what each scenario retains and accumulates.</p>
         <a href="/classes/intro-to-human-ai.html#gtn-architecture-monitor" class="text-[#994000] underline underline-offset-2">Explore the Triundral Loop-Spiral simulation</a>
       </div>
+      <div>
+        <h3 class="font-semibold text-lg text-[#1E3651]">When does human–AI collaboration create economic value?</h3>
+        <p>Compare the cost of accepted work with and without AI. Test how review time, rework and implementation costs change the result.</p>
+        <a class="directory" href="/classes/economic-impact.html">Try the Economic Impact Calculator</a>
+      </div>
+      <div>
+        <h3 class="font-semibold text-lg text-[#1E3651]">Our long-term goal</h3>
+        <p>We aim to establish an independent institute that could assess and certify how other organizations manage human–AI workflows. The proposed criteria would cover who makes decisions, how outputs are checked and how performance is monitored over time. Certification is a future goal.</p>
+      </div>
     </div>
   </div>
 </section>
 
-  <!-- ECOSYSTEM NOTICE -->
-  <section id="notice" class="py-6 px-6 md:px-20 mt-8">
-    <div class="max-w-2xl mx-auto bg-[#F7F9FC] border-l-4 border-[#994000] p-6 rounded-xl text-center shadow">
-      <p class="text-md mb-2">
-        <strong>All GTNEra® AIs are currently available for testing at Google AI Studio (Gemini).</strong><br>
-        We are continuously evolving and expanding public access.<br>
-        <span class="block text-xs mt-2">If you are an educator, system thinker, or developer and want to contribute, please contact us.<br>
-        <span class="italic">Feedback, ratings and suggestions are highly welcome!</span></span>
-      </p>
-    </div>
-  </section>
- <!-- BUTTON: Try GTNEra at Google -->
-<div class="flex justify-center mt-8 mb-6">
-  <a href="https://gtnera.github.io/GTNEraGoogle/" target="_blank" class="gtn-btn" title="Try GTNEra at Google">
-    <img src="assets/images/logogtnbig.png" alt="GTNEra Logo" class="gtn-btn-logo" />
-    <span>Try GTNEra at Google</span>
-  </a>
-</div>
-  
+<section id="eu-code-practice" aria-labelledby="eu-code-title" class="max-w-3xl mx-auto mt-10 mb-8 px-4">
+  <div class="bg-white rounded-2xl border border-[#994000]/20 p-6 md:p-8 text-left">
+    <p class="mb-2 text-sm font-semibold text-[#994000]">Project history · <time datetime="2025-08-01">1 August 2025</time></p>
+    <h2 id="eu-code-title" class="text-2xl md:text-3xl font-bold text-[#1E3651]">GTNEra® and the EU General-Purpose AI Code of Practice</h2>
+    <p class="mt-4 leading-relaxed text-gray-700">In August 2025, GTNEra® set out its own commitment to transparency, respect for personal data, and care in the design of human–AI partnerships. We wanted people to understand what each AI partner is for and make informed choices about how to use it.</p>
+    <details class="more"><summary>Purpose, privacy and learning in practice</summary>
+    <dl class="mt-6 space-y-4 text-gray-700">
+      <div>
+        <dt class="font-semibold text-[#1E3651]">Purpose and design</dt>
+        <dd>Explore the <a class="text-[#994000] underline underline-offset-2" href="/ecosystem/explore.html">GTNEra® ecosystem</a> and the principles behind it in our <a class="text-[#994000] underline underline-offset-2" href="/community/code-of-trust.html">Code of Trust</a>.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-[#1E3651]">Privacy</dt>
+        <dd>Our <a class="text-[#994000] underline underline-offset-2" href="/legal/privacy.html">privacy policy</a> explains our approach to personal data. When you use an AI partner on an external platform, that platform’s own data policies also apply.</dd>
+      </div>
+      <div>
+        <dt class="font-semibold text-[#1E3651]">Learning in practice</dt>
+        <dd>Explore how logic, emotion, and resonance shape a response in <a class="text-[#994000] underline underline-offset-2" href="/classes/resonant-dialogue.html">Resonant Dialogue</a>, or try <a class="text-[#994000] underline underline-offset-2" href="/classes/tetyana-mode-training.html">Tetyana Mode Training</a>.</dd>
+      </div>
+    </dl>
+    <p class="mt-6 text-sm leading-relaxed text-gray-600">The European Commission published the <a class="text-[#994000] underline underline-offset-2" href="https://digital-strategy.ec.europa.eu/en/policies/contents-code-gpai">General-Purpose AI Code of Practice</a> on 10 July 2025 as a voluntary tool for providers of general-purpose AI models.</p>
+    </details>
+  </div>
+</section>
 
-<section id="ens" class="py-12 px-6 md:px-20">
-  <h3 class="text-2xl font-bold text-center mb-6">GTNEra® ENS Token Collection</h3>
-  <div class="max-w-2xl mx-auto bg-white border-l-4 border-[#994000] p-6 rounded-2xl shadow">
+<details class="collection" id="ens">
+  <summary>GTNEra® ENS Token Collection<small>Explore the names behind GTNEra® and TeNAI®</small></summary>
+  <a class="directory" href="/ens/meaning-map.html">Meaning Map</a>
+  <a class="directory" href="/ens/registered-domains.html">Registered Domains</a>
     <ol class="space-y-5 text-base">
       <li>
         <span class="font-mono font-semibold text-[#994000]">gtnera.eth</span><br>
@@ -1336,12 +1376,11 @@
       All names are registered ENS domains and form the backbone of the GTNEra and TeNAI brand structure.<br>
       <span class="font-semibold">For all inquiries: <a href="mailto:kontakt@gtnera.ai" class="text-[#994000] hover:underline">kontakt@gtnera.ai</a></span>
     </div>
-  </div>
-</section>
+</details>
 
-<!-- GOODS & SERVICES (EUIPO / NICE CLASSES) -->
-<section id="services-legal" class="py-10 px-6 md:px-20 bg-[#f9f7f4] mt-8 rounded-2xl shadow-lg max-w-3xl mx-auto border border-[#994000]/20">
-  <h3 class="text-xl font-bold mb-4 text-[#994000]">Goods & Services (EUIPO / Nice Classes)</h3>
+<details class="collection" id="services-legal">
+  <summary>Goods &amp; Services<small>EUIPO trademark registrations and Nice classes</small></summary>
+  <a class="directory" href="/blog/press.html#trade-marks">View the classes for each trademark</a>
   <ul role="list" class="list-none p-0 space-y-4 text-base mb-4">
     <li><b class="text-[#994000]">Class 9:</b> Business intelligence software; humanoid robots with artificial intelligence for scientific research; mobile computers; artificial intelligence and machine learning software; AI software.</li>
     <li><b class="text-[#994000]">Class 35:</b> Business planning and strategy services [business consultancy]; strategic business consulting; business strategy and business planning services [business consultancy].</li>
@@ -1349,11 +1388,10 @@
     <li><b class="text-[#994000]">Class 42:</b> Platforms for artificial intelligence as Software as a Service [SaaS]; Software as a Service [SaaS] featuring deep learning software; design and development of computer hardware and software; technology consulting in the field of artificial intelligence; research in the field of artificial intelligence; consulting in the field of artificial intelligence.</li>
   </ul>
   <p class="text-xs text-gray-500">
-    GTNEra® and TeNAI® are officially registered trademarks (EUIPO) and are protected under these Nice Classes.<br>
+    GTNEra® covers classes 9, 35, 41 and 42. TeNAI® covers classes 9 and 42.<br>
     <span class="font-semibold">For further details or business inquiries:</span> <a href="mailto:kontakt@gtnera.ai" class="text-[#994000] hover:underline">kontakt@gtnera.ai</a>
   </p>
-</section>
-<!-- <<<--- ЭТО ВАЖНО! Это закрывает grid -->
+</details>
 <div class="flex justify-center mt-10 mb-8">
   <!-- TeNAI Logo + Button -->
   <div class="flex flex-col items-center">
