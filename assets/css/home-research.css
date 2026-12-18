@@ -44,7 +44,7 @@
 .figures {grid-template-columns:repeat(4,1fr);text-align:center;color:#45586e;font-size:.9rem}
 .figures strong {font-size:1.95rem;color:#994000;line-height:1.15}
 .figures a:hover,.evaluate a:hover strong {text-decoration:underline;text-underline-offset:.18em}
-#research-lab>div {background:#162e48;border:none}
+#research-lab>div {background:#020711;border:none}
 #research-lab :is(h2,h3) {color:white}
 #research-lab p {color:#e1eaf4}
 #research-lab a {color:#ffbe8e}
@@ -60,3 +60,72 @@
   .gtn-intro .gtn-start {gap:.85rem;font-size:.94rem}
   .gtn-intro .gtn-start a:first-child {text-align:center;width:100%}
 }
+
+/* Blend the edges of the original banner into its sampled background. */
+#research-lab img {
+  -webkit-mask-image:linear-gradient(transparent,#000 5% 95%,transparent),linear-gradient(90deg,transparent,#000 4% 96%,transparent);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(transparent,#000 5% 95%,transparent),linear-gradient(90deg,transparent,#000 4% 96%,transparent);
+  mask-composite:intersect;
+}
+#research-lab>div {box-shadow:0 12px 32px #142d461c}
+#overview>div {
+  background:linear-gradient(145deg,#eaf1f9,#f4f1f8 42%,#faf6f2 76%,#edf2f8);
+  border-color:#dae1ec;
+  box-shadow:0 12px 34px #233b5610;
+}
+#overview .grid>div {
+  border-color:#fff;
+  background:#ffffffec;
+  box-shadow:0 3px 12px #2539570c,0 1px 3px #25395708;
+}
+#overview h2 span {color:#62537b}
+#overview h2+div {font-weight:400;color:#47586c}
+#overview h2+div span {font-weight:400}
+
+.collection,#eu-code-practice>div {
+  --ink:#335d86;
+  --mist:#e8f1fb;
+  border:1px solid #dfe4ec;
+  border-radius:1.15rem;
+  background:linear-gradient(112deg,var(--mist),#faf9fd 52%,#fff8f1);
+  box-shadow:0 6px 20px #233b560b;
+}
+#research-lab,#eu-code-practice {padding-inline:0;margin-block:1.25rem}
+#ens {--ink:#694f87;--mist:#f0eafa}
+#services-legal {--ink:#904216;--mist:#fbeee4;background:linear-gradient(110deg,var(--mist),#fcf9f6 50%,#eff3fa)}
+#eu-code-practice>div {padding:clamp(1rem,3vw,1.5rem)}
+#eu-code-practice>div>p:first-child {font-size:.77rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+#eu-code-title {font-size:clamp(1.25rem,2.4vw,1.55rem);text-wrap:balance;line-height:1.25}
+#eu-code-practice .more summary,.collection summary {
+  width:100%;
+  padding-right:3rem;
+  color:#1e3651;
+}
+#eu-code-practice .more summary {color:#994000}
+#eu-code-practice .more summary::before,.collection summary::before {
+  content:"";
+  position:absolute;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  width:2.25rem;
+  height:2.25rem;
+  background:#ffffffd9;
+  border:1px solid #233b561c;
+  box-shadow:0 2px 6px #233b560c;
+  border-radius:50%;
+}
+#eu-code-practice .more summary::after,.collection summary::after {
+  right:.84rem;
+  border-color:var(--ink);
+  width:.56rem;
+  height:.56rem;
+}
+#eu-code-practice .more summary:is(:hover,:focus-visible)::before,
+.collection summary:is(:hover,:focus-visible)::before {background:var(--ink)}
+#eu-code-practice .more summary:is(:hover,:focus-visible)::after,
+.collection summary:is(:hover,:focus-visible)::after {border-color:white}
+.collection[open] {background:linear-gradient(transparent 0,white 10rem),linear-gradient(115deg,var(--mist),#fcfafd 55%,#fff8f1)}
+.collection[open] .directory {margin-top:0}
+.collection summary small {color:#47586c}
