@@ -1,0 +1,219 @@
+#gtnera-transparent-process {
+  color: #e8eef5;
+  background: #101f34;
+  border-radius: 18px;
+  overflow: hidden;
+  font-family: inherit;
+  position: relative;
+}
+#gtnera-transparent-process * {
+  box-sizing: border-box;
+}
+#gtnera-transparent-process .head {
+  padding: 25px 25px 8px;
+  display: flex;
+  gap: 14px;
+  justify-content: space-between;
+  align-items: start;
+}
+#gtnera-transparent-process .brand {
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #a6bccf;
+  margin-bottom: 12px;
+}
+#gtnera-transparent-process h3 {
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: -0.8px;
+  margin: 0;
+}
+#gtnera-transparent-process .tag {
+  font-size: 11px;
+  color: #8b9cad;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+#gtnera-transparent-process .views {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  padding: 14px 25px 0;
+}
+#gtnera-transparent-process button {
+  font-family: inherit;
+  color: #a9b7c7;
+  background: #131b28;
+  border: 1px solid #293347;
+  border-radius: 7px;
+  padding: 10px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  min-height: 42px;
+}
+#gtnera-transparent-process button[aria-pressed="true"] {
+  color: #f3f5fa;
+  border-color: #8a9fb9;
+  background: #624784;
+}
+#gtnera-transparent-process button:focus-visible,
+#gtnera-transparent-process a:focus-visible {
+  outline: 2px solid #adcfff;
+  outline-offset: 3px;
+}
+#gtnera-transparent-process canvas {
+  display: block;
+  width: 100%;
+  height: 350px;
+  touch-action: pan-y;
+}
+#gtnera-transparent-process .bottom {
+  padding: 0 25px 22px;
+}
+#gtnera-transparent-process .phase {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+#gtnera-transparent-process .phase button {
+  flex: 1;
+  padding: 9px 7px;
+  font-size: 11px;
+}
+#gtnera-transparent-process .detail {
+  color: #b6c4d3;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 48px;
+}
+#gtnera-transparent-process .foot {
+  margin-top: 17px;
+  border-top: 1px solid #202b3d;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 11px;
+  color: #b8c8de;
+}
+#gtnera-transparent-process a {
+  color: #d0e7ff;
+  text-decoration: none;
+  font-size: 13px;
+}
+#gtnera-transparent-process .legend {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: #a4b4c7;
+  margin-top: 10px;
+}
+#gtnera-transparent-process .legend span::before {
+  content: "●";
+  color: var(--dot);
+  margin-right: 6px;
+}
+@media (max-width: 450px) {
+  #gtnera-transparent-process .head {
+    padding: 21px 17px 4px;
+  }
+  #gtnera-transparent-process .views {
+    padding: 12px 17px 0;
+    gap: 5px;
+  }
+  #gtnera-transparent-process .views button {
+    font-size: 11px;
+    padding: 8px 9px;
+  }
+  #gtnera-transparent-process .bottom {
+    padding: 0 17px 18px;
+  }
+  #gtnera-transparent-process h3 {
+    font-size: 21px;
+  }
+  #gtnera-transparent-process canvas {
+    height: 300px;
+  }
+  #gtnera-transparent-process .phase button {
+    flex-basis: 29%;
+  }
+  #gtnera-transparent-process .foot {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+#gtnera-transparent-process {
+  text-align: left;
+  overflow-wrap: normal;
+  line-height: 1.5;
+}
+#gtnera-transparent-process h3 {
+  color: white;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+#gtnera-transparent-process .head {
+  padding-bottom: 0;
+}
+#gtnera-transparent-process canvas {
+  height: auto;
+}
+#gtnera-transparent-process button {
+  font-weight: 550;
+  color: #d4deed;
+  min-height: 44px;
+}
+#gtnera-transparent-process button:hover {
+  border-color: #cddaf3;
+}
+#gtnera-transparent-process .views button,
+#gtnera-transparent-process .phase button {
+  flex: 1 1 auto;
+  font-size: 13px;
+  padding: 8px;
+}
+#gtnera-transparent-process .detail {
+  font-size: 0.92rem;
+  color: #e3eaf4;
+  min-height: 5em;
+  margin-top: 0.85rem;
+}
+#gtnera-transparent-process .legend {
+  font-size: 0.8rem;
+  color: #d3dfee;
+  gap: 0.35rem 0.85rem;
+  margin: 0 0 1rem;
+}
+#gtnera-transparent-process .foot {
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+#gtnera-transparent-process a {
+  text-decoration: underline;
+}
+#gtnera-transparent-process .pause {
+  margin-left: auto;
+  padding: 0.35rem 0.65rem;
+}
+#gtnera-transparent-process [hidden] {
+  display: none;
+}
+@media (max-width: 600px) {
+  #gtnera-transparent-process {
+    margin-inline: -0.75rem;
+  }
+  #gtnera-transparent-process .head {
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  #gtnera-transparent-process .pause {
+    margin-left: 0;
+  }
+}
+#gtnera-transparent-process button {
+  scroll-margin-block: 6rem 1rem;
+}
