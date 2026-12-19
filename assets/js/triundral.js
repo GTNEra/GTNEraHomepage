@@ -53,9 +53,13 @@
         draw();
       }),
   );
+  const largeScreen = matchMedia("(min-width: 1024px)");
+  let desktop = false;
+  largeScreen.addEventListener("change", resize);
   function resize() {
     W = canvas.clientWidth;
-    H = W < 450 ? 300 : 350;
+    desktop = largeScreen.matches && W >= 500;
+    H = desktop ? 428 : W < 450 ? 300 : 350;
     canvas.style.height = H + "px";
     canvas.width = W * 2;
     canvas.height = H * 2;
@@ -88,7 +92,8 @@
     const a = project(...p);
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.shadowBlur = size * 4;
+    if (desktop) size *= 1.24;
+    ctx.shadowBlur = size * (desktop ? 2.5 : 4);
     ctx.shadowColor = color;
     ctx.fillStyle = color;
     ctx.beginPath();
@@ -99,8 +104,13 @@
   function label(p, s, color = "#a8bad0", dy = 0) {
     const a = project(...p);
     ctx.fillStyle = color;
-    ctx.font = "12px Arial";
+    ctx.font = desktop ? "600 14px Arial" : "12px Arial";
     ctx.textAlign = "center";
+    if (desktop) {
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#101f34";
+      ctx.strokeText(s, a[0], a[1] + dy, W * 0.76);
+    }
     ctx.fillText(s, a[0], a[1] + dy, W * 0.76);
   }
   function loop(a) {
@@ -120,7 +130,7 @@
     grad.addColorStop(1, "#101f34");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, W, H);
-    const shell = view === "architecture" ? 0.95 : 0.48;
+    const shell = view === "architecture" ? 0.95 : desktop ? 0.62 : 0.48;
     for (let j = 0; j < 18; j++) {
       let a = (j / 17) * Math.PI;
       let pts = [];
@@ -132,7 +142,7 @@
           0.59 * Math.cos(a),
         ]);
       }
-      path(pts, `rgba(137,176,219,${shell * 0.24})`, 0.7);
+      path(pts, `rgba(137,176,219,${shell * 0.24})`, desktop ? 0.9 : 0.7);
     }
     for (let j = 0; j < 8; j++) {
       const a = (j / 8) * Math.PI;
@@ -145,7 +155,7 @@
           0.59 * Math.sin(b),
         ]);
       }
-      path(pts, `rgba(137,176,219,${shell * 0.38})`, 0.7);
+      path(pts, `rgba(137,176,219,${shell * 0.38})`, desktop ? 0.9 : 0.7);
     }
     const faint = view === "ontology" ? 0.3 : 1;
     for (let half = 0; half < 2; half++) {
@@ -155,9 +165,9 @@
       path(
         pts,
         half
-          ? `rgba(97,182,255,${faint * 0.6})`
-          : `rgba(255,171,105,${faint * 0.6})`,
-        1.5,
+          ? `rgba(97,182,255,${faint * (desktop ? 0.86 : 0.6)})`
+          : `rgba(255,171,105,${faint * (desktop ? 0.86 : 0.6)})`,
+        desktop ? 2.2 : 1.5,
       );
     }
     if (view !== "architecture") {
@@ -179,7 +189,7 @@
       [0, 0, 0],
       stage > 0 ? "RPN · Q_res" : "Potential RPN",
       "#cfbaff",
-      -64,
+      desktop ? -74 : -64,
     );
     if (stage >= 1) {
       for (let k = 0; k < 16; k++) {
@@ -224,14 +234,14 @@
         [0, 0, -0.48],
         stage >= 3 ? "Integrated state · M_acc" : "Retained outcomes · Q_ret",
         "#d0b9f6",
-        32,
+        desktop ? 76 : 32,
       );
     }
     if (view === "architecture") {
       label([0, 0, 0.65], "System boundary", "#b7c8dd", -32);
     }
     if (stage === 4) {
-      ctx.font = "12px Arial";
+      ctx.font = desktop ? "600 14px Arial" : "12px Arial";
       ctx.textAlign = "center";
       ctx.fillStyle = "#d7e3f3";
       ctx.fillText(
@@ -241,7 +251,7 @@
         W - 18,
       );
     } else {
-      ctx.font = "11px Arial";
+      ctx.font = desktop ? "13px Arial" : "11px Arial";
       ctx.textAlign = "center";
       ctx.fillStyle = "#bbcce1";
       ctx.fillText(
