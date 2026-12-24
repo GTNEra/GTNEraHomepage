@@ -1,0 +1,29 @@
+nav.classes-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+  max-width: 40rem;
+  margin-inline: auto;
+}
+nav.classes-switcher > a {
+  display: flex;
+  align-items: center;
+  min-height: 2.875rem;
+  text-align: left;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+nav.classes-switcher > a:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+nav.classes-switcher:not(.mb-10) { width: calc(100% - 2rem); }
+@media (max-width: 36rem) {
+  nav.classes-switcher {
+    gap: .5rem;
+  }
+  nav.classes-switcher > a {
+    padding: .625rem .75rem;
+    font-size: .875rem;
+    line-height: 1.3;
+  }
+}
