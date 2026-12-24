@@ -49,3 +49,13 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}th:fi
 
 #wizard,main :focus{scroll-margin-top:6rem}
 .assessment-links{text-align:center}
+#report .meta{font-size:.85rem}
+@media print{
+  #report .meta{font-size:8pt}
+  #report .row,#report details p,#report .metric{break-inside:avoid}
+  #report summary{break-after:avoid}
+  #report .metric strong{font-size:13pt}
+  #report h3{font-size:11pt}
+  #report p,#report h3{margin:3pt 0}
+  #report .row{margin:2pt 0}
+}

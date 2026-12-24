@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/assessment-nav.css">
-<link rel="stylesheet" href="/assets/css/assessment.css?v=2">
+<link rel="stylesheet" href="/assets/css/assessment.css?v=3">
 <script defer src="/assets/js/assessment-nav.js"></script>
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "creator": {"@type": "Person", "name": "Tetyana Leyendecker"}
 }
 </script>
-<script defer src="/assets/js/assessment.js"></script>
+<script defer src="/assets/js/assessment.js?v=3"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 </head>
 <body>
@@ -344,7 +344,8 @@
 <section>
 <h2>What counts as a finished result?</h2>
 <p>Choose one repeatable process. Hold monthly volume and quality constant in both scenarios.</p>
-<div class="example"><div><strong>Try a manufacturer’s quotation process</strong><br>Follow 200 quotes through sales, engineering and approval. All figures are illustrative.</div><button id="sample" type="button">Load example</button></div>
+<div class="example"><div><strong>Sales Quotation</strong><br>Follow 200 monthly quotes through sales, engineering and approval. Illustrative figures.</div><button id="sample" type="button" aria-label="Load Sales Quotation example">Load example</button></div>
+<div class="example"><div><strong>Release of Manufacturing Drawings</strong><br>See how faster engineering shifts work to quality assurance across 60 sets a month. Illustrative figures.</div><button id="drawings" type="button" aria-label="Load manufacturing drawings example">Load example</button></div>
 <div class="fields">
 <label>Industry <span>Optional</span><select id="industry"><option value="">Select an industry</option><option>Manufacturing</option><option>Engineering</option><option>Retail</option><option>Logistics</option><option>Financial services</option><option>Healthcare</option><option>Education</option><option>Public administration</option><option>Research</option><option>Other</option></select></label>
 <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option><option>CAD</option><option>UAH</option></select></label>
@@ -367,7 +368,7 @@
 <div class="fields">
 <label>One-time setup<input type="number" id="setup" min="0" max="1000000000" step="0.01" required></label>
 <label>Monthly fixed costs<input type="number" id="fixed" min="0" max="1000000000" step="0.01" required></label>
-<label>AI cost per accepted result<input id="unit" type="number" step="any" min="0" max="1000000" required></label>
+<label>Variable AI cost per accepted result<input id="unit" type="number" step="any" min="0" max="1000000" required><span>Include retries and failed attempts. Divide all variable AI charges by accepted results.</span></label>
 <label>Realised share (%)<input type="number" id="share" min="0" max="100" step="any" required></label>
 </div>
 <p class="note">Enter 0 for costs that do not apply. If 10 hours are freed and only 4 replace overtime or serve productive work, enter 40%. Redeployed time is not necessarily a cash saving. Extra workload is charged in full.</p>

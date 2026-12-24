@@ -13,14 +13,18 @@ function assess({volume, stages, setup, fixed, unit, share}) {
     return {name,current,future,delta};
   });
   const monthly=fixed+unit*volume, cost=setup+12*monthly;
-  const annual=p=>12*(gain*p/100-burden)-cost;
-  const net=annual(share), recurring=gain*share/100-burden-monthly;
+  // Cancel floating-point noise when the two sides balance.
+  const difference=(a,b)=>Math.abs(a-b)<=Number.EPSILON*16*Math.max(Math.abs(a),Math.abs(b))?0:a-b;
+  const annual=p=>difference(12*gain*p/100,12*burden+cost);
+  const net=annual(share), recurring=difference(gain*share/100,burden+monthly);
   return {rows,base,assisted,released,extra,gain,burden,cost,monthly,annual,net,
     roi:cost?100*net/cost:null, threshold:gain?100*(cost/12+burden)/gain:null,
     payback:setup && recurring>0 ? setup/recurring:null};
 }
 
 if(typeof document!=='undefined'){
+const model='1.1';
+const calculator=document.querySelector('link[rel="canonical"]').href;
 const $=id=>document.getElementById(id);
 const form=$('wizard'), sections=[...form.querySelectorAll('section')];
 let step=0, example=false, data=[];
@@ -59,19 +63,31 @@ function report(){
   const input=inputs(), {volume,share,setup,fixed,unit,stages}=input;
   const m=assess(input), title=$('process').value.trim(), criteria=$('criteria').value.trim();
   const source=(example?'Illustrative starting point · ':'')+$('source').value;
-  const threshold=m.threshold===null?(m.cost+m.burden?'No released value':'No cost to recover'):
-    m.threshold>100+1e-8?'Above 100%':format(Math.ceil(m.threshold*10-1e-9)/10)+'%';
+  const date=new Date().toLocaleDateString('sv-SE');
+  const impossible=m.annual(100)<0;
+  const pct=n=>n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
+  const threshold=m.threshold===null?(impossible?'Unreachable':'0.00%'):pct(m.threshold);
   const pay=!setup?'No setup cost':m.payback===null?'No payback':format(m.payback)+' months';
-  const metrics=[['First-year net value',money(m.net)],['First-year ROI',m.roi===null?'No AI cost':format(m.roi)+'%'],['Break-even share',threshold],['Setup payback',pay]];
-  const ledger=[['Monthly labour cost today',m.base],['Monthly labour cost with AI',m.assisted],['Current cost per result',m.base/volume],['With AI per result incl. year-one setup', (m.assisted+m.cost/12)/volume],['Annual value of released time at '+share+'%',12*m.gain*share/100],['Annual extra labour cost',12*m.burden],['First-year AI costs incl. setup',m.cost]];
-  const scenarios=[...new Set([0,share,50,100])].sort((a,b)=>a-b);
+  const metrics=[['First-year net value',money(m.net)],['First-year ROI',m.roi===null?'N/A · zero AI cost':pct(m.roi)],['Year-one break-even share',threshold],['Setup payback',pay]];
+  const ledger=[
+    ['Monthly labour cost today',m.base],['Monthly labour cost with AI',m.assisted],
+    ['Current cost per result',m.base/volume],['With AI per result incl. year-one setup', (m.assisted+m.cost/12)/volume],
+    ['Annual value of released hours at 100%',12*m.gain],
+    ['Annual extra labour cost',12*m.burden],
+    ['Potential annual labour savings at 100%',12*(m.gain-m.burden)],
+    ['Modelled annual labour benefit at '+share+'% after extra work',12*(m.gain*share/100-m.burden)],
+    ['First-year AI costs incl. setup',m.cost]];
+  const scenarios=[...new Set([0,share,50,90,100])].sort((a,b)=>a-b);
   const max=Math.max(1,...scenarios.map(x=>Math.abs(m.annual(x))));
   const bottleneck=m.rows.reduce((a,b)=>a.delta<b.delta?a:b);
   let advice=m.net>0.005?'Test the assumptions in a small pilot. Track how much released time actually replaces paid work or produces useful output.':
-    m.annual(100)<-0.005?'Even full use of released hours cannot cover year-one costs. Review the workflow or costs before scaling.':
+    impossible?'Year-one break-even is impossible at these inputs. Even 100% realisation cannot cover costs. Review the workflow or costs before scaling.':
     m.gain?'Check whether the break-even share is realistic before committing to a rollout.':'No measurable labour benefit yet. Check the baseline and the scope of the comparison.';
   if(m.extra>0.001)advice+=' Check capacity in '+bottleneck.name+' first. It needs '+format(-bottleneck.delta)+' extra hours each month.';
-  $('report').innerHTML='<small>Planning estimate · '+esc(source)+'</small><h2>'+esc(title)+'</h2><p>'+esc($('industry').value||'Workflow')+' · '+format(volume)+' accepted results/month · '+$('currency').value+'</p><p>Acceptance criteria: '+esc(criteria)+'</p>'+
+  const metadata='Calculated '+date+' · GTNEra® AI Value Assessment · Model '+model;
+  const assumptions='Released hours are credited at '+share+'%. Additional hours are charged in full. Volume and quality stay constant for 12 months. Variable costs include retries.';
+  $('report').innerHTML='<p class="meta">'+metadata+'<br><a href="'+calculator+'">'+calculator+'</a></p>'+
+    '<small>Planning estimate · '+esc(source)+'</small><h2>'+esc(title)+'</h2><p>'+esc($('industry').value||'Workflow')+' · '+format(volume)+' accepted results/month · '+$('currency').value+'</p><p>Acceptance criteria: '+esc(criteria)+'</p>'+
     '<div class="metrics">'+metrics.map(([k,v])=>'<div class="metric">'+k+'<strong>'+v+'</strong></div>').join('')+'</div>'+
     '<p class="note"><strong>Before you scale</strong><br>'+esc(advice)+' Compare the same work at the same quality. Count rejections, corrections and sign-off time.</p>'+
     '<h3>Where the work moves</h3><p>Human hours per month · '+format(m.released)+' released, '+format(m.extra)+' added.</p>'+
@@ -80,10 +96,10 @@ function report(){
     '<h3>How much time will become value?</h3><p>First-year net value by realised share. Bar length shows the size of the gain or loss.</p>'+
     scenarios.map(x=>'<div class="row"><span>'+x+'%'+(x===share?' · Your estimate':'')+'</span><strong>'+money(m.annual(x))+'</strong></div><div class="bar"><div style="width:'+100*Math.abs(m.annual(x))/max+'%;background:'+(m.annual(x)<0?'var(--rust)':'var(--green)')+'"></div></div>').join('')+
     '<h3>Cost breakdown</h3>'+ledger.map(([k,v])=>'<div class="row"><span>'+k+'</span><strong>'+money(v)+'</strong></div>').join('')+
-    '<p class="note">Unit costs value all staff time. Net value only credits '+share+'% of released time. These estimates do not guarantee cash savings.</p>'+
-    '<details open><summary>Inputs to verify</summary><p>Setup '+money(setup)+' · Fixed per month '+money(fixed)+' · Per result '+unit+' '+$('currency').value+'</p>'+
-    stages.map(([n,r,b,a,v])=>'<p><b>'+esc(n)+'</b> · '+money(r)+'/h · '+b+' min today · '+a+' min with AI + '+v+' min review</p>').join('')+'</details>';
-  data=[['GTNEra AI Value Assessment',source],['Process',title],['Industry',$('industry').value],['Accepted/month',volume],['Criteria',criteria],['Currency',$('currency').value],['Setup',setup],['Fixed/month',fixed],['Per result',unit],['Realised %',share],['Stage','Rate','Current min','AI-assisted min','Review min','Hours released (+)'],...stages.map((s,i)=>[...s,m.rows[i].delta]),...ledger,['First-year net',m.net],['ROI %',m.roi??'N/A'],['Break-even %',m.threshold??'N/A'],['Payback months',m.payback??pay],['Realised %','Annual net'],...scenarios.map(x=>[x,m.annual(x)])];
+    '<p class="note">A lower cost per result can still mean negative ROI. Unit costs value all staff time. Net value only credits '+share+'% of released time. These estimates do not guarantee cash savings.</p>'+
+    '<details open><summary>Inputs to verify</summary><p>'+assumptions+'</p><p>Setup '+setup+' · Fixed per month '+fixed+' · Per result '+unit+' '+$('currency').value+'</p>'+
+    stages.map(([n,r,b,a,v])=>'<p><b>'+esc(n)+'</b> · '+r+' '+$('currency').value+'/h · '+b+' min today · '+a+' min with AI + '+v+' min review and rework</p>').join('')+'</details>';
+  data=[['GTNEra AI Value Assessment',source],['Calculation date',date],['Model version',model],['Calculator',calculator],['Assumptions',assumptions],['Process',title],['Industry',$('industry').value],['Accepted/month',volume],['Criteria',criteria],['Currency',$('currency').value],['Setup',setup],['Fixed/month',fixed],['Per result',unit],['Realised %',share],['Stage','Rate','Current min','AI-assisted min','Review min','Hours released (+)','Current hours','With AI hours'],...stages.map((s,i)=>[...s,m.rows[i].delta,m.rows[i].current,m.rows[i].future]),...ledger,['First-year net',m.net],['ROI %',m.roi??'N/A'],['Break-even %',m.threshold??(impossible?'N/A':0)],['Year-one break-even possible',impossible?'No':'Yes'],['Payback months',m.payback??pay],['Realised %','Annual net'],...scenarios.map(x=>[x,m.annual(x)])];
 }
 function show(i,focus=true){
   step=i;
@@ -112,14 +128,24 @@ $('add').onclick=()=>{stage().querySelector('input').focus();preview()};
 function start(sample){
   form.reset();form.querySelectorAll('input').forEach(e=>e.setCustomValidity(''));
   example=sample;$('stages').replaceChildren();data=[];$('report').replaceChildren();
-  if(sample){
+  if(sample==='drawings'){
+    Object.entries({process:'Release of Manufacturing Drawings',industry:'Manufacturing',criteria:'Complete drawing set checked and approved by QA',volume:60,share:50,setup:7200,fixed:600,unit:5}).forEach(([id,v])=>$(id).value=v);
+    stage(['Engineering',100,60,25,5]);stage(['QA',60,10,20,10]);
+  }else if(sample){
     Object.entries({process:'Customer quotations',industry:'Manufacturing',criteria:'Feasibility checked and price approved',volume:200,share:50,setup:2400,fixed:250,unit:0.5}).forEach(([id,v])=>$(id).value=v);
     stage(['Sales',42,25,9,3]);stage(['Engineering',60,18,10,5]);stage(['Approval',54,5,4,3]);
   }else stage();
   show(0,!form.hidden);
 }
-$('sample').onclick=()=>{if(![$('process'),$('criteria'),$('volume'),$('industry')].some(e=>e.value)||confirm('Replace your entries with the example?'))start(true)};
+for(const id of ['sample','drawings']) $(id).onclick=()=>{if(![$('process'),$('criteria'),$('volume'),$('industry')].some(e=>e.value)||confirm('Replace your entries with the example?'))start(id)};
 $('restart').onclick=()=>{if(confirm('Clear the entire assessment?'))start(false)};
+// Include all input rows even if the user collapsed them before printing.
+let collapsed;
+window.addEventListener('beforeprint',()=>{
+  collapsed=$('report').querySelector('details:not([open])');
+  if(collapsed)collapsed.open=true;
+});
+window.addEventListener('afterprint',()=>{if(collapsed)collapsed.open=false});
 $('print').onclick=()=>window.print();
 $('csv').onclick=()=>{
   const cell=v=>typeof v==='number'?String(v):'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
