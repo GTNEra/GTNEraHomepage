@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Value Assessment · GTNEra® Research Lab</title>
+<meta name="description" content="Compare one workflow before and after AI. Include review, rework and setup costs, then test what it takes to break even.">
+<link rel="canonical" href="https://gtnera.ai/classes/ai-value-assessment.html">
+<meta property="og:url" content="https://gtnera.ai/classes/ai-value-assessment.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Value Assessment · GTNEra® Research Lab">
+<meta property="og:description" content="Estimate first-year value and break-even for one workflow across departments.">
+<meta property="og:image" content="https://gtnera.ai/assets/images/gtnera-social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://gtnera.ai/assets/images/gtnera-social-card.png">
+<link rel="icon" href="/favicon-48.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/assessment.css">
+<script defer src="/assets/js/assessment.js"></script>
+</head>
+<body>
+<header><nav><a href="/" class="brand"><img src="/apple-touch-icon.png" width="40" height="40" alt="">GTNEra®</a>
+<details><summary>Classes</summary><div id="classes"><a href="intro-to-human-ai.html">Intro to Human–AI</a>
+<a href="resonant-dialogue.html">Resonant Dialogue</a>
+<a href="tetyana-mode-training.html">Tetyana Mode Training</a>
+<a href="xeophysics.html">XeoPhysics</a>
+<a href="research-lab.html">GTNEra® Research Lab</a>
+<a href="economic-impact.html">Economic Impact</a>
+<a href="ai-value-assessment.html" aria-current="page">AI Value Assessment</a></div></details>
+<a href="economic-impact.html">Economic Impact</a></nav></header>
+<main>
+<div class="hero"><small>GTNEra® Research Lab &nbsp; / &nbsp; Free tool</small>
+<h1>AI Value Assessment</h1>
+<p>Would AI pay for itself in your workflow? Follow the work from the first request to the accepted result, including every check and correction.</p></div>
+<noscript>This assessment requires JavaScript. <a href="economic-impact.html">Read the published scenarios.</a></noscript>
+<form id="wizard" autocomplete="off" hidden>
+<ol id="steps"><li>Scope</li><li>Workflow</li><li>Costs</li><li>Results</li></ol>
+<section>
+<h2>What counts as a finished result?</h2>
+<p>Choose one repeatable process. Hold monthly volume and quality constant in both scenarios.</p>
+<div class="example"><div><strong>Try a manufacturer’s quotation process</strong><br>Follow 200 quotes through sales, engineering and approval. All figures are illustrative.</div><button id="sample" type="button">Load example</button></div>
+<div class="fields">
+<label>Industry <span>Optional</span><select id="industry"><option value="">Select an industry</option><option>Manufacturing</option><option>Engineering</option><option>Retail</option><option>Logistics</option><option>Financial services</option><option>Healthcare</option><option>Education</option><option>Public administration</option><option>Research</option><option>Other</option></select></label>
+<label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option><option>CAD</option><option>UAH</option></select></label>
+<label>Process<input id="process" required maxlength="90" placeholder="e.g. Customer quotations"></label>
+<label>Accepted results per month<input id="volume" type="number" min="1" max="100000000" required placeholder="e.g. 200"></label>
+<label class="wide">Acceptance criteria<input id="criteria" required maxlength="200" placeholder="e.g. Technical check complete and price approved"></label>
+<label class="wide">Source of your inputs<select id="source"><option>Estimates</option><option>Measured in a pilot</option><option>Reported by the team</option><option>Mixed evidence</option></select></label>
+</div>
+<p class="note">Calculations run in this tab. No sign-in or upload. Use aggregate figures only. Reloading clears your inputs.</p>
+</section>
+<section hidden>
+<h2>Who does the work?</h2>
+<p>Enter average human minutes per accepted result, including effort on rejected attempts. Use total staff time across everyone involved. Exclude waiting time.</p>
+<div id="stages"></div><button id="add" type="button">+ Add a stage or department</button>
+<p id="time" role="status" class="note"></p>
+</section>
+<section hidden>
+<h2>How much time becomes value?</h2>
+<p>Count only costs added by AI. Include training and integration in setup, and oversight outside the workflow in recurring costs.</p>
+<div class="fields">
+<label>One-time setup<input type="number" id="setup" min="0" max="1000000000" step="0.01" required></label>
+<label>Monthly fixed costs<input type="number" id="fixed" min="0" max="1000000000" step="0.01" required></label>
+<label>AI cost per accepted result<input id="unit" type="number" step="any" min="0" max="1000000" required></label>
+<label>Realised share (%)<input type="number" id="share" min="0" max="100" step="any" required></label>
+</div>
+<p class="note">Enter 0 for costs that do not apply. If 10 hours are freed and only 4 replace overtime or serve productive work, enter 40%. Redeployed time is not necessarily a cash saving. Extra workload is charged in full.</p>
+<div id="preview"></div></section>
+<section hidden id="results"><div id="report"></div>
+<div class="buttons"><button type="button" id="print">Print / Save PDF</button><button type="button" id="csv">Download CSV</button></div>
+</section>
+<div class="buttons"><button type="button" id="back">Back</button><button type="submit" class="primary" id="next">Map workflow</button></div>
+<button type="button" id="restart">Start over</button>
+</form>
+<details class="method"><summary>Calculation method and limits</summary>
+<p>For each stage, monthly hours = accepted volume × minutes per result ÷ 60. Assisted time includes human review and corrections. We value each stage’s released hours at its labour rate and apply the realised share to positive savings only. Added hours in other stages count at their full rate.</p>
+<p>Annual net value = 12 × (realised monthly time value − extra labour − fixed costs − volume × unit cost) − setup. ROI divides net value by first-year AI costs, including setup. Break-even share divides those costs plus extra labour by the full value of released time. Payback assumes steady monthly returns from month one.</p>
+<p>This is a planning model for a constant workload. It does not simulate queues, staffing limits, demand growth, taxes or discounting. A positive estimate is not a validated saving or a certification.</p>
+<a href="economic-impact.html#issue-001">Workflow cost</a> · <a href="economic-impact.html#issue-002">Economic realisation</a> · <a href="economic-impact.html#cap-simulator">Model additional demand separately</a></details>
+</main>
+<footer>GTNEra® Research Lab · <a href="/about/contact.html">Discuss a pilot</a> · <a href="https://www.tenai.tech/economics.html">TeNAI® Economics</a></footer>
+</body></html>

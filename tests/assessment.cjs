@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const assess = require('../assets/js/assessment.js');
+const input = {volume:200, stages:[['Sales',42,25,9,3],['Engineering',60,18,10,5],['Approval',54,5,4,3]],setup:2400,fixed:250,unit:0.5,share:50};
+const scenario = assess(input);
+const near=(a,b)=>assert(Math.abs(a-b)<1e-6);
+near(scenario.net,3600);
+near(scenario.payback,4.8);
+near(scenario.annual(scenario.threshold),0);
+near(scenario.annual(0),-10920);
+near(scenario.annual(100),18120);
+assert.equal(assess({...input,setup:0,unit:0,fixed:0}).roi,null);
+const loss=assess({...input,stages:[['QA',54,5,4,3]]});
+assert.equal(loss.threshold,null);
+assert.equal(loss.payback,null);
+near(loss.net,-10920);
+near(assess({...input,stages:[['QA',54,5,4,1]]}).net,-6600);
