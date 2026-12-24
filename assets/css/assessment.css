@@ -1,16 +1,10 @@
 *{box-sizing:border-box}
 :root{--ink:#1e3651;--rust:#994000;--green:#416b56;--violet:#705879;--line:#dce4ec}
 body{margin:0;background:#f7f9fb;color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-header{background:white;border-bottom:1px solid var(--line)}
-nav,main,footer{margin:auto;width:min(94%,880px)}
-nav,.buttons,.example,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-nav{padding:14px 0;font-size:.92rem;position:relative}
-a{color:var(--rust);font-weight:600;text-underline-offset:4px}
-.brand{display:flex;align-items:center;color:var(--ink);font-size:1.26rem;margin-right:auto;text-decoration:none;gap:6px}
-summary,button{cursor:pointer;font-weight:650}
-#classes{position:absolute;z-index:2;right:0;top:100%;padding:16px;width:min(100%,400px);background:white;box-shadow:0 12px 38px #1e365126;border-radius:16px}
-#classes a{display:block;text-decoration:none;color:var(--ink);background:#f7eee7;padding:10px 16px;margin:6px 0;border-radius:9px}
-#classes a:hover,#classes [aria-current]{background:var(--rust);color:white}
+main{margin:auto;width:min(94%,880px)}
+.buttons,.example,.row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+main a{color:var(--rust);font-weight:600;text-underline-offset:4px}
+summary,main button{cursor:pointer;font-weight:650}
 .hero{margin:26px 0 18px;padding:clamp(20px,4vw,36px);background:linear-gradient(112deg,#e9f1fb,#f5f0f7 65%,#fcf3ea);border-radius:24px}
 h1,h2,h3,p{margin:0 0 12px}h1{font-size:clamp(2rem,6vw,3.35rem);letter-spacing:-.05em;line-height:1.08;margin:10px 0}
 h2{font-size:clamp(1.38rem,4vw,1.9rem);line-height:1.2;letter-spacing:-.035em;outline:none}
@@ -18,16 +12,16 @@ h3{margin-top:24px}p,.example,.note{color:#485d71}.hero p{margin:0;max-width:65c
 small{font-size:.77rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:var(--rust)}
 form,.method{background:white;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,4vw,34px);box-shadow:0 8px 26px #18385606}
 ol{display:flex;padding:0;list-style:none;gap:6px;margin:0 0 28px;counter-reset:step}
-li{flex:1;border-top:4px solid var(--line);padding-top:8px;font-size:.9rem;font-weight:650;color:#5a697a}
-li:before{counter-increment:step;content:"0" counter(step) "  "}
-li.done{border-color:var(--green)}li[aria-current]{color:var(--rust);border-color:currentColor}
+main li{flex:1;border-top:4px solid var(--line);padding-top:8px;font-size:.9rem;font-weight:650;color:#5a697a}
+main li:before{counter-increment:step;content:"0" counter(step) "  "}
+main li.done{border-color:var(--green)}main li[aria-current]{color:var(--rust);border-color:currentColor}
 .example,.note,fieldset,#preview:not(:empty){border-radius:14px;background:#f1f5fa;padding:18px;margin:18px 0;font-size:.92rem}
 .example div{flex:1 1 270px}.note{background:#edf5f1;color:#345a48}
 .fields,.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 label,legend{font-weight:650;font-size:.94rem}label span{font-weight:400;color:#647286}
-input,select,button{border:1px solid #afbfce;border-radius:10px;color:var(--ink);background:#fff;font:inherit;font-weight:400;padding:11px;width:100%;min-height:46px;margin-top:6px;font-size:1rem}
-button{width:auto;font-weight:600;padding:10px 17px;margin:0}
-button:hover{background:#eef3f8}.primary{background:var(--rust);color:white;border-color:transparent;margin-left:auto}.primary:hover{background:#773300}
+input,select,main button{border:1px solid #afbfce;border-radius:10px;color:var(--ink);background:#fff;font:inherit;font-weight:400;padding:11px;width:100%;min-height:46px;margin-top:6px;font-size:1rem}
+main button{width:auto;font-weight:600;padding:10px 17px;margin:0}
+main button:hover{background:#eef3f8}.primary{background:var(--rust);color:white;border-color:transparent;margin-left:auto}.primary:hover{background:#773300}
 :focus-visible{outline:3px solid #517fa7;outline-offset:3px}
 .buttons{margin-top:20px;justify-content:space-between}
 #restart,.remove{border:none;background:none;text-decoration:underline;color:var(--rust);padding:4px;font-size:.88rem}
@@ -40,8 +34,8 @@ button:hover{background:#eef3f8}.primary{background:var(--rust);color:white;bord
 .bar{height:9px;border-radius:5px;background:#eef0f4;overflow:hidden}.bar div{height:100%;background:var(--violet)}
 table{width:100%;font-size:.9rem;border-collapse:collapse}
 th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}th:first-child,td:first-child{text-align:left}
-@media(max-width:600px){.fields,.metrics{grid-template-columns:1fr}nav{gap:9px;font-size:.79rem}.brand{font-size:1rem;gap:0}.brand img{width:30px;height:30px}li{font-size:.78rem}li:before{display:block}fieldset{padding:12px}table{font-size:.8rem}button{font-size:.93rem}.buttons{gap:6px}}
-@media print{header,.hero p,ol,button,.method,footer,.buttons{display:none!important}form,.hero{padding:0;margin:0;border:0;box-shadow:none}body{font-size:10pt;background:white}main{width:100%}.metric,.metric:first-child{color:#111;padding:6px;background:white}h1,h2,.metric strong{font-size:16pt}.note,tr,h3{break-inside:avoid}h3{break-after:avoid}.metrics{grid-template-columns:1fr 1fr}.row{margin:3px 0}}
+@media(max-width:600px){.fields,.metrics{grid-template-columns:1fr}main li{font-size:.78rem}main li:before{display:block}fieldset{padding:12px}table{font-size:.8rem}main button{font-size:.93rem}.buttons{gap:6px}}
+@media print{body > :not(main),.hero p,ol,button,.method,.assessment-links,.buttons{display:none!important}form,.hero{padding:0;margin:0;border:0;box-shadow:none}body{font-size:10pt;background:white}main{width:100%}.metric,.metric:first-child{color:#111;padding:6px;background:white}h1,h2,.metric strong{font-size:16pt}.note,tr,h3{break-inside:avoid}h3{break-after:avoid}.metrics{grid-template-columns:1fr 1fr}.row{margin:3px 0}}
 @media print{
   body{line-height:1.28;font-size:9.5pt}
   p,.note,.row,h3{margin:5pt 0}
@@ -52,3 +46,6 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}th:fi
   .bar{height:3pt}
   .hero{margin-bottom:8pt}
 }
+
+#wizard,main :focus{scroll-margin-top:6rem}
+.assessment-links{text-align:center}
