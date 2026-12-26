@@ -210,6 +210,7 @@ function fitSchedule(hours,count,block,task,lost,delay){
 }
 function workflowAnalysis(input,m){
   $("scheduleDemo").hidden=true;
+  $("shared").querySelectorAll("input").forEach(el=>el.disabled=true);
   const stage=$('capStage'), result=$('capResult');
   $('capacity').open=false;
   stage.replaceChildren();
@@ -217,7 +218,7 @@ function workflowAnalysis(input,m){
     if(delta>0)stage.add(new Option((i+1)+' · '+name+' · '+format(delta,3)+' h/month',i));
   });
   $('schedule').hidden=!stage.length;
-  const intro=$('capacity').querySelector('p');
+  const intro=$('stageIntro');
   if(!intro.dataset.original)intro.dataset.original=intro.textContent;
   intro.textContent=stage.length?intro.dataset.original:'No stage releases time under these assumptions. Review the workflow before testing alternative schedules.';
   if(!stage.length)return;
@@ -379,7 +380,55 @@ $('csv').onclick=()=>{
   const a=document.createElement('a');a.href=url;a.download='GTNEra-assessment.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 start(false);form.hidden=false;
-if(new URLSearchParams(location.search).get('demo')==='engineering-qa'){
+function sharedExample(modelCase){
+  const n=19;
+  // Each project has 13 guaranteed sessions and at most one contested session.
+  const base=Math.round(modelCase.annual(100*26/modelCase.released));
+  const increment=Math.round(modelCase.annual(100*28/modelCase.released))-base;
+  const total=k=>n*base+k*increment;
+  const fields=['Extra teams served per month','Full months until ready','Direct costs in year one (€)','Lost work hours in year one','Value per lost hour (€)'];
+  const options=['Reschedule','Reassign work','Train a second QA specialist','Hire a specialist'];
+  const cards=options.map((name,i)=>{
+    const card=document.createElement('details');
+    card.innerHTML='<summary>'+name+'<span></span></summary><div class="fields">'+
+      fields.map((label,j)=>'<label>'+label+'<input type="number" required min="0" max="'+[19,12,100000000,1000000,100000][j]+'" step="'+(j<2?1:0.01)+'" value="'+(j===0?1:0)+'"></label>').join('')+
+      '</div><p aria-live="polite"></p>';
+    $('choices').append(card);
+    return card;
+  });
+  function render(){
+    const k=num('secured'), current=total(k);
+    const gap=Math.max(0,Math.floor(-current/increment)+1);
+    $('portfolio').innerHTML='<strong>'+k+' of 19 teams · '+money(current)+' in year one</strong>'+
+      '<div class="bar"><div style="width:'+100*k/n+'%;background:var(--green)"></div></div>'+
+      '<p>Separate plans: '+money(total(n))+'<br>Overstatement: '+money(total(n)-current)+'</p>'+
+      (gap?'For a positive year, secure '+gap+' more monthly slots before extra costs.':'The portfolio is positive before extra costs.');
+    for(const card of cards){
+      const summary=card.querySelector('span'), note=card.querySelector('p');
+      const inputs=[...card.querySelectorAll('input')];
+      const invalid=inputs.find(el=>!el.validity.valid);
+      if(invalid){
+        summary.textContent='Check inputs';
+        note.textContent=invalid.validationMessage;
+        continue;
+      }
+      const [requested,delay,direct,lost,rate]=inputs.map(el=>el.valueAsNumber);
+      const added=Math.min(n-k,requested);
+      const gross=added*(12-delay)*increment/12;
+      const costs=direct+lost*rate;
+      const change=Math.round((gross-costs)*100)/100;
+      summary.textContent=money(current+change)+' year-one net · '+money(change)+' change';
+      note.textContent=(requested>added?'Limited to '+added+' remaining teams. ':'')+
+        (added>1?'Multiple slots require additional matching times or staff. ':'')+
+        added+' extra teams × '+(12-delay)+' months. Gross benefit '+money(gross)+
+        ' · Added costs '+money(costs)+'. '+(current+change>0?'Portfolio positive.':current+change===0?'Portfolio breaks even.':'Portfolio still below break-even.');
+    }
+  }
+  $('shared').oninput=render;
+  render();
+}
+const scenario=new URLSearchParams(location.search).get('demo');
+if(['engineering-qa','shared-qa'].includes(scenario)){
   start('drawings');
   show(3,false);
   const demo=$('scheduleDemo');
@@ -405,6 +454,12 @@ if(new URLSearchParams(location.search).get('demo')==='engineering-qa'){
       $('capResult').scrollIntoView({block:'center'});
     };
     $('demoOptions').append(button);
+  }
+  sharedExample(modelCase);
+  $("secured").disabled=false;
+  if(scenario==='shared-qa'){
+    demo.prepend($('shared'));
+    $('shared').open=true;
   }
   demo.tabIndex=-1;
   demo.focus({preventScroll:true});

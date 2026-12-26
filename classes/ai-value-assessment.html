@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/assessment-nav.css">
-<link rel="stylesheet" href="/assets/css/assessment.css?v=7">
+<link rel="stylesheet" href="/assets/css/assessment.css?v=8">
 <script defer src="/assets/js/assessment-nav.js"></script>
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "creator": {"@type": "Person", "name": "Tetyana Leyendecker"}
 }
 </script>
-<script defer src="/assets/js/assessment.js?v=9"></script>
+<script defer src="/assets/js/assessment.js?v=10"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 </head>
 <body>
@@ -351,7 +351,7 @@
 <label>Open assessment CSV<input style="min-width:0;padding:6px" type="file" id="restore" accept=".csv,text/csv"></label>
 <p id="restoreStatus" role="status"></p></details>
 <div class="example"><div><strong>Sales Quotation</strong><br>Follow 200 monthly quotes through sales, engineering and approval. Illustrative figures.</div><button id="sample" type="button" aria-label="Load Sales Quotation example">Load example</button></div>
-<div class="example"><div><strong>Release of Manufacturing Drawings</strong><br>See how faster engineering shifts work to quality assurance across 60 sets a month. Illustrative figures.<br><a href="?demo=engineering-qa" target="_blank" rel="noopener">Compare two schedules in a new tab</a></div><button id="drawings" type="button" aria-label="Load manufacturing drawings example">Load example</button></div>
+<div class="example"><div><strong>Release of Manufacturing Drawings</strong><br>See how faster engineering shifts work to quality assurance across 60 sets a month. Illustrative figures.<br><a href="?demo=engineering-qa" target="_blank" rel="noopener">Compare two schedules in a new tab</a><br><a href="?demo=shared-qa" target="_blank" rel="noopener">Explore 19 teams sharing QA in a new tab</a></div><button id="drawings" type="button" aria-label="Load manufacturing drawings example">Load example</button></div>
 <div class="fields">
 <label>Industry <span>Optional</span><select id="industry"><option value="">Select an industry</option><option>Manufacturing</option><option>Engineering</option><option>Retail</option><option>Logistics</option><option>Financial services</option><option>Healthcare</option><option>Education</option><option>Public administration</option><option>Research</option><option>Other</option></select></label>
 <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option><option>CAD</option><option>UAH</option></select></label>
@@ -390,9 +390,25 @@
 <div id="demoOptions" class="fields"></div>
 <p id="demoInsight"></p>
 <p>Each figure is a first-year net estimate. We credit fitting hours at €100/h and give unused gaps no value. QA review is already costed. Assume no additional cost for joining investigations and no switching time.</p>
+<details id="shared">
+<summary>Shared Capacity &amp; Competence Analysis<span>19 departments. One QA specialist. Who gets the time?</span></summary>
+<p>Each team already has 13 joint two-hour sessions per month. All 19 count on a fourteenth at the same time. One specialist can join just one team in that window.</p>
+<label>Teams that can secure session 14 each month
+<input id="secured" type="range" min="0" max="19" value="1"></label>
+<div id="portfolio" aria-live="polite"></div>
+<h3>What would a second specialist change?</h3>
+<p>One more qualified person in the same window can support one extra team. To reach more teams, identify additional times when both roles are available.</p>
+<p>Compare four independent alternatives against the slider above. Open each to adjust illustrative assumptions. Zero costs show the maximum benefit before spending.</p>
+<div id="choices"></div>
+<details><summary>Assumptions and limits</summary>
+<p>Each project repeats the drawings example with independent costs, including QA review. Assume the first 13 sessions per team are feasible, no further cost for existing QA participation and €100 of value per fitting engineering hour. Each extra monthly session adds €200 per active month. Check demand, qualifications, overlapping calendars and displaced work before relying on these estimates.</p>
+<p>Use full months to allow for training or recruitment. Include all first-year costs, even during the delay. Count lost working time only if it is not already in other costs or reduced availability. No benefits beyond year one are included.</p>
+<p>This fixed example is independent of the single workflow below. Changes stay in your browser and are excluded from exports.</p></details>
+<a href="?demo=shared-qa">Open original 19-team example</a>
+</details>
 <a href="ai-value-assessment.html">Start a blank assessment</a>
 </div>
-<p>Choose one stage and a task that needs uninterrupted time, such as a joint defect investigation. Test alternative schedules for the same monthly hours.</p>
+<p id="stageIntro">Choose one stage and a task that needs uninterrupted time, such as a joint defect investigation. Test alternative schedules for the same monthly hours.</p>
 <div id="schedule">
 <label>Stage releasing time<select id="capStage"></select></label>
 <p id="capContext"></p>

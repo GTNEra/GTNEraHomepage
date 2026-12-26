@@ -84,3 +84,10 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}th:fi
 #demoOptions strong{display:block;color:var(--ink);font-size:clamp(1rem,3vw,1.35rem);margin:4px 0}
 #demoInsight{color:var(--violet);font-weight:600}
 @media(max-width:420px){#demoOptions{grid-template-columns:1fr}}
+#shared{background:white;border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,20px);margin:14px 0}
+#shared input[type=range]{padding:0;accent-color:var(--violet)}
+#shared details{margin:12px 0;padding:12px;background:#f4f7fa;border-radius:12px}
+#shared .fields{margin-top:14px}
+#shared .bar{margin-top:10px}
+#portfolio{padding:12px;background:#edf5f2;border-radius:12px}
+#shared summary span{font-size:.92rem}
