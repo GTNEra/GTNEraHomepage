@@ -35,7 +35,7 @@
   "creator": {"@type": "Person", "name": "Tetyana Leyendecker"}
 }
 </script>
-<script defer src="/assets/js/assessment.js?v=6"></script>
+<script defer src="/assets/js/assessment.js?v=7"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 </head>
 <body>
@@ -381,6 +381,12 @@
 <div id="preview"></div></section>
 <section hidden id="results"><div id="report"></div>
 <div class="buttons"><button type="button" id="print">Print / Save PDF</button><button type="button" id="csv">Download CSV</button></div>
+<details class="method" id="caseExport">
+<summary>Prepare a private benchmark record</summary>
+<p>Save a modelled scenario for local review. Stage numbers replace names. Process, industry and acceptance text are omitted. The file still contains rates, times, costs, volume, assumptions and results.</p>
+<p>Nothing is uploaded or registered. Review the file and obtain permission before sharing any business figures. Use the original CSV to reopen a plan.</p>
+<button type="button" id="caseDownload">Save case for review (.json)</button>
+</details>
 <details class="example" id="pilot">
 <summary>Plan a pilot with your results</summary>
 <p>Test how much of the released time needs to become useful work. This scenario leaves your assessment, PDF and CSV unchanged.</p>

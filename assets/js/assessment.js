@@ -296,6 +296,19 @@ window.addEventListener('beforeprint',()=>{
 });
 window.addEventListener('afterprint',()=>{if(collapsed)collapsed.open=false});
 $('print').onclick=()=>window.print();
+// Local review packet. No names, free text, prior plan or contact details.
+$('caseDownload').onclick=()=>{
+  const rows=data.map(row=>[...row]);
+  rows[5][1]='Process withheld';
+  rows[6][1]='';
+  rows[8][1]='Criteria withheld';
+  for(let i=15;rows[i]?.length===8;i++)rows[i][0]='Stage '+(i-14);
+  const packet={schema:'GTNEra.case.1',kind:'scenario',model,rows};
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(packet,null,2)],{type:'application/json'}));
+  link.download='GTNEra-case-review.json';link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+};
 $('csv').onclick=()=>{
   const cell=v=>typeof v==='number'?String(v):'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';
   const url=URL.createObjectURL(new Blob(['\ufeff'+data.map(row=>row.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
