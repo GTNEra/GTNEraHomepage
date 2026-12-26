@@ -91,3 +91,12 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}th:fi
 #shared .bar{margin-top:10px}
 #portfolio{padding:12px;background:#edf5f2;border-radius:12px}
 #shared summary span{font-size:.92rem}
+#resilience,#riskResults{scroll-margin-top:85px;overflow-wrap:anywhere}
+#resilience{background:linear-gradient(120deg,#f1f6fc,#fcf9fe 60%,#fff8ef)}
+#resilience>summary{color:var(--violet);font-size:1.12rem}
+#resilience small{display:block;margin:20px 0 10px}
+#riskResults{background:white;border-radius:16px;padding:clamp(12px,3vw,22px)}
+#riskResults h3:first-child{margin-top:0}
+#riskResults .row span{flex:1 1 210px}
+#resilience label span{display:block;font-size:.88rem;color:#485d71;margin-top:5px}
+#riskStatus{font-weight:650;color:var(--violet)}

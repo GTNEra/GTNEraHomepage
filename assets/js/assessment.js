@@ -428,6 +428,48 @@ function sharedExample(modelCase){
   render();
 }
 const scenario=new URLSearchParams(location.search).get('demo');
+function resilienceAnalysis(){
+  const panel=$('resilience'), result=$('riskResults');
+  const controls=[...panel.querySelectorAll('input')];
+  const eur=v=>v.toLocaleString('en-GB',{style:'currency',currency:'EUR'});
+  function update(){
+    const invalid=controls.find(c=>!c.validity.valid);
+    if(invalid){
+      result.textContent=$('riskStatus').textContent=invalid.parentNode.firstChild.textContent+' — '+invalid.validationMessage;
+      return;
+    }
+    const [chance,days,daily,delay,ready,cover,cost]=controls.map(c=>c.valueAsNumber);
+    const full=days*daily;
+    const protectedLoss=Math.max(0,days-delay)*daily*(cover/100);
+    const avoided=protectedLoss*(ready/100);
+    const expected=avoided*(chance/100);
+    const net=Math.round((expected-cost)*100)/100;
+    const threshold=cost===0?'No additional cost to recover.':
+      avoided<cost?'Even a certain departure cannot recover this cost at the assumed readiness and coverage.':
+      'Break-even departure probability: '+(100*cost/avoided).toFixed(2)+'%.';
+    const row=(name,value)=>'<div class="row"><span>'+name+'</span><strong>'+eur(value)+'</strong></div>';
+    result.innerHTML='<h3>If the specialist leaves on Monday</h3>'+
+      row('Schedule only · loss',full)+row('Trained backup available · loss',full-protectedLoss)+
+      row('Backup unavailable · loss',full)+row('Average loss with backup across both outcomes',full-avoided)+
+      '<h3>Before a departure · 12-month outlook</h3>'+
+      '<div class="metrics"><div class="metric">Expected loss avoided<strong>'+eur(expected)+'</strong></div>'+
+      '<div class="metric">After readiness cost<strong>'+eur(net)+'</strong></div></div>'+
+      row('Expected loss without backup',full*chance/100)+row('Expected loss with backup, before cost',(full-avoided)*chance/100)+
+      '<p class="note">'+threshold+' If no one leaves, the model counts no avoided loss that year.</p>';
+    $('riskStatus').textContent='Expected net protection value: '+eur(net);
+  }
+  panel.oninput=update;
+  $('riskReset').onclick=()=>{controls.forEach(c=>c.value=c.defaultValue);update()};
+  $('riskView').onclick=()=>result.scrollIntoView({block:'start'});
+  update();
+  if(scenario==='resilience'){
+    form.before(panel);
+    panel.open=true;
+    window.addEventListener('load',()=>panel.scrollIntoView(),{once:true});
+  }
+}
+resilienceAnalysis();
+
 if(['engineering-qa','shared-qa'].includes(scenario)){
   start('drawings');
   show(3,false);
