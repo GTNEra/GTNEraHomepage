@@ -59,6 +59,50 @@ function preview(){
     format(m.released)+' h released · '+format(m.extra)+' h added per month. Include each handoff only once.';
   $('preview').textContent=sections[2].querySelector(':invalid')?'':'Modelled first-year net value at '+num('share')+'% realisation: '+money(m.net);
 }
+function pilotPlan(input,m,date,source,threshold){
+  const panel=$('pilot'), slider=$('trial'), output=$('brief');
+  panel.open=false;
+  slider.value=input.share;
+  const lines=[
+    ['1. Define a fair comparison',
+      'Compare matched batches with and without AI at the same quality standard. Record the acceptance rule before starting. Check whether both groups can deliver '+input.volume+' accepted results per month. Count failed attempts, handoffs and sign-off once.'],
+    ['2. Track where work moves',
+      ...m.rows.map((r,i)=>'Stage '+(i+1)+' · '+format(r.current,2)+' → '+format(r.future,2)+' hours/month. '+(r.delta<0?'Confirm capacity for '+format(-r.delta,2)+' extra hours.':r.delta>0?'Document how '+format(r.delta,2)+' released hours are used.':'Check that effort stays unchanged.')),
+      'Log minutes per accepted result, corrections, rejected outputs and actual AI charges. Track what the team can do independently on a comparable follow-up task.'],
+    ['3. Agree on a decision rule',
+      'Year-one break-even share: '+threshold+'. '+(m.annual(100)<0?'Even full realisation falls short. Test a lower cost or a different workflow before scaling.':m.gain?'Divide the documented value of productive reuse or avoided paid work by the full value of released hours. Do not count the same benefit twice.':'There is no released labour value to credit. Check the baseline.'),
+      'Recalculate with observed times and costs. Pause expansion if quality drops, workload exceeds capacity or net value is negative. Record cash savings separately from productive reuse.']
+  ];
+  output.replaceChildren();
+  for(const [heading,...paragraphs] of lines){
+    const h=document.createElement('h3');
+    h.textContent=heading;output.append(h);
+    for(const text of paragraphs){
+      const p=document.createElement('p');p.textContent=text;output.append(p);
+    }
+  }
+  function update(){
+    const share=Number(slider.value),net=m.annual(share);
+    $('trialValue').textContent=format(share,4)+'%';
+    $('trialResult').textContent='First-year net at '+$('trialValue').textContent+' · '+money(net)+'. '+(net<0?'Shortfall: '+money(-net/12)+' per month on average.':net>0?'Test whether the assumed benefit is repeatable.':'Break-even with no margin for additional costs.');
+  }
+  slider.oninput=update;
+  update();
+  $('savePlan').onclick=()=>{
+    const text=['GTNEra® | Pilot plan · '+date+' · Model '+model,calculator,source+' · '+$('currency').value,
+      'Original estimate at '+input.share+'%: '+money(m.net),$('trialResult').textContent,
+      'Setup '+input.setup+' · Monthly fixed '+input.fixed+' · Variable per accepted result '+input.unit,
+      ...lines.map(parts=>parts.join('\n')),
+      'Pilot record | Owner: ____  Dates: ____  Acceptance rule: ____',
+      'Observed quality: ____  Extra work: ____  Reused hours: ____  Cash impact: ____',
+      'Review question for GTNEra® Core or the team',
+      'Which assumption could reverse this decision? Name one measurement that would test it and one result that would change the next step.'
+    ].join('\n\n');
+    const url=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='GTNEra-pilot-plan.txt';a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+  };
+}
 function report(){
   const input=inputs(), {volume,share,setup,fixed,unit,stages}=input;
   const m=assess(input), title=$('process').value.trim(), criteria=$('criteria').value.trim();
@@ -67,6 +111,7 @@ function report(){
   const impossible=m.annual(100)<0;
   const pct=n=>n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
   const threshold=m.threshold===null?(impossible?'Unreachable':'0.00%'):pct(m.threshold);
+  pilotPlan(input,m,date,source,threshold);
   const pay=!setup?'No setup cost':m.payback===null?'No payback':format(m.payback)+' months';
   const metrics=[['First-year net value',money(m.net)],['First-year ROI',m.roi===null?'N/A · zero AI cost':pct(m.roi)],['Year-one break-even share',threshold],['Setup payback',pay]];
   const ledger=[
@@ -121,6 +166,7 @@ function show(i,focus=true){
   }
 }
 form.oninput=e=>{
+  if(e.target.id==="trial")return;
   if(e.target.type==='text')e.target.setCustomValidity(e.target.value.trim()?'':'Please enter a name or description.');
   preview();
 };

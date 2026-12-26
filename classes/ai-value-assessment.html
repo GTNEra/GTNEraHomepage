@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/assessment-nav.css">
-<link rel="stylesheet" href="/assets/css/assessment.css?v=3">
+<link rel="stylesheet" href="/assets/css/assessment.css?v=4">
 <script defer src="/assets/js/assessment-nav.js"></script>
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "creator": {"@type": "Person", "name": "Tetyana Leyendecker"}
 }
 </script>
-<script defer src="/assets/js/assessment.js?v=4"></script>
+<script defer src="/assets/js/assessment.js?v=5"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 </head>
 <body>
@@ -375,6 +375,16 @@
 <div id="preview"></div></section>
 <section hidden id="results"><div id="report"></div>
 <div class="buttons"><button type="button" id="print">Print / Save PDF</button><button type="button" id="csv">Download CSV</button></div>
+<details class="example" id="pilot">
+<summary>Plan a pilot with your results</summary>
+<p>Test how much of the released time needs to become useful work. This scenario leaves your assessment, PDF and CSV unchanged.</p>
+<label for="trial">Realised share to test · <output id="trialValue" for="trial"></output></label>
+<input id="trial" type="range" min="0" max="100" step="any">
+<p id="trialResult" aria-live="polite"></p>
+<div id="brief"></div>
+<button type="button" id="savePlan">Download pilot plan (.txt)</button>
+<p>The plan uses stage numbers and financial figures. It omits names and free text. Review the figures before sharing with GTNEra® Core or your team. Nothing is sent automatically.</p>
+</details>
 </section>
 <div class="buttons"><button type="button" id="back">Back</button><button type="submit" class="primary" id="next">Map workflow</button></div>
 <button type="button" id="restart">Start over</button>
