@@ -202,7 +202,14 @@ function compareBaseline(input,m,date,source){
     const p=document.createElement('p');p.textContent=line;box.append(p);
   }
 }
+function fitSchedule(hours,count,block,task,lost,delay){
+    const available=count-lost;
+    const tasks=available*Math.floor((block-delay)/task);
+    const usable=Math.min(hours,tasks*task/60);
+    return {available,tasks,usable};
+}
 function workflowAnalysis(input,m){
+  $("scheduleDemo").hidden=true;
   const stage=$('capStage'), result=$('capResult');
   $('capacity').open=false;
   stage.replaceChildren();
@@ -229,9 +236,7 @@ function workflowAnalysis(input,m){
       result.textContent=invalid.parentNode.firstChild.textContent+' — enter a whole number from '+invalid.min+' to '+invalid.max+'.';
       return;
     }
-    const available=count-lost;
-    const tasks=available*Math.floor((block-delay)/task);
-    const usable=Math.min(hours,tasks*task/60);
+    const {available,tasks,usable}=fitSchedule(hours,count,block,task,lost,delay);
     // Replace just this stage's credit. The assessment already includes added labour.
     const hypothetical=m.net+12*rate*(usable-hours*input.share/100);
     const net=Math.abs(hypothetical)<1e-7?0:hypothetical;
@@ -374,5 +379,37 @@ $('csv').onclick=()=>{
   const a=document.createElement('a');a.href=url;a.download='GTNEra-assessment.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 };
 start(false);form.hidden=false;
+if(new URLSearchParams(location.search).get('demo')==='engineering-qa'){
+  start('drawings');
+  show(3,false);
+  const demo=$('scheduleDemo');
+  demo.hidden=false;
+  $('capacity').open=true;
+  const input=inputs(), modelCase=assess(input);
+  const hours=modelCase.rows[0].delta;
+  const needed=hours*modelCase.threshold/100;
+  const minimum=Math.ceil(needed/2);
+  $('demoInsight').textContent='Break-even takes '+format(needed)+' hours per month ('+format(modelCase.threshold)+'%). With whole two-hour tasks, that means at least '+minimum+' shared slots. Select a schedule to inspect it below.';
+  for(const [minutes,blocked] of [[5,0],[120,0],[120,1],[120,2]]){
+    const slots=Math.round(hours*60/minutes);
+    const fit=fitSchedule(hours,slots,minutes,120,blocked,0);
+    const button=document.createElement('button');
+    button.type='button';
+    button.innerHTML='<span>'+slots+' × '+minutes+' min · '+blocked+' blocked</span><strong>'+money(modelCase.annual(100*fit.usable/hours))+'</strong>'+fit.tasks+' investigations / month';
+    button.onclick=()=>{
+      $(minutes===5?'shortBlocks':'longBlocks').click();
+      $('conflicts').value=blocked;
+      $('conflicts').dispatchEvent(new Event('input',{bubbles:true}));
+      $('capResult').tabIndex=-1;
+      $('capResult').focus({preventScroll:true});
+      $('capResult').scrollIntoView({block:'center'});
+    };
+    $('demoOptions').append(button);
+  }
+  demo.tabIndex=-1;
+  demo.focus({preventScroll:true});
+  window.addEventListener('load',()=>{if(!demo.hidden&&step===3) $('capacity').scrollIntoView()},{once:true});
+}
+
 }
 if(typeof module!=='undefined') module.exports=assess;

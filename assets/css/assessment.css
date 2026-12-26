@@ -76,3 +76,11 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}th:fi
 #capResult h3{margin-top:0}
 #capResult .row span{flex:1 1 190px}
 #capResult .row strong{color:var(--violet)}
+#capacity{scroll-margin-top:85px}
+#scheduleDemo{margin-top:20px;outline:none}
+#scheduleDemo h3{margin-top:6px;font-size:1.28rem}
+#demoOptions{gap:9px;grid-template-columns:repeat(2,minmax(0,1fr))}
+#demoOptions button{text-align:left;font-size:.86rem;padding:12px;font-weight:400}
+#demoOptions strong{display:block;color:var(--ink);font-size:clamp(1rem,3vw,1.35rem);margin:4px 0}
+#demoInsight{color:var(--violet);font-weight:600}
+@media(max-width:420px){#demoOptions{grid-template-columns:1fr}}

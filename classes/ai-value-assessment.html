@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/assessment-nav.css">
-<link rel="stylesheet" href="/assets/css/assessment.css?v=6">
+<link rel="stylesheet" href="/assets/css/assessment.css?v=7">
 <script defer src="/assets/js/assessment-nav.js"></script>
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "creator": {"@type": "Person", "name": "Tetyana Leyendecker"}
 }
 </script>
-<script defer src="/assets/js/assessment.js?v=8"></script>
+<script defer src="/assets/js/assessment.js?v=9"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 </head>
 <body>
@@ -351,7 +351,7 @@
 <label>Open assessment CSV<input style="min-width:0;padding:6px" type="file" id="restore" accept=".csv,text/csv"></label>
 <p id="restoreStatus" role="status"></p></details>
 <div class="example"><div><strong>Sales Quotation</strong><br>Follow 200 monthly quotes through sales, engineering and approval. Illustrative figures.</div><button id="sample" type="button" aria-label="Load Sales Quotation example">Load example</button></div>
-<div class="example"><div><strong>Release of Manufacturing Drawings</strong><br>See how faster engineering shifts work to quality assurance across 60 sets a month. Illustrative figures.</div><button id="drawings" type="button" aria-label="Load manufacturing drawings example">Load example</button></div>
+<div class="example"><div><strong>Release of Manufacturing Drawings</strong><br>See how faster engineering shifts work to quality assurance across 60 sets a month. Illustrative figures.<br><a href="?demo=engineering-qa" target="_blank" rel="noopener">Compare two schedules in a new tab</a></div><button id="drawings" type="button" aria-label="Load manufacturing drawings example">Load example</button></div>
 <div class="fields">
 <label>Industry <span>Optional</span><select id="industry"><option value="">Select an industry</option><option>Manufacturing</option><option>Engineering</option><option>Retail</option><option>Logistics</option><option>Financial services</option><option>Healthcare</option><option>Education</option><option>Public administration</option><option>Research</option><option>Other</option></select></label>
 <label>Currency<select id="currency"><option>EUR</option><option>USD</option><option>GBP</option><option>CHF</option><option>CAD</option><option>UAH</option></select></label>
@@ -383,6 +383,15 @@
 <div class="buttons"><button type="button" id="print">Print / Save PDF</button><button type="button" id="csv">Download CSV</button></div>
 <details class="method" id="capacity">
 <summary>Advanced Workflow Analysis<span>How much of your released capacity can actually be used?</span></summary>
+<div id="scheduleDemo" hidden>
+<small>Engineering → QA · Illustrative case</small>
+<h3>Same 30 hours. Which schedule pays off?</h3>
+<p>Engineering frees 30 hours a month. QA needs 20 extra hours for review. Investigating a defect requires both people for two uninterrupted hours.</p>
+<div id="demoOptions" class="fields"></div>
+<p id="demoInsight"></p>
+<p>Each figure is a first-year net estimate. We credit fitting hours at €100/h and give unused gaps no value. QA review is already costed. Assume no additional cost for joining investigations and no switching time.</p>
+<a href="ai-value-assessment.html">Start a blank assessment</a>
+</div>
 <p>Choose one stage and a task that needs uninterrupted time, such as a joint defect investigation. Test alternative schedules for the same monthly hours.</p>
 <div id="schedule">
 <label>Stage releasing time<select id="capStage"></select></label>
