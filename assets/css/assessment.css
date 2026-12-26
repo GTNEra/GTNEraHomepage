@@ -66,4 +66,4 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}th:fi
 #pilot input{padding:0;accent-color:var(--rust)}
 #pilot #trialResult{font-weight:700;color:var(--ink)}
 #pilot,#preview{overflow-wrap:anywhere}
-@media print{#pilot{display:none!important}}
+@media print{#pilot,#savedNotice{display:none!important}}

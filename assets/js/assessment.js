@@ -103,6 +103,105 @@ function pilotPlan(input,m,date,source,threshold){
     setTimeout(()=>URL.revokeObjectURL(url),2000);
   };
 }
+// Rebuild the baseline from raw inputs only. Never trust a saved result or execute a cell.
+let baseline=null;
+const scopeIds=['process','industry','criteria','currency','source'];
+function parseBaseline(text){
+  const rows=[];
+  let row=[],cell='',quoted=false,closed=false;
+  const requireValid=valid=>{if(!valid)throw Error('Invalid baseline')};
+  text=text.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')+'\n';
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(quoted){
+      if(c!=='"')cell+=c;
+      else if(text[i+1]==='"'){cell+='"';i++}
+      else {quoted=false;closed=true}
+    }else if(c===','||c==='\n'){
+      row.push(cell);cell='';closed=false;
+      if(c==='\n'){rows.push(row);row=[]}
+    }else if(c==='"'){requireValid(!cell&&!closed);quoted=true}
+    else {requireValid(!closed);cell+=c}
+  }
+  requireValid(!quoted);
+  const keys=['GTNEra AI Value Assessment','Calculation date','Model version','Calculator','Assumptions','Process','Industry','Accepted/month','Criteria','Currency','Setup','Fixed/month','Per result','Realised %'];
+  const v=keys.map((key,i)=>{
+    requireValid(rows[i].length===2&&rows[i][0]===key);
+    return rows[i][1];
+  });
+  const clean=(s,max)=>{
+    const value=s.replace(/^'(?=[=+@-])/,'');
+    requireValid(value.trim()&&value.length<=max&&!/[\x00-\x1f]/.test(value));
+    return value;
+  };
+  const numeric=(s,max)=>{
+    requireValid(/^\d+(?:\.\d+)?(?:e[+-]?\d+)?$/i.test(s)&&Number(s)<=max);
+    return Number(s);
+  };
+  const illustrative=v[0].startsWith('Illustrative starting point · ');
+  const saved={date:v[1],illustrative,source:v[0].replace(/^Illustrative starting point · /,''),
+    process:clean(v[5],90),industry:v[6],volume:numeric(v[7],1e8),criteria:clean(v[8],200),
+    currency:v[9],setup:numeric(v[10],1e9),fixed:numeric(v[11],1e9),unit:numeric(v[12],1e6),
+    share:numeric(v[13],100),stages:[]};
+  requireValid(v[2]===model&&/^\d{4}-\d{2}-\d{2}$/.test(saved.date));
+  for(const id of ['source','currency','industry'])requireValid([...$(id).options].some(o=>o.value===saved[id]));
+  for(const id of ['volume','setup','fixed','unit','share']){
+    const el=$(id).cloneNode();el.disabled=false;el.value=saved[id];requireValid(el.validity.valid);
+  }
+  requireValid(rows[14].join('|')==='Stage|Rate|Current min|AI-assisted min|Review min|Hours released (+)|Current hours|With AI hours');
+  let i=15;
+  while(rows[i]?.length===8){
+    const r=rows[i++];
+    saved.stages.push([clean(r[0],70),...r.slice(1,5).map(x=>numeric(x,1e6))]);
+  }
+  requireValid(saved.stages.length&&saved.stages.length<=250&&rows[i]?.[0]==='Monthly labour cost today'&&rows.some(r=>r[0]==='First-year net'&&r.length===2));
+  return saved;
+}
+$('restore').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';
+  if(!file)return;
+  let saved;
+  try{
+    if(file.size>1000000)throw Error();
+    saved=parseBaseline(await file.text());
+  }catch{
+    $('restoreStatus').textContent='Cannot read this file. Select an original GTNEra model 1.1 CSV (up to 1 MB and 250 stages). Your entries are unchanged.';
+    return;
+  }
+  if(step!==0||!confirm('Load the saved baseline from '+saved.date+' and replace the current inputs?'))return;
+  start(false);
+  baseline=saved;example=saved.illustrative;
+  for(const id of [...scopeIds,'volume','setup','fixed','unit','share'])$(id).value=saved[id];
+  $('stages').replaceChildren();saved.stages.forEach(s=>stage(s));
+  $('savedNotice').hidden=false;
+  $('savedNotice').textContent='Baseline loaded · '+saved.date+' · '+(example?'Illustrative · ':'')+saved.source+'. Update the working copy and select the source of the new figures. Start over clears both.';
+  show(0);
+};
+function compareBaseline(input,m,date,source){
+  if(!baseline)return;
+  const box=document.createElement('div');box.className='note';
+  $('report').prepend(box);
+  const heading=document.createElement('h3');heading.textContent='Saved plan vs current estimate';box.append(heading);
+  const changes=['process','criteria','volume','currency','industry'].filter(id=>String(baseline[id])!==$(id).value.trim());
+  if(changes.length){
+    box.append('Comparison paused. Restore the original '+changes.join(', ')+' to compare like with like.');
+    return;
+  }
+  const old=assess(baseline);
+  const lines=[
+    'Plan · '+baseline.date+' · '+(baseline.illustrative?'Illustrative · ':'')+baseline.source+' · '+baseline.share+'% realised share',
+    'Current · '+date+' · '+source+' · '+input.share+'% realised share',
+    'First-year net: '+money(old.net)+' → '+money(m.net),
+    'Change in projected net: '+money(m.net-old.net),
+    'Contribution from reused time: '+money(12*(m.gain*input.share-old.gain*baseline.share)/100),
+    'Contribution from extra work: '+money(12*(old.burden-m.burden)),
+    'Contribution from AI and setup costs: '+money(old.cost-m.cost),
+    'Positive contributions improve the forecast. Compare equivalent work and verify quality separately. Both figures are annual projections, even when based on pilot data.'
+  ];
+  for(const line of lines){
+    const p=document.createElement('p');p.textContent=line;box.append(p);
+  }
+}
 function report(){
   const input=inputs(), {volume,share,setup,fixed,unit,stages}=input;
   const m=assess(input), title=$('process').value.trim(), criteria=$('criteria').value.trim();
@@ -144,6 +243,7 @@ function report(){
     '<p class="note">A lower cost per result can still mean negative ROI. Unit costs value all staff time. Net value only credits '+share+'% of released time. These estimates do not guarantee cash savings.</p>'+
     '<details open><summary>Inputs to verify</summary><p>'+assumptions+'</p><p>Setup '+setup+' · Fixed per month '+fixed+' · Per result '+unit+' '+$('currency').value+'</p>'+
     stages.map(([n,r,b,a,v])=>'<p><b>'+esc(n)+'</b> · '+r+' '+$('currency').value+'/h · '+b+' min today · '+a+' min with AI + '+v+' min review and rework</p>').join('')+'</details>';
+  compareBaseline(input,m,date,source);
   // Match displayed precision for derived values, preserving the original inputs.
   const rounded=(n,d=2)=>Number(n.toLocaleString('en-GB',{useGrouping:false,maximumFractionDigits:d}));
   data=[['GTNEra AI Value Assessment',source],['Calculation date',date],['Model version',model],['Calculator',calculator],['Assumptions',assumptions],['Process',title],['Industry',$('industry').value],['Accepted/month',volume],['Criteria',criteria],['Currency',$('currency').value],['Setup',setup],['Fixed/month',fixed],['Per result',unit],['Realised %',share],['Stage','Rate','Current min','AI-assisted min','Review min','Hours released (+)','Current hours','With AI hours'],...stages.map((s,i)=>[...s,...[m.rows[i].delta,m.rows[i].current,m.rows[i].future].map(h=>rounded(h,1))]),...ledger.map(([k,v])=>[k,rounded(v)]),['First-year net',rounded(m.net)],['ROI %',m.roi===null?'N/A':rounded(m.roi)],['Break-even %',m.threshold===null?(impossible?'N/A':0):rounded(m.threshold)],['Year-one break-even possible',impossible?'No':'Yes'],['Payback months',m.payback===null?pay:rounded(m.payback,1)],['Realised %','Annual net'],...scenarios.map(x=>[x,rounded(m.annual(x))])];
@@ -174,6 +274,7 @@ form.onsubmit=e=>{e.preventDefault();if(step<3)show(step+1)};
 $('back').onclick=()=>show(step-1);
 $('add').onclick=()=>{stage().querySelector('input').focus();preview()};
 function start(sample){
+  baseline=null;$('savedNotice').hidden=true;$('restoreStatus').textContent='';
   form.reset();form.querySelectorAll('input').forEach(e=>e.setCustomValidity(''));
   example=sample;$('stages').replaceChildren();data=[];$('report').replaceChildren();
   if(sample==='drawings'){

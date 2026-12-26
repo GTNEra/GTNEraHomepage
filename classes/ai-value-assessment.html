@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/assessment-nav.css">
-<link rel="stylesheet" href="/assets/css/assessment.css?v=4">
+<link rel="stylesheet" href="/assets/css/assessment.css?v=5">
 <script defer src="/assets/js/assessment-nav.js"></script>
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "creator": {"@type": "Person", "name": "Tetyana Leyendecker"}
 }
 </script>
-<script defer src="/assets/js/assessment.js?v=5"></script>
+<script defer src="/assets/js/assessment.js?v=6"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 </head>
 <body>
@@ -340,10 +340,16 @@
 <p>Would AI pay for itself in your workflow? Follow the work from the first request to the accepted result, including every check and correction.</p></div>
 <noscript>This assessment requires JavaScript. <a href="economic-impact.html">Read the published scenarios.</a></noscript>
 <form id="wizard" autocomplete="off" hidden>
+<p class="note" hidden id="savedNotice"></p>
 <ol id="steps"><li>Scope</li><li>Workflow</li><li>Costs</li><li>Results</li></ol>
 <section>
 <h2>What counts as a finished result?</h2>
 <p>Choose one repeatable process. Hold monthly volume and quality constant in both scenarios.</p>
+<details class="method" style="padding:14px">
+<summary>Compare a saved plan with pilot results</summary>
+<p>Choose a CSV you downloaded from this calculator. We recalculate the baseline locally. Edit the working copy with your pilot figures, then see the comparison in Results and PDF. CSV exports the current inputs and results only.</p>
+<label>Open assessment CSV<input style="min-width:0;padding:6px" type="file" id="restore" accept=".csv,text/csv"></label>
+<p id="restoreStatus" role="status"></p></details>
 <div class="example"><div><strong>Sales Quotation</strong><br>Follow 200 monthly quotes through sales, engineering and approval. Illustrative figures.</div><button id="sample" type="button" aria-label="Load Sales Quotation example">Load example</button></div>
 <div class="example"><div><strong>Release of Manufacturing Drawings</strong><br>See how faster engineering shifts work to quality assurance across 60 sets a month. Illustrative figures.</div><button id="drawings" type="button" aria-label="Load manufacturing drawings example">Load example</button></div>
 <div class="fields">
