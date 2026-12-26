@@ -18,7 +18,7 @@
 <link rel="icon" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/assessment-nav.css">
-<link rel="stylesheet" href="/assets/css/assessment.css?v=5">
+<link rel="stylesheet" href="/assets/css/assessment.css?v=6">
 <script defer src="/assets/js/assessment-nav.js"></script>
 <script type="application/ld+json">
 {
@@ -35,7 +35,7 @@
   "creator": {"@type": "Person", "name": "Tetyana Leyendecker"}
 }
 </script>
-<script defer src="/assets/js/assessment.js?v=7"></script>
+<script defer src="/assets/js/assessment.js?v=8"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 </head>
 <body>
@@ -381,6 +381,25 @@
 <div id="preview"></div></section>
 <section hidden id="results"><div id="report"></div>
 <div class="buttons"><button type="button" id="print">Print / Save PDF</button><button type="button" id="csv">Download CSV</button></div>
+<details class="method" id="capacity">
+<summary>Advanced Workflow Analysis<span>How much of your released capacity can actually be used?</span></summary>
+<p>Choose one stage and a task that needs uninterrupted time, such as a joint defect investigation. Test alternative schedules for the same monthly hours.</p>
+<div id="schedule">
+<label>Stage releasing time<select id="capStage"></select></label>
+<p id="capContext"></p>
+<div class="buttons"><button type="button" id="shortBlocks">5-minute blocks</button><button type="button" id="longBlocks">2-hour blocks</button></div>
+<p>Both examples assume a two-hour task, full availability and no delays. Adjust the assumptions below.</p>
+<div class="fields">
+<label>Block length (min)<input type="number" id="blockMinutes" min="1" max="44640" required></label>
+<label>Time per task (min)<input type="number" id="taskMinutes" min="1" max="44640" required></label>
+<label>Blocks lost to conflicts<input type="number" id="conflicts" min="0" required><span id="capLimit"></span></label>
+<label>Overhead per available block (min)<input type="number" id="overhead" min="0" required><span>Switching, waiting and resuming work. Count each minute once.</span></label>
+</div>
+<div aria-live="polite" id="capResult"></div>
+<p>Only complete tasks in equal, uninterrupted blocks count. Shorter gaps may support other work. Assume enough tasks and no new costs for colleagues. Check actual calendars and completed work in a pilot.</p>
+<p>Local scenario only. Your original ROI and exports stay unchanged. Returning to Results resets this exercise.</p>
+</div>
+</details>
 <details class="method" id="caseExport">
 <summary>Prepare a private benchmark record</summary>
 <p>Save a modelled scenario for local review. Stage numbers replace names. Process, industry and acceptance text are omitted. The file still contains rates, times, costs, volume, assumptions and results.</p>

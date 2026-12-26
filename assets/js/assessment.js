@@ -202,6 +202,64 @@ function compareBaseline(input,m,date,source){
     const p=document.createElement('p');p.textContent=line;box.append(p);
   }
 }
+function workflowAnalysis(input,m){
+  const stage=$('capStage'), result=$('capResult');
+  $('capacity').open=false;
+  stage.replaceChildren();
+  m.rows.forEach(({name,delta},i)=>{
+    if(delta>0)stage.add(new Option((i+1)+' · '+name+' · '+format(delta,3)+' h/month',i));
+  });
+  $('schedule').hidden=!stage.length;
+  const intro=$('capacity').querySelector('p');
+  if(!intro.dataset.original)intro.dataset.original=intro.textContent;
+  intro.textContent=stage.length?intro.dataset.original:'No stage releases time under these assumptions. Review the workflow before testing alternative schedules.';
+  if(!stage.length)return;
+
+  function update(){
+    const i=Number(stage.value), hours=m.rows[i].delta, rate=input.stages[i][1];
+    const block=num('blockMinutes'), task=num('taskMinutes'), lost=num('conflicts'), delay=num('overhead');
+    const count=$('blockMinutes').validity.valid?Math.floor(hours*60/block+1e-8):0;
+    $('conflicts').max=count;
+    $('overhead').max=block;
+    $('capLimit').textContent='0 to '+format(count)+' full blocks. Count only known clashes with required colleagues.';
+    const extra=m.rows.filter(r=>r.delta<0).map(r=>r.name+' +'+format(-r.delta,3)+' h').join(', ');
+    $('capContext').textContent=extra?'Additional monthly workload already costed: '+extra+'. Check which blocks actually overlap.':'No stage adds hours. Check colleague availability separately.';
+    const invalid=$('schedule').querySelector('input:invalid');
+    if(invalid){
+      result.textContent=invalid.parentNode.firstChild.textContent+' — enter a whole number from '+invalid.min+' to '+invalid.max+'.';
+      return;
+    }
+    const available=count-lost;
+    const tasks=available*Math.floor((block-delay)/task);
+    const usable=Math.min(hours,tasks*task/60);
+    // Replace just this stage's credit. The assessment already includes added labour.
+    const hypothetical=m.net+12*rate*(usable-hours*input.share/100);
+    const net=Math.abs(hypothetical)<1e-7?0:hypothetical;
+    const share=100*usable/hours;
+    result.innerHTML='<h3>'+format(tasks)+' complete tasks per month</h3>'+
+      '<p>'+format(count)+' full blocks · '+format(available)+' available · '+format(available*delay/60,2)+' h overhead</p>'+
+      '<strong>'+format(usable,3)+' of '+format(hours,3)+' h fit this task ('+format(share,2)+'%)</strong>'+
+      '<div class="bar"><div style="width:'+share+'%;background:var(--green)"></div></div>'+
+      '<p>'+format(hours-usable,3)+' h remain outside this task, including conflicts, overhead and gaps.</p>'+
+      '<div class="row"><span>Original year-one net</span><strong>'+money(m.net)+'</strong></div>'+
+      '<div class="row"><span>What if every fitting hour earns its labour rate?</span><strong>'+money(net)+'</strong></div>'+
+      '<p>This year-one scenario credits only the hours that fit at this stage. Other stages keep their original assumptions. Actual value depends on what the work achieves.</p>';
+  }
+  function preset(minutes){
+    $('blockMinutes').value=minutes;
+    $('taskMinutes').value=120;
+    $('conflicts').value=0;
+    $('overhead').value=0;
+    update();
+  }
+  $('shortBlocks').onclick=()=>preset(5);
+  $('longBlocks').onclick=()=>preset(120);
+  $('schedule').oninput=e=>{
+    if(e.target===stage)$('conflicts').value=0;
+    update();
+  };
+  preset(120);
+}
 function report(){
   const input=inputs(), {volume,share,setup,fixed,unit,stages}=input;
   const m=assess(input), title=$('process').value.trim(), criteria=$('criteria').value.trim();
@@ -210,6 +268,7 @@ function report(){
   const impossible=m.annual(100)<0;
   const pct=n=>n.toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
   const threshold=m.threshold===null?(impossible?'Unreachable':'0.00%'):pct(m.threshold);
+  workflowAnalysis(input,m);
   pilotPlan(input,m,date,source,threshold);
   const pay=!setup?'No setup cost':m.payback===null?'No payback':format(m.payback)+' months';
   const metrics=[['First-year net value',money(m.net)],['First-year ROI',m.roi===null?'N/A · zero AI cost':pct(m.roi)],['Year-one break-even share',threshold],['Setup payback',pay]];
@@ -266,7 +325,7 @@ function show(i,focus=true){
   }
 }
 form.oninput=e=>{
-  if(e.target.id==="trial")return;
+  if(e.target.closest("#capacity")||e.target.id==="trial")return;
   if(e.target.type==='text')e.target.setCustomValidity(e.target.value.trim()?'':'Please enter a name or description.');
   preview();
 };

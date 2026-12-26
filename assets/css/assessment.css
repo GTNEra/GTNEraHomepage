@@ -67,3 +67,12 @@ th,td{text-align:right;border-bottom:1px solid var(--line);padding:9px 3px}th:fi
 #pilot #trialResult{font-weight:700;color:var(--ink)}
 #pilot,#preview{overflow-wrap:anywhere}
 @media print{#pilot,#savedNotice{display:none!important}}
+#capacity{background:linear-gradient(115deg,#edf4fa,#faf8fc 62%,#fdf6ef);overflow-wrap:anywhere}
+#capacity summary{color:var(--violet);font-size:1.08rem}
+#capacity summary span{display:block;color:var(--ink);font-size:.97rem;margin-top:5px}
+#capacity .buttons{justify-content:flex-start}
+#capacity label span{display:block;font-size:.86rem;color:#485d71;margin-top:5px}
+#capResult{margin-top:20px;padding:16px;border-radius:14px;background:white}
+#capResult h3{margin-top:0}
+#capResult .row span{flex:1 1 190px}
+#capResult .row strong{color:var(--violet)}
