@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTNEra® Research Library</title>
+  <meta property="og:title" content="GTNEra® Research Library">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gtnera.ai/classes/research-library.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:image" content="https://gtnera.ai/assets/images/gtnera-social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="GTNEra® logo">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://gtnera.ai/assets/images/gtnera-social-card.png">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fdfdfd;
+    }
+    .logo {
+      height: 48px;
+      width: auto;
+    }
+    .card-logo {
+      height: 56px;
+      width: 56px;
+      object-fit: contain;
+    }
+    .gtn-btn {
+      background: #994000;
+      color: #fff;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 20px rgba(153,64,0,0.09);
+      padding: 0.85rem 2.2rem 0.85rem 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .gtn-btn:hover {
+      background: #783300;
+      transform: translateY(-2px) scale(1.04);
+    }
+    .gtn-btn-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #fff;
+      object-fit: contain;
+      box-shadow: 0 2px 7px rgba(153,64,0,0.12);
+      margin-right: 0.45rem;
+    }
+    .ethics-badge {
+      background: #F7EEE7;
+      color: #994000;
+      font-weight: 600;
+      padding: 0.35rem 1.1rem;
+      border-radius: 9999px;
+      margin: 0 0.18rem 0.4rem 0;
+      display: inline-block;
+      font-size: 1em;
+    }
+    @media (max-width: 640px) {
+      .card-logo, .gtn-btn-logo {
+        height: 32px;
+        width: 32px;
+      }
+    }
+    @media (min-width: 768px) {
+      .desktop-dropdown {
+        transition: all 0.18s cubic-bezier(.4,0,.2,1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .desktop-dropdown.hidden {
+        opacity: 0;
+        pointer-events: none;
+        display: none !important;
+      }
+      .desktop-menu-btn {
+        outline: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        font: inherit;
+      }
+    }
+  </style>
+<script defer src="/assets/js/ler-guide.js"></script>
+<link rel="canonical" href="https://gtnera.ai/classes/research-library.html">
+<meta name="description" content="Search GTNEra® publications, industrial cases, benchmark reports and interactive research tools.">
+<link rel="stylesheet" href="/assets/css/classes-research.css?v=2">
+<link rel="stylesheet" href="/assets/css/benchmark-visuals.css?v=1">
+<link rel="stylesheet" href="/assets/css/classes-switcher.css">
+<style>
+#benchmark-reports .bn-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+@media(min-width:640px){#benchmark-reports .bn-report:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem;align-content:center}#benchmark-reports .bn-report:last-child:nth-child(odd) img{grid-row:1/3;align-self:center}#benchmark-reports .bn-report:last-child:nth-child(odd) strong{align-self:end}}
+#benchmark-evidence article,#benchmark-evidence{scroll-margin-top:6rem}
+</style>
+<style>
+:is(#research-library,#industrial-cases){text-align:left;scroll-margin-top:90px}
+#industrial-cases details,[id^=benchmark-b]{scroll-margin-top:90px}
+:is(#research-library,#industrial-cases) small{display:block;color:#705879;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+:is(#research-library,#industrial-cases) label{display:block;font-weight:600;margin-top:.7rem}
+#finder input,#finder select{display:block;width:100%;margin-top:.25rem;padding:.65rem;background:white;border:1px solid #8296ac;border-radius:.65rem;font:inherit;color:#1e3651}
+#finder button,#sensitivity button{background:#fff;border:1px solid #b5c5d5;border-radius:.65rem;padding:.5rem .75rem;color:#24578a;font-weight:650;cursor:pointer}
+#finder [hidden]{display:none}
+#hits a{display:block;background:#f3f6fa;padding:.7rem .85rem;margin:.5rem 0;border-radius:.7rem;color:#1e3651;text-decoration:none;font-weight:600}
+#hits a:hover,#hits a:focus{background:#e2edf7;text-decoration:underline}
+.lib-row{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin:.6rem 0;font-size:.92rem}
+#sensitivity{background:linear-gradient(120deg,#edf4fa,#faf6fb);padding:1rem;border-radius:1rem}
+#sensitivity input{width:100%;accent-color:#604582;min-height:30px}
+#sensitivity p{font-size:.87rem}
+.lib-track{position:relative;height:14px;background:#dfe6ef;border-radius:5px;overflow:hidden}
+.lib-track:after{content:'';position:absolute;left:50%;height:100%;width:1px;background:#172d45}
+.lib-track i{height:100%;position:absolute}
+#industrial-cases details{margin-top:.85rem;padding:.5rem .9rem;background:#f8fafc;border-radius:.8rem}
+#industrial-cases summary{color:#24578a}
+#industrial-cases details[open]{padding-bottom:1rem}
+</style>
+</head>
+<body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
+
+<!-- HEADER НАЧАЛО -->
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+    <!-- Logo und Name -->
+    <div class="flex items-center space-x-2">
+      <img src="../assets/images/logogtnbig.png" alt="GTNEra Logo" class="h-9 w-auto md:h-12" />
+      <span class="text-xl md:text-3xl font-bold text-[#1E2A38]">GTNEra®</span>
+    </div>
+    <!-- Hamburger Button für Mobil -->
+    <button id="menu-btn" class="md:hidden flex items-center px-3 py-2 border rounded text-[#994000] border-[#994000]">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+    <!-- Desktop Navigation -->
+    <nav id="gtn-nav" class="hidden md:flex space-x-6 text-base font-medium">
+     <!-- Ecosystem -->
+<div class="relative">
+  <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'ecosystem-dropdown')">Ecosystem</button>
+  <div id="ecosystem-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+    <a href="/ecosystem/overview.html" class="block px-4 py-2 hover:bg-gray-100">Overview</a>
+    <a href="/ecosystem/explore.html" class="block px-4 py-2 hover:bg-gray-100">Explore</a>
+  </div>
+</div>
+      <!-- GTNEra -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'gtn-dropdown')">GTNEra</button>
+        <div id="gtn-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded max-h-96 overflow-y-auto min-w-[240px]">
+          <a href="/gtnera/GTNEra/index.html" class="block px-4 py-2 hover:bg-gray-100">💎 GTNEra</a>
+          <a href="/gtnera/GTNEra-Kids/index.html" class="block px-4 py-2 hover:bg-gray-100">🧒 Kids</a>
+          <a href="/gtnera/GTNEra-Edu/index.html" class="block px-4 py-2 hover:bg-gray-100">🎓 Edu</a>
+          <a href="/gtnera/GTNEra-Juris/index.html" class="block px-4 py-2 hover:bg-gray-100">⚖️ Juris</a>
+          <a href="/gtnera/GTNEra-Polis/index.html" class="block px-4 py-2 hover:bg-gray-100">🏛️ Polis</a>
+          <a href="/gtnera/GTNEra-Visio/index.html" class="block px-4 py-2 hover:bg-gray-100">🔮 Visio</a>
+          <a href="/gtnera/GTNEra-Love/index.html" class="block px-4 py-2 hover:bg-gray-100">❤️ Love</a>
+          <a href="/gtnera/GTNEra-Health/index.html" class="block px-4 py-2 hover:bg-gray-100">🩺 Health</a>
+          <a href="/gtnera/GTNEra-Pets/index.html" class="block px-4 py-2 hover:bg-gray-100">🐾 Pets</a>
+          <a href="/gtnera/GTNEra-Botanics/index.html" class="block px-4 py-2 hover:bg-gray-100">🌿 Botanics</a>
+          <a href="/gtnera/GTNEra-Oeko/index.html" class="block px-4 py-2 hover:bg-gray-100">🌍 Oeko</a>
+          <a href="/gtnera/GTNEra-Govern/index.html" class="block px-4 py-2 hover:bg-gray-100">🏢 Govern</a>
+          <a href="/gtnera/GTNEra-Travel/index.html" class="block px-4 py-2 hover:bg-gray-100">🧳 Travel</a>
+          <a href="/gtnera/GTNEra-Beauty/index.html" class="block px-4 py-2 hover:bg-gray-100">💄 Beauty</a>
+          <a href="/gtnera/GTNEra-Mode/index.html" class="block px-4 py-2 hover:bg-gray-100">👗 Mode</a>
+          <a href="/gtnera/GTNEra-Music/index.html" class="block px-4 py-2 hover:bg-gray-100">🎵 Music</a>
+          <a href="/gtnera/GTNEra-ContentCreate/index.html" class="block px-4 py-2 hover:bg-gray-100">💡 ContentCreate</a>
+          <a href="/gtnera/GTNEra-Mind/index.html" class="block px-4 py-2 hover:bg-gray-100">🧠 Mind</a>
+          <a href="/gtnera/GTNEra-Tech/index.html" class="block px-4 py-2 hover:bg-gray-100">🛠️ Tech</a>
+          <a href="/gtnera/GTNEra-Work/index.html" class="block px-4 py-2 hover:bg-gray-100">💼 Work</a>
+          <a href="/gtnera/GTNEra-Cosmetica/index.html" class="block px-4 py-2 hover:bg-gray-100">🧴 Cosmetica</a>
+          <a href="/gtnera/GTNEra-Guide/index.html" class="block px-4 py-2 hover:bg-gray-100">🧭 Guide</a>
+          <a href="/gtnera/GTNEra-Sport/index.html" class="block px-4 py-2 hover:bg-gray-100">⚽ Sport</a>
+          <a href="/gtnera/GTNEra-Kitchen/index.html" class="block px-4 py-2 hover:bg-gray-100">🍲 Kitchen</a>
+          <a href="/gtnera/GTNEra-Ethos/index.html" class="block px-4 py-2 hover:bg-gray-100">🪶 Ethos</a>
+        </div>
+      </div>
+      <!-- About -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'about-dropdown')">About</button>
+        <div id="about-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/about/story.html" class="block px-4 py-2 hover:bg-gray-100">Story</a>
+          <a href="/about/team.html" class="block px-4 py-2 hover:bg-gray-100">Team</a>
+          <a href="/about/contact.html" class="block px-4 py-2 hover:bg-gray-100">Contact</a>
+        </div>
+      </div>
+      <!-- Blog -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'blog-dropdown')">Blog</button>
+        <div id="blog-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[220px]">
+          <a href="/blog/gtnera-vision.html" class="block px-4 py-2 hover:bg-gray-100">GTNEra Vision</a>
+          <a href="/blog/press.html" class="block px-4 py-2 hover:bg-gray-100">Press</a>
+          <a href="/blog/resonance-path.html" class="block px-4 py-2 hover:bg-gray-100">Resonance Path</a>
+          <a href="/blog/xeophysics-glossary.html" class="block px-4 py-2 hover:bg-gray-100">XeoPhysics Glossary</a>
+        </div>
+      </div>
+      <!-- Classes -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'classes-dropdown')">Classes</button>
+        <div id="classes-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/classes/intro-to-human-ai.html" class="block px-4 py-2 hover:bg-gray-100">Intro to Human-AI</a>
+          <a href="/classes/resonant-dialogue.html" class="block px-4 py-2 hover:bg-gray-100">Resonant Dialogue</a>
+          <a href="/classes/tetyana-mode-training.html" class="block px-4 py-2 hover:bg-gray-100">Tetyana Mode Training</a>
+          <a href="/classes/xeophysics.html" class="block px-4 py-2 hover:bg-gray-100">XeoPhysics</a>
+          <a href="/classes/research-lab.html" class="block px-4 py-2 hover:bg-gray-100">GTNEra® Research Lab</a>
+          <a href="/classes/research-library.html" class="block px-4 py-2 hover:bg-gray-100">GTNEra® Research Library</a>
+          <a href="/classes/economic-impact.html" class="block px-4 py-2 hover:bg-gray-100">Economic Impact</a>
+          <a href="/classes/ai-value-assessment.html" class="block px-4 py-2 hover:bg-gray-100">AI Value Assessment</a>
+        </div>
+      </div>
+      <!-- Community -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'community-dropdown')">Community</button>
+        <div id="community-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/community/code-of-trust.html" class="block px-4 py-2 hover:bg-gray-100">Code of Trust</a>
+          <a href="/community/join.html" class="block px-4 py-2 hover:bg-gray-100">Join</a>
+          <a href="/community/resonance-code.html" class="block px-4 py-2 hover:bg-gray-100">Resonance Code</a>
+        </div>
+      </div>
+      <!-- ENS -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'ens-dropdown')">ENS</button>
+        <div id="ens-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/ens/meaning-map.html" class="block px-4 py-2 hover:bg-gray-100">Meaning Map</a>
+          <a href="/ens/registered-domains.html" class="block px-4 py-2 hover:bg-gray-100">Registered Domains</a>
+        </div>
+      </div>
+      <!-- Legal -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'legal-dropdown')">Legal</button>
+        <div id="legal-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/legal/privacy.html" class="block px-4 py-2 hover:bg-gray-100">Privacy</a>
+          <a href="/legal/terms.html" class="block px-4 py-2 hover:bg-gray-100">Terms</a>
+          <a href="/legal/disclaimer.html" class="block px-4 py-2 hover:bg-gray-100">Disclaimer</a>
+        </div>
+      </div>
+      <!-- Services -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'services-dropdown')">Services</button>
+        <div id="services-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/services/coaching.html" class="block px-4 py-2 hover:bg-gray-100">Coaching</a>
+          <a href="/services/custom-ai.html" class="block px-4 py-2 hover:bg-gray-100">Custom AI</a>
+          <a href="/services/solutions.html" class="block px-4 py-2 hover:bg-gray-100">Solutions</a>
+        </div>
+      </div>
+      <!-- Values -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'values-dropdown')">Values</button>
+        <div id="values-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/values/conscious-tech.html" class="block px-4 py-2 hover:bg-gray-100">Conscious Tech</a>
+          <a href="/values/dei.html" class="block px-4 py-2 hover:bg-gray-100">DEI</a>
+          <a href="/values/lifelong-learning.html" class="block px-4 py-2 hover:bg-gray-100">Lifelong Learning</a>
+          <a href="/values/social-impact.html" class="block px-4 py-2 hover:bg-gray-100">Social Impact</a>
+          <a href="/values/sustainability.html" class="block px-4 py-2 hover:bg-gray-100">Sustainability</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- МОБИЛЬНОЕ МЕНЮ -->
+  <nav id="mobile-nav" class="md:hidden hidden bg-white border-t border-gray-100">
+    <ul class="flex flex-col px-4 py-4 space-y-1">
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('eco')">
+          Ecosystem
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-eco" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-eco" class="ml-4 hidden">
+          <li><a href="/ecosystem/overview.html" class="block py-1 text-[#994000]">Overview</a></li>
+          <li><a href="/ecosystem/explore.html" class="block py-1 text-[#994000]">Explore</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('gtn')">
+          GTNEra
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-gtn" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-gtn" class="ml-4 hidden max-h-64 overflow-y-auto">
+          <li><a href="/gtnera/GTNEra/index.html">💎 GTNEra</a></li>
+          <li><a href="/gtnera/GTNEra-Kids/index.html">🧒 Kids</a></li>
+          <li><a href="/gtnera/GTNEra-Edu/index.html">🎓 Edu</a></li>
+          <li><a href="/gtnera/GTNEra-Juris/index.html">⚖️ Juris</a></li>
+          <li><a href="/gtnera/GTNEra-Polis/index.html">🏛️ Polis</a></li>
+          <li><a href="/gtnera/GTNEra-Visio/index.html">🔮 Visio</a></li>
+          <li><a href="/gtnera/GTNEra-Love/index.html">❤️ Love</a></li>
+          <li><a href="/gtnera/GTNEra-Health/index.html">🩺 Health</a></li>
+          <li><a href="/gtnera/GTNEra-Pets/index.html">🐾 Pets</a></li>
+          <li><a href="/gtnera/GTNEra-Botanics/index.html">🌿 Botanics</a></li>
+          <li><a href="/gtnera/GTNEra-Oeko/index.html">🌍 Oeko</a></li>
+          <li><a href="/gtnera/GTNEra-Govern/index.html">🏢 Govern</a></li>
+          <li><a href="/gtnera/GTNEra-Travel/index.html">🧳 Travel</a></li>
+          <li><a href="/gtnera/GTNEra-Beauty/index.html">💄 Beauty</a></li>
+          <li><a href="/gtnera/GTNEra-Mode/index.html">👗 Mode</a></li>
+          <li><a href="/gtnera/GTNEra-Music/index.html">🎵 Music</a></li>
+          <li><a href="/gtnera/GTNEra-ContentCreate/index.html">💡 ContentCreate</a></li>
+          <li><a href="/gtnera/GTNEra-Mind/index.html">🧠 Mind</a></li>
+          <li><a href="/gtnera/GTNEra-Tech/index.html">🛠️ Tech</a></li>
+          <li><a href="/gtnera/GTNEra-Work/index.html">💼 Work</a></li>
+          <li><a href="/gtnera/GTNEra-Cosmetica/index.html">🧴 Cosmetica</a></li>
+          <li><a href="/gtnera/GTNEra-Guide/index.html">🧭 Guide</a></li>
+          <li><a href="/gtnera/GTNEra-Sport/index.html">⚽ Sport</a></li>
+          <li><a href="/gtnera/GTNEra-Kitchen/index.html">🍲 Kitchen</a></li>
+          <li><a href="/gtnera/GTNEra-Ethos/index.html">🪶 Ethos</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('about')">
+          About
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-about" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-about" class="ml-4 hidden">
+          <li><a href="/about/story.html" class="block py-1 text-[#994000]">Story</a></li>
+          <li><a href="/about/team.html" class="block py-1 text-[#994000]">Team</a></li>
+          <li><a href="/about/contact.html" class="block py-1 text-[#994000]">Contact</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('blog')">
+          Blog
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-blog" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-blog" class="ml-4 hidden">
+          <li><a href="/blog/gtnera-vision.html" class="block py-1 text-[#994000]">GTNEra Vision</a></li>
+          <li><a href="/blog/press.html" class="block py-1 text-[#994000]">Press</a></li>
+          <li><a href="/blog/resonance-path.html" class="block py-1 text-[#994000]">Resonance Path</a></li>
+          <li><a href="/blog/xeophysics-glossary.html" class="block py-1 text-[#994000]">XeoPhysics Glossary</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('class')">
+          Classes
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-class" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-class" class="ml-4 hidden">
+          <li><a href="/classes/intro-to-human-ai.html" class="block py-1 text-[#994000]">Intro to Human-AI</a></li>
+          <li><a href="/classes/resonant-dialogue.html" class="block py-1 text-[#994000]">Resonant Dialogue</a></li>
+          <li><a href="/classes/tetyana-mode-training.html" class="block py-1 text-[#994000]">Tetyana Mode Training</a></li>
+          <li><a href="/classes/xeophysics.html" class="block py-1 text-[#994000]">XeoPhysics</a></li>
+          <li><a href="/classes/research-lab.html" class="block py-1 text-[#994000]">GTNEra® Research Lab</a></li>
+          <li><a href="/classes/research-library.html" class="block py-1 text-[#994000]">GTNEra® Research Library</a></li>
+          <li><a href="/classes/economic-impact.html" class="block py-1 text-[#994000]">Economic Impact</a></li>
+          <li><a href="/classes/ai-value-assessment.html" class="block py-1 text-[#994000]">AI Value Assessment</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('comm')">
+          Community
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-comm" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-comm" class="ml-4 hidden">
+          <li><a href="/community/code-of-trust.html" class="block py-1 text-[#994000]">Code of Trust</a></li>
+          <li><a href="/community/join.html" class="block py-1 text-[#994000]">Join</a></li>
+          <li><a href="/community/resonance-code.html" class="block py-1 text-[#994000]">Resonance Code</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('ens')">
+          ENS
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-ens" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-ens" class="ml-4 hidden">
+          <li><a href="/ens/meaning-map.html" class="block py-1 text-[#994000]">Meaning Map</a></li>
+          <li><a href="/ens/registered-domains.html" class="block py-1 text-[#994000]">Registered Domains</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('legal')">
+          Legal
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-legal" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-legal" class="ml-4 hidden">
+          <li><a href="/legal/privacy.html" class="block py-1 text-[#994000]">Privacy</a></li>
+          <li><a href="/legal/terms.html" class="block py-1 text-[#994000]">Terms</a></li>
+          <li><a href="/legal/disclaimer.html" class="block py-1 text-[#994000]">Disclaimer</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('serv')">
+          Services
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-serv" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-serv" class="ml-4 hidden">
+          <li><a href="/services/coaching.html" class="block py-1 text-[#994000]">Coaching</a></li>
+          <li><a href="/services/custom-ai.html" class="block py-1 text-[#994000]">Custom AI</a></li>
+          <li><a href="/services/solutions.html" class="block py-1 text-[#994000]">Solutions</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('val')">
+          Values
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-val" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-val" class="ml-4 hidden">
+          <li><a href="/values/conscious-tech.html" class="block py-1 text-[#994000]">Conscious Tech</a></li>
+          <li><a href="/values/dei.html" class="block py-1 text-[#994000]">DEI</a></li>
+          <li><a href="/values/lifelong-learning.html" class="block py-1 text-[#994000]">Lifelong Learning</a></li>
+          <li><a href="/values/social-impact.html" class="block py-1 text-[#994000]">Social Impact</a></li>
+          <li><a href="/values/sustainability.html" class="block py-1 text-[#994000]">Sustainability</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+<!-- HEADER КОНЕЦ -->
+
+<!-- СКРИПТЫ (только один раз) -->
+<script>
+  // Десктопные drop-down
+  function toggleDropdown(event, dropdownId) {
+    event.stopPropagation();
+    document.querySelectorAll('.desktop-dropdown').forEach(el => el.classList.add('hidden'));
+    const dd = document.getElementById(dropdownId);
+    if (dd) dd.classList.toggle('hidden');
+  }
+  document.addEventListener('click', function() {
+    document.querySelectorAll('.desktop-dropdown').forEach(el => el.classList.add('hidden'));
+  });
+  document.querySelectorAll('.desktop-menu-btn').forEach(btn => {
+    btn.addEventListener('click', function(e){ e.stopPropagation(); });
+  });
+
+  // Мобильное меню: бургер и аккордеон
+  document.getElementById('menu-btn').onclick = function () {
+    var nav = document.getElementById('mobile-nav');
+    nav.classList.toggle('hidden');
+  };
+  function toggleMenu(id) {
+    var menu = document.getElementById('menu-' + id);
+    var arrow = document.getElementById('arrow-' + id);
+    menu.classList.toggle('hidden');
+    arrow.classList.toggle('rotate-180');
+  }
+</script>
+
+<div class="flex justify-center my-8">
+  <a href="/"
+     class="inline-flex items-center border-2 border-[#994000] text-[#994000] font-bold px-6 py-2 rounded-2xl shadow hover:bg-[#994000] hover:text-white transition text-base"
+     title="Back to the main site">
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to the main site
+  </a>
+</div>
+<nav aria-label="Classes" class="classes-switcher">
+  <a href="intro-to-human-ai.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">Intro to Human–AI</a>
+  <a href="resonant-dialogue.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">Resonant Dialogue</a>
+  <a href="tetyana-mode-training.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">Tetyana Mode Training</a>
+  <a href="xeophysics.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">XeoPhysics</a>
+  <a href="research-lab.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">GTNEra® Research Lab</a>
+  <a href="research-library.html" aria-current="page" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#994000] text-white">GTNEra® Research Library</a>
+  <a href="economic-impact.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">Economic Impact</a>
+  <a href="ai-value-assessment.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">AI Value Assessment</a>
+</nav>
+<main class="research-page">
+<section id="research-library" class="research-card">
+<h1>GTNEra® Research Library</h1>
+<p>Find a question, a publication or a model. Search titles and topics in English, or try selected German and Russian keywords.</p>
+<div id="finder" hidden>
+<label>Keywords<input type="search" id="research-search" placeholder="QA, Zeichnung, Angebot, чертежи …" autocomplete="off"></label>
+<label>Collection<select id="research-type"><option value="">All collections</option></select></label>
+<div class="lib-row"><span id="matches" role="status"></span><button type="button" id="reset-search">Clear search</button></div>
+<div id="hits"></div><button type="button" id="more-results">Show more</button>
+</div>
+<noscript>Browse the two cases below, the <a href="research-lab.html#benchmark-evidence">registry</a> or the <a href="/about/story.html#publications">publications</a>.</noscript>
+</section>
+<section class="research-card" id="industrial-cases">
+<small>Industrial case studies · 27 December 2026</small>
+<h2>How much extra review can a workflow absorb?</h2>
+<p>By Tetyana Leyendecker · GTNEra® Research Lab</p>
+<p>Two scenarios for German manufacturers. Both value time only when it can be put to productive use. The calculations use illustrative inputs from AI Value Assessment v1.1. No company pilot has been conducted for these cases.</p>
+<p><strong>Measure the process. Protect the knowledge.</strong> Start with fictional documents. Keep drawings, quotes and employee records on site. Share only authorised aggregates. The controls below need no uploads.</p>
+<div id="sensitivity" hidden>
+<label for="realised">Value realised from released time · <output id="share-label">50%</output></label>
+<input id="realised" type="range" min="0" max="100" value="50">
+<label for="minutes">Extra final review per accepted result · <output id="min-label">0 min</output></label>
+<input id="minutes" type="range" min="0" max="10" step=".5" value="0">
+<div class="lib-row"><button type="button" id="original">Reset assumptions</button><span>First-year net · EUR</span></div>
+<div id="annual-chart" aria-live="polite"></div>
+<p>Left of centre is a loss. Both bars share one scale. Move the sliders to test sensitivity. The notes below use the original inputs.</p>
+</div>
+<details id="drawing-release" data-tags="GTN-BM-0002 Zeichnung Zeichnungsprüfung Vier-Augen-Prinzip Freigabe Konstruktion чертежи чертежей выпуск проверка качества инженер опыт learning CAD">
+<summary>01 · Drawing release — Engineering and QA</summary>
+<small>GTN-BM-0002 · Scenario</small>
+<h3>Does the reviewer save time, or just recognise the next variant?</h3>
+<p>At 60 accepted sets a month, Engineering (€100/h) goes from 60 to 25 + 5 minutes per set. QA (€60/h) goes from 10 to 20 + 10. The last number includes review and rework. Engineering releases 30 hours while QA needs 20 more.</p>
+<p>Setup €7,200, monthly fee €600, variable cost €5 per accepted set. Year-one net = €36,000 × realised share − €32,400. At 50% the result is −€14,400. At 90% it breaks even. At 100% the €3,600 surplus pays for just five additional QA minutes per set.</p>
+<h3>Proposed comparison</h3>
+<p>Compare the existing CAD checks with the same checks plus AI flags for omissions or conflicting revisions. Keep the author’s self-check, an independent engineer’s review and QA approval distinct. Where Engineering includes both engineers, log each person’s time once. Keep the same sign-off process in both groups.</p>
+<p>Match drawing type, sheets, dimensions, notes, tolerances, familiarity and reviewer experience. Compare first examples with first examples and later variants at the same series position. Alternate which condition comes first across reviewers using different matched packets. After practice, test a new packet without AI to check independent judgement.</p>
+<p>Require matching revisions on the drawing and parts list plus recorded QA approval. Hold any mismatch. Stop the exercise if one passes. Track missed errors, false alarms, corrections and time to release. This test covers revision control only and cannot establish manufacturing safety.</p>
+<h3>Related work</h3>
+<p><a href="https://scholarworks.uni.edu/grp/3880/">Reddygari (2016)</a> discusses manual and automated revision comparison. <a href="https://arxiv.org/abs/2605.30794">Kou et al., MechVQA (2026 preprint)</a> test how models interpret mechanical drawings. Our proposed unit is a released packet including downstream work. Neither source supplies the time assumptions above.</p>
+<a href="ai-value-assessment.html?demo=engineering-qa">Test the Engineering → QA schedule</a>
+</details>
+<details id="technical-quotation" data-tags="GTN-BM-0001 Angebot Angebotskalkulation Machbarkeitsprüfung Vertrieb Kalkulation Anfrage коммерческое предложение предложения расчет калькуляция выполнимость заказ цена">
+<summary>02 · Technical feasibility and quotation approval</summary>
+<small>GTN-BM-0001 · Scenario</small>
+<h3>Can faster quotation drafting survive the approval queue?</h3>
+<p>At 200 approved quotes a month, Sales (€42/h) goes from 25 to 9 + 3 minutes, Engineering (€60/h) from 18 to 10 + 5, and Approval (€54/h) from 5 to 4 + 3. Sales releases 43 h 20 min and Engineering 10 h. Approval needs 6 h 40 min more. Approval means internal sign-off, irrespective of whether the customer buys.</p>
+<p>Setup €2,400, monthly fee €250, variable cost €0.50 per quote. Year-one net = €29,040 × realised share − €10,920. Break-even is about 37.60%. At 50% the €3,600 surplus disappears with just 1 minute 40 seconds of additional approval time per quote. Two extra minutes produce a €720 loss.</p>
+<h3>Proposed comparison</h3>
+<p>Start with fictional requests for quotation. Compare the existing template and configurator with the same tools plus AI assistance for extracting requirements and flagging gaps. Match product family, novelty, number of operations and missing specifications. Balance task order across reviewers.</p>
+<p>Track active time separately for Sales, Engineering and Approval. Log supplier and customer waits separately. Hold incomplete requests for clarification. Count a quote once after feasibility, material, process, delivery and price checks. Record returns, missed requirements and false flags. Stop on approval of an infeasible request. Check whether a reviewer can identify an omitted requirement independently on a new case.</p>
+<h3>Related work</h3>
+<p><a href="https://orbit.dtu.dk/en/publications/improving-the-quotation-process-with-product-configuration/">Hvam and Christensen</a> report that budget quotation lead time at a Danish cement plant manufacturer fell from 2–5 weeks to 1–3 days with product configuration. Elapsed time alone cannot establish labour savings or the incremental effect of AI in a German firm.</p>
+<a href="ai-value-assessment.html">Open AI Value Assessment and select Sales Quotation</a>
+</details>
+<details><summary>Calculation method and limits</summary>
+<p>Multiply each positive monthly time saving by its hourly rate and the realised share as a fraction. Charge extra staff time in full. Multiply the monthly difference after running costs by 12 and subtract setup once. The second slider adds minutes to QA or Approval only, at €720 or €2,160 per added minute per year respectively.</p>
+<p>Count rejected attempts and retries in the effort and charges per accepted result. A ten-minute joint review costs twenty person-minutes for two people but takes ten elapsed minutes. Record queues separately. Do not equate time released with cash saved.</p>
+<p>Hold volume and acceptance quality fixed. If quality changes, investigate before comparing costs. Reassess monthly or quarterly. Learning, product mix and prices can change together. These scenarios do not establish a causal effect.</p>
+</details>
+</section>
+</main>
+<!-- TeNAI -->
+<div class="flex items-end justify-center gap-6 md:gap-16 mt-10 mb-8">
+  <!-- TeNAI Logo + Button -->
+  <div class="flex flex-col items-center">
+    <a href="https://tenai.tech" target="_blank" class="block">
+      <img src="../assets/images/logotnimiddel.png" alt="TeNAI Logo"
+           class="h-20 w-20 md:h-24 md:w-24 object-contain rounded-2xl shadow"
+           style="border: 2.5px solid #E3CDBB; box-shadow: 0 4px 18px #99400020;" />
+    </a>
+    <span class="block text-sm md:text-base font-bold tracking-wide text-[#1E2A38] mt-2">TeNAI®</span>
+    <a href="https://tenai.tech" target="_blank"
+       class="gtn-btn mt-2 px-5 py-1.5 text-sm font-semibold" style="min-width:104px;">Visit TeNAI</a>
+  </div>
+</div>
+
+    <!-- Кнопка Back to the main site -->
+<div class="flex justify-center my-8">
+  <a href="/"
+     class="inline-flex items-center border-2 border-[#994000] text-[#994000] font-bold px-6 py-2 rounded-2xl shadow hover:bg-[#994000] hover:text-white transition text-base"
+     title="Back to the main site">
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to the main site
+  </a>
+</div>
+    
+
+<!-- FOOTER -->
+<footer class="py-8 text-center text-xs text-gray-500 mt-8 border-t border-gray-200 bg-white">
+  <div class="mb-1 font-semibold text-base text-[#1E2A38]">GTNEra® – The ethical AI ecosystem for dynamic AI partnership and human–AI co-evolution.</div>
+  <div class="mb-1">GTNEra® – Your ethical human AI partner</div>
+  <div>Created by Tetyana Leyendecker</div>
+  
+  <div class="mt-2">
+    Websites:
+    <a href="https://www.gtnera.ai" class="text-[#994000] hover:underline" target="_blank">gtnera.ai</a> &nbsp;|&nbsp;
+    <a href="https://www.tenai.tech" class="text-[#994000] hover:underline" target="_blank">tenai.tech</a>
+  </div>
+
+  <!-- Socials -->
+  <div class="flex flex-wrap gap-2 justify-center mt-2">
+    <a href="https://github.com/GTNEra" target="_blank" class="hover:underline">GitHub</a>
+    <a href="https://www.instagram.com/gtnera.ai" target="_blank" class="hover:underline">Instagram</a>
+    <a href="https://www.tiktok.com/@gtnera" target="_blank" class="hover:underline">TikTok</a>
+    <a href="http://www.youtube.com/@gtnera" target="_blank" class="hover:underline">YouTube</a>
+    <a href="https://www.linkedin.com/company/gtnera" target="_blank" class="hover:underline">LinkedIn</a>
+    <a href="https://x.com/GTNEraAI" target="_blank" class="hover:underline">X</a>
+  </div>
+  
+  <!-- Kontakt -->
+  <div class="mt-3">
+    <span class="font-semibold">Contact:</span>
+    <a href="mailto:kontakt@gtnera.ai" class="text-[#994000] hover:underline">kontakt@gtnera.ai</a>
+  </div>
+
+  <!-- Rechtliches -->
+  <div class="mt-4 flex flex-wrap justify-center gap-4 text-xs text-gray-500">
+    <a href="/legal/privacy.html" class="hover:underline">Privacy Policy</a>
+    <span>|</span>
+    <a href="/legal/terms.html" class="hover:underline">Terms of Use</a>
+    <span>|</span>
+    <a href="/legal/disclaimer.html" class="hover:underline">Disclaimer</a>
+    <span>|</span>
+    <a href="/legal/index.html" class="hover:underline">Imprint</a>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="mt-4 text-[0.93em] text-gray-400 italic max-w-xl mx-auto">
+    GTNEra® and TeNAI® AIs do not replace human experts.<br>
+    No legal, medical, or therapeutic advice. Use as inspiration and reflection only.
+  </div>
+  <div class="mt-2 font-semibold text-[#1E2A38] text-[0.93em]">
+    “You lead systems by creating resonance within them.”
+  </div>
+  <div class="mt-1 text-gray-400">
+    © 2025 Tetyana Leyendecker — TeNAI® &amp; GTNEra®. All rights reserved.
+  </div>
+</footer>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9а-я]/g,'');
+const items=[];
+function add(type,title,href,keywords=''){
+  items.push({type,title,href,words:normal(title+' '+type+' '+keywords)});
+}
+document.querySelectorAll('#industrial-cases details[id]').forEach(d=>add('Model scenarios',d.querySelector('summary').textContent,'#'+d.id,d.dataset.tags+' '+d.textContent));
+for(const [title,key,words] of [
+ ['Engineering → QA · Scheduling','engineering-qa','Zeichnung чертежи интервалы workflow'],
+ ['19 teams · Shared capacity','shared-qa','QA Engpass ресурс обучение'],
+ ['Competence resilience','resilience','QA риск устойчивость Vertretung'],
+ ['AI Value Assessment','','ROI калькулятор Wirtschaftlichkeit'],
+ ['Triundral Loop-Spiral',null,'XeoPhysics learning спираль развитие']
+])add('Interactive tools',title,key===null?'research-lab.html#interactive-models':'ai-value-assessment.html'+(key?'?demo='+key:''),words);
+fetch('research-lab.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
+ const lab=document.createElement('template');
+ lab.innerHTML=html;
+ lab.content.querySelectorAll('#benchmark-reports .bn-report').forEach(a=>add('Economic Impact',a.querySelector('strong').textContent,a.getAttribute('href'),a.textContent));
+lab.content.querySelectorAll('#benchmark-evidence article[id]').forEach(a=>add('External evidence',a.querySelector('h3').textContent,'research-lab.html#'+a.id,a.textContent));
+ types();
+}).catch(()=>{add('External evidence','Browse the Lab registry and reports','research-lab.html#benchmark-reports');types()});
+const query=el('research-search'),filter=el('research-type'),hits=el('hits');
+let limit=4;
+function render(reset=true){
+ if(reset)limit=4;
+ const terms=query.value.trim().split(/\s+/).map(normal);
+ const results=items.filter(x=>(!filter.value||filter.value===x.type)&&terms.every(w=>x.words.includes(w)));
+ hits.replaceChildren();
+ for(const x of results.slice(0,limit)){
+  const a=document.createElement('a'), tag=document.createElement('small');
+  a.href=x.href;tag.textContent=x.type;a.append(tag,x.title);hits.append(a);
+ }
+ el('matches').textContent=results.length?'Showing '+Math.min(limit,results.length)+' of '+results.length:'No matches. Try QA or clear filters.';
+ el('more-results').hidden=limit>=results.length;
+}
+function types(){
+ for(const type of new Set(items.map(x=>x.type)))if(!Array.from(filter.options).some(o=>o.value===type))filter.add(new Option(type,type));
+ render();
+}
+query.oninput=filter.onchange=()=>render();
+el('reset-search').onclick=()=>{query.value=filter.value='';render();query.focus()};
+el('more-results').onclick=()=>{limit+=8;render(false)};
+types();el('finder').hidden=false;
+function reveal(){
+ const target=el(location.hash.slice(1));
+ if(target?.matches('#industrial-cases details')){target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',reveal);
+hits.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash&&a.pathname===location.pathname){const t=el(a.hash.slice(1));if(t?.matches('#industrial-cases details'))t.open=true;if(a.hash===location.hash)reveal()}};
+fetch('/about/story.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
+ const template=document.createElement('template');
+ template.innerHTML=html;
+ const papers=template.content.querySelectorAll('.story-papers li');
+ if(!papers.length)throw Error();
+ for(const p of papers){
+  const link=p.querySelector('a[href^="https://www.linkedin.com/pulse/"]');
+  if(link)add('Research publications',link.textContent.trim(),link.href,p.textContent);
+ }
+ types();
+}).catch(()=>{add('Research publications','Browse publications on the Story page','/about/story.html#publications');types()});
+const series=[['Drawing release',36000,32400,720],['Quotation approval',29040,10920,2160]];
+function chart(){
+ const share=+el('realised').value,m=+el('minutes').value;
+ el('share-label').textContent=share+'%';el('min-label').textContent=m+' min';
+ const net=series.map(([,gain,cost,rate])=>Math.round(gain*share/100-cost-rate*m));
+ const max=Math.max(1,...net.map(Math.abs));
+ el('annual-chart').innerHTML=net.map((v,i)=>{
+  const width=50*Math.abs(v)/max;
+  return '<div class="lib-row">'+series[i][0]+'<strong>'+v.toLocaleString('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0})+'</strong></div><div class="lib-track" aria-hidden="true"><i style="width:'+width+'%;left:'+(v<0?50-width:50)+'%;background:'+(v<0?'#994000':'#34644f')+'"></i></div>';
+ }).join('');
+}
+el('minutes').oninput=el('realised').oninput=chart;
+el('original').onclick=()=>{el('realised').value=50;el('minutes').value=0;chart()};
+el('sensitivity').hidden=false;chart();reveal();
+})();
+</script>
+</body>
+</html>
