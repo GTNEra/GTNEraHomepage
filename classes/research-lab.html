@@ -106,6 +106,27 @@
 @media(min-width:640px){#benchmark-reports .bn-report:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem;align-content:center}#benchmark-reports .bn-report:last-child:nth-child(odd) img{grid-row:1/3;align-self:center}#benchmark-reports .bn-report:last-child:nth-child(odd) strong{align-self:end}}
 #benchmark-evidence article,#benchmark-evidence{scroll-margin-top:6rem}
 </style>
+<style>
+:is(#research-library,#industrial-cases){text-align:left;scroll-margin-top:90px}
+#industrial-cases details,[id^=benchmark-b]{scroll-margin-top:90px}
+:is(#research-library,#industrial-cases) small{display:block;color:#705879;font-size:.8rem;font-weight:700;letter-spacing:.04em}
+:is(#research-library,#industrial-cases) label{display:block;font-weight:600;margin-top:.7rem}
+#finder input,#finder select{display:block;width:100%;margin-top:.25rem;padding:.65rem;background:white;border:1px solid #8296ac;border-radius:.65rem;font:inherit;color:#1e3651}
+#finder button,#sensitivity button{background:#fff;border:1px solid #b5c5d5;border-radius:.65rem;padding:.5rem .75rem;color:#24578a;font-weight:650;cursor:pointer}
+#finder [hidden]{display:none}
+#hits a{display:block;background:#f3f6fa;padding:.7rem .85rem;margin:.5rem 0;border-radius:.7rem;color:#1e3651;text-decoration:none;font-weight:600}
+#hits a:hover,#hits a:focus{background:#e2edf7;text-decoration:underline}
+.lib-row{display:flex;align-items:center;justify-content:space-between;gap:.45rem;flex-wrap:wrap;margin:.6rem 0;font-size:.92rem}
+#sensitivity{background:linear-gradient(120deg,#edf4fa,#faf6fb);padding:1rem;border-radius:1rem}
+#sensitivity input{width:100%;accent-color:#604582;min-height:30px}
+#sensitivity p{font-size:.87rem}
+.lib-track{position:relative;height:14px;background:#dfe6ef;border-radius:5px;overflow:hidden}
+.lib-track:after{content:'';position:absolute;left:50%;height:100%;width:1px;background:#172d45}
+.lib-track i{height:100%;position:absolute}
+#industrial-cases details{margin-top:.85rem;padding:.5rem .9rem;background:#f8fafc;border-radius:.8rem}
+#industrial-cases summary{color:#24578a}
+#industrial-cases details[open]{padding-bottom:1rem}
+</style>
 </head>
 <body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
 
@@ -438,6 +459,66 @@
 </nav>
 <main class="research-page">
 <div class="research-card"><h1>GTNEra® Research Lab</h1><p class="lead">The research initiative within GTNEra®.</p><p>The Lab studies how people, AI agents and other intelligent systems work and develop together. The work ranges from human–AI dialogue to multi-agent and hybrid systems. It uses conceptual models, interactive demonstrations and practical comparisons to make clear what is being studied, how it might be measured and what would count as evidence that it works.</p></div>
+<section id="research-library" class="research-card">
+<small>GTNEra® Research Lab</small>
+<h2>Research Library</h2>
+<p>Find a question, a publication or a model. Search in English, German or Russian using the suggested topics.</p>
+<div id="finder" hidden>
+<label>Keywords<input type="search" id="research-search" placeholder="QA, Zeichnung, Angebot, чертежи …" autocomplete="off"></label>
+<label>Collection<select id="research-type"><option value="">All collections</option></select></label>
+<div class="lib-row"><span id="matches" role="status"></span><button type="button" id="reset-search">Clear search</button></div>
+<div id="hits"></div><button type="button" id="more-results">Show more</button>
+</div>
+<noscript>Browse the two cases below, the <a href="#benchmark-evidence">registry</a> or the <a href="/about/story.html#publications">publications</a>.</noscript>
+</section>
+<section class="research-card" id="industrial-cases">
+<small>Industrial case studies · 27 December 2026</small>
+<h2>How much extra review can a workflow absorb?</h2>
+<p>By Tetyana Leyendecker · GTNEra® Research Lab</p>
+<p>Two scenarios for German manufacturers. Both value time only when it can be put to productive use. The calculations use illustrative inputs from AI Value Assessment v1.1. No company pilot has been conducted for these cases.</p>
+<p><strong>Measure the process. Protect the knowledge.</strong> Start with fictional documents. Keep drawings, quotes and employee records on site. Share only authorised aggregates. The controls below need no uploads.</p>
+<div id="sensitivity" hidden>
+<label for="realised">Value realised from released time · <output id="share-label">50%</output></label>
+<input id="realised" type="range" min="0" max="100" value="50">
+<label for="minutes">Extra final review per accepted result · <output id="min-label">0 min</output></label>
+<input id="minutes" type="range" min="0" max="10" step=".5" value="0">
+<div class="lib-row"><button type="button" id="original">Reset assumptions</button><span>First-year net · EUR</span></div>
+<div id="annual-chart" aria-live="polite"></div>
+<p>Left of centre is a loss. Both bars share one scale. Move the sliders to test sensitivity. The notes below use the original inputs.</p>
+</div>
+<details id="drawing-release" data-tags="GTN-BM-0002 Zeichnung Zeichnungsprüfung Vier-Augen-Prinzip Freigabe Konstruktion чертежи чертежей выпуск проверка качества инженер опыт learning CAD">
+<summary>01 · Drawing release — Engineering and QA</summary>
+<small>GTN-BM-0002 · Scenario</small>
+<h3>Does the reviewer save time, or just recognise the next variant?</h3>
+<p>At 60 accepted sets a month, Engineering (€100/h) goes from 60 to 25 + 5 minutes per set. QA (€60/h) goes from 10 to 20 + 10. The last number includes review and rework. Engineering releases 30 hours while QA needs 20 more.</p>
+<p>Setup €7,200, monthly fee €600, variable cost €5 per accepted set. Year-one net = €36,000 × realised share − €32,400. At 50% the result is −€14,400. At 90% it breaks even. At 100% the €3,600 surplus pays for just five additional QA minutes per set.</p>
+<h3>Proposed comparison</h3>
+<p>Compare the existing CAD checks with the same checks plus AI flags for omissions or conflicting revisions. Keep the author’s self-check, an independent engineer’s review and QA approval distinct. Where Engineering includes both engineers, log each person’s time once. Keep the same sign-off process in both groups.</p>
+<p>Match drawing type, sheets, dimensions, notes, tolerances, familiarity and reviewer experience. Compare first examples with first examples and later variants at the same series position. Alternate which condition comes first across reviewers using different matched packets. After practice, test a new packet without AI to check independent judgement.</p>
+<p>Require matching revisions on the drawing and parts list plus recorded QA approval. Hold any mismatch. Stop the exercise if one passes. Track missed errors, false alarms, corrections and time to release. This test covers revision control only and cannot establish manufacturing safety.</p>
+<h3>Related work</h3>
+<p><a href="https://scholarworks.uni.edu/grp/3880/">Reddygari (2016)</a> discusses manual and automated revision comparison. <a href="https://arxiv.org/abs/2605.30794">Kou et al., MechVQA (2026 preprint)</a> test how models interpret mechanical drawings. Our proposed unit is a released packet including downstream work. Neither source supplies the time assumptions above.</p>
+<a href="ai-value-assessment.html?demo=engineering-qa">Test the Engineering → QA schedule</a>
+</details>
+<details id="technical-quotation" data-tags="GTN-BM-0001 Angebot Angebotskalkulation Machbarkeitsprüfung Vertrieb Kalkulation Anfrage коммерческое предложение предложения расчет калькуляция выполнимость заказ цена">
+<summary>02 · Technical feasibility and quotation approval</summary>
+<small>GTN-BM-0001 · Scenario</small>
+<h3>Can faster quotation drafting survive the approval queue?</h3>
+<p>At 200 approved quotes a month, Sales (€42/h) goes from 25 to 9 + 3 minutes, Engineering (€60/h) from 18 to 10 + 5, and Approval (€54/h) from 5 to 4 + 3. Sales releases 43 h 20 min and Engineering 10 h. Approval needs 6 h 40 min more. Approval means internal sign-off, irrespective of whether the customer buys.</p>
+<p>Setup €2,400, monthly fee €250, variable cost €0.50 per quote. Year-one net = €29,040 × realised share − €10,920. Break-even is about 37.60%. At 50% the €3,600 surplus disappears with just 1 minute 40 seconds of additional approval time per quote. Two extra minutes produce a €720 loss.</p>
+<h3>Proposed comparison</h3>
+<p>Start with fictional requests for quotation. Compare the existing template and configurator with the same tools plus AI assistance for extracting requirements and flagging gaps. Match product family, novelty, number of operations and missing specifications. Balance task order across reviewers.</p>
+<p>Track active time separately for Sales, Engineering and Approval. Log supplier and customer waits separately. Hold incomplete requests for clarification. Count a quote once after feasibility, material, process, delivery and price checks. Record returns, missed requirements and false flags. Stop on approval of an infeasible request. Check whether a reviewer can identify an omitted requirement independently on a new case.</p>
+<h3>Related work</h3>
+<p><a href="https://orbit.dtu.dk/en/publications/improving-the-quotation-process-with-product-configuration/">Hvam and Christensen</a> report that budget quotation lead time at a Danish cement plant manufacturer fell from 2–5 weeks to 1–3 days with product configuration. Elapsed time alone cannot establish labour savings or the incremental effect of AI in a German firm.</p>
+<a href="ai-value-assessment.html">Open AI Value Assessment and select Sales Quotation</a>
+</details>
+<details><summary>Calculation method and limits</summary>
+<p>Multiply each positive monthly time saving by its hourly rate and the realised share as a fraction. Charge extra staff time in full. Multiply the monthly difference after running costs by 12 and subtract setup once. The second slider adds minutes to QA or Approval only, at €720 or €2,160 per added minute per year respectively.</p>
+<p>Count rejected attempts and retries in the effort and charges per accepted result. A ten-minute joint review costs twenty person-minutes for two people but takes ten elapsed minutes. Record queues separately. Do not equate time released with cash saved.</p>
+<p>Hold volume and acceptance quality fixed. If quality changes, investigate before comparing costs. Reassess monthly or quarterly. Learning, product mix and prices can change together. These scenarios do not establish a causal effect.</p>
+</details>
+</section>
 <div class="research-card"><p><strong>Current focus: Economic Impact.</strong> The benchmark series examines when AI improves a business workflow and when time saved in one step is offset by verification, rework or running costs. The calculator lets readers compare scenarios for the same accepted result using their own inputs.</p><p>The Lab also develops models for XeoPhysics and explores how contributions to shared ideas can be traced. Independent evaluation and oversight of intelligent systems are longer-term goals.</p><section class="actions"><a href="/classes/economic-impact.html" class="action">Economic Impact Calculator</a><a href="/classes/xeophysics.html">Explore XeoPhysics</a><a href="https://github.com/GTNEra">GTNEra on GitHub</a></section></div>
 <section class="research-card" id="interactive-models">
   <h2>Interactive Research Models</h2>
@@ -556,5 +637,78 @@
     © 2025 Tetyana Leyendecker — TeNAI® &amp; GTNEra®. All rights reserved.
   </div>
 </footer>
+<script>
+(()=>{
+const el=id=>document.getElementById(id);
+const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9а-я]/g,'');
+const items=[];
+function add(type,title,href,keywords=''){
+  items.push({type,title,href,words:normal(title+' '+type+' '+keywords)});
+}
+document.querySelectorAll('#industrial-cases details[id]').forEach(d=>add('Model scenarios',d.querySelector('summary').textContent,'#'+d.id,d.dataset.tags+' '+d.textContent));
+for(const [title,key,words] of [
+ ['Engineering → QA · Scheduling','engineering-qa','Zeichnung чертежи интервалы workflow'],
+ ['19 teams · Shared capacity','shared-qa','QA Engpass ресурс обучение'],
+ ['Competence resilience','resilience','QA риск устойчивость Vertretung'],
+ ['AI Value Assessment','','ROI калькулятор Wirtschaftlichkeit'],
+ ['Triundral Loop-Spiral',null,'XeoPhysics learning спираль развитие']
+])add('Interactive tools',title,key===null?'#interactive-models':'ai-value-assessment.html'+(key?'?demo='+key:''),words);
+document.querySelectorAll('#benchmark-reports .bn-report').forEach(a=>add('Economic Impact',a.querySelector('strong').textContent,a.getAttribute('href'),a.textContent));
+document.querySelectorAll('#benchmark-evidence article[id]').forEach(a=>add('External evidence',a.querySelector('h3').textContent,'#'+a.id,a.textContent));
+const query=el('research-search'),filter=el('research-type'),hits=el('hits');
+let limit=4;
+function render(reset=true){
+ if(reset)limit=4;
+ const terms=query.value.trim().split(/\s+/).map(normal);
+ const results=items.filter(x=>(!filter.value||filter.value===x.type)&&terms.every(w=>x.words.includes(w)));
+ hits.replaceChildren();
+ for(const x of results.slice(0,limit)){
+  const a=document.createElement('a'), tag=document.createElement('small');
+  a.href=x.href;tag.textContent=x.type;a.append(tag,x.title);hits.append(a);
+ }
+ el('matches').textContent=results.length?'Showing '+Math.min(limit,results.length)+' of '+results.length:'No matches. Try QA or clear filters.';
+ el('more-results').hidden=limit>=results.length;
+}
+function types(){
+ for(const type of new Set(items.map(x=>x.type)))if(!Array.from(filter.options).some(o=>o.value===type))filter.add(new Option(type,type));
+ render();
+}
+query.oninput=filter.onchange=()=>render();
+el('reset-search').onclick=()=>{query.value=filter.value='';render();query.focus()};
+el('more-results').onclick=()=>{limit+=8;render(false)};
+types();el('finder').hidden=false;
+function reveal(){
+ const target=el(location.hash.slice(1));
+ if(target?.matches('#industrial-cases details')){target.open=true;target.scrollIntoView()}
+}
+window.addEventListener('hashchange',reveal);
+hits.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash){const t=el(a.hash.slice(1));if(t?.matches('#industrial-cases details'))t.open=true;if(a.hash===location.hash)reveal()}};
+fetch('/about/story.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
+ const template=document.createElement('template');
+ template.innerHTML=html;
+ const papers=template.content.querySelectorAll('.story-papers li');
+ if(!papers.length)throw Error();
+ for(const p of papers){
+  const link=p.querySelector('a[href^="https://www.linkedin.com/pulse/"]');
+  if(link)add('Research publications',link.textContent.trim(),link.href,p.textContent);
+ }
+ types();
+}).catch(()=>{add('Research publications','Browse publications on the Story page','/about/story.html#publications');types()});
+const series=[['Drawing release',36000,32400,720],['Quotation approval',29040,10920,2160]];
+function chart(){
+ const share=+el('realised').value,m=+el('minutes').value;
+ el('share-label').textContent=share+'%';el('min-label').textContent=m+' min';
+ const net=series.map(([,gain,cost,rate])=>Math.round(gain*share/100-cost-rate*m));
+ const max=Math.max(1,...net.map(Math.abs));
+ el('annual-chart').innerHTML=net.map((v,i)=>{
+  const width=50*Math.abs(v)/max;
+  return '<div class="lib-row">'+series[i][0]+'<strong>'+v.toLocaleString('en-IE',{style:'currency',currency:'EUR',maximumFractionDigits:0})+'</strong></div><div class="lib-track" aria-hidden="true"><i style="width:'+width+'%;left:'+(v<0?50-width:50)+'%;background:'+(v<0?'#994000':'#34644f')+'"></i></div>';
+ }).join('');
+}
+el('minutes').oninput=el('realised').oninput=chart;
+el('original').onclick=()=>{el('realised').value=50;el('minutes').value=0;chart()};
+el('sensitivity').hidden=false;chart();reveal();
+})();
+</script>
 </body>
 </html>
