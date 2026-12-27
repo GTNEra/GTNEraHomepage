@@ -39,7 +39,9 @@
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 <link rel="stylesheet" href="/assets/css/project-assessment.css?v=1">
 <script defer src="/assets/js/project-assessment.js?v=2"></script>
-<script defer src="/assets/js/site-language.js?v=1"></script>
+<link rel="stylesheet" href="/assets/css/marketing.css">
+<script defer src="/assets/js/marketing.js"></script>
+<script defer src="/assets/js/site-language.js?v=2"></script>
 </head>
 <body>
 <header class="bg-white shadow sticky top-0 z-50">
@@ -387,6 +389,53 @@
 <p>For each phase, multiply hours by the same full labour rate in each scenario. The cost comparison values all hours. The decision estimate credits only the usable share of released labour value, charges added hours in full and deducts allocated AI costs once. These are alternative views. Do not add them together.</p>
 <p>Contract value and other project costs are held constant. The margin shown covers only entered costs. A shorter schedule has no automatic monetary credit. Check scope, quality, team experience and project complexity before interpreting differences. Revisit at milestones and compare similar projects over time.</p>
 <a href="research-library.html#project-intelligence">Read the research design</a></details>
+</details>
+<details class="method" id="marketing" hidden>
+<summary>Marketing Intelligence Assessment <span>Compare three team structures</span></summary>
+<small>GTNEra® · Model scenarios · v0.1 · EUR</small>
+<h2>Can a smaller team deliver more business value?</h2>
+<p>Compare A (human team), B (human–AI team) and C (lean human–AI team). All presets are fictional. Use monthly aggregates only. Data stays in this tab unless you save a file.</p>
+<div class="buttons"><button type="button" data-preset="stable">Stable leads</button><button type="button" data-preset="lean">Lean team stress test</button><button type="button" data-preset="reset">Reset · six fewer leads</button></div>
+<p>Presets replace all entries in this module.</p>
+<label>Comparison<select id="mk-variant"><option value="1">B vs A · Human–AI</option><option value="2">C vs A · Lean Human–AI</option></select></label>
+<p id="mk-error" class="note" role="alert" hidden>Check required fields, ranges and dates. New customers cannot exceed qualified leads. Blank CAC inputs mean unknown.</p>
+<div id="mk-results">
+<button id="mk-edit" type="button">Edit assumptions</button>
+<div id="mk-headline" aria-live="polite"></div>
+<p>Net effects over the selected horizon. Modelled value can include redeployed time. Cash savings require separate evidence.</p>
+<h3>01 · Monthly workload and unit costs</h3>
+<div id="mk-comparison"></div>
+<p>FTE measures workload. A gap means planned hours exceed sustainable staffing. Check skills, absences and peak demand separately.</p>
+<h3>02 · Change in monthly hours</h3>
+<div id="mk-flow"></div>
+<h3>03 · From time to enterprise value</h3>
+<p>Each bar starts at the preceding balance. The marker indicates zero. If comparison is paused, bars stop at marketing.</p>
+<div id="mk-bridge"></div>
+<h3>04 · Sensitivity to lead quality and time use</h3>
+<p>Rows show realised time value. Columns vary conversion by up to two percentage points as a proxy for lead quality. Cells show enterprise value.</p>
+<div id="mk-sensitivity"></div>
+</div>
+<h3 id="mk-inputs" tabindex="-1">Planning assumptions</h3>
+<div class="mk-grid">
+<label>Input date<input id="mk-date" type="date" required value="2026-12-27"></label>
+<label>Input source<select id="mk-source"><option value="illustrative">Illustrative inputs</option><option value="estimate">Team estimate</option><option value="records">Aggregate records</option><option value="mixed">Mixed sources</option></select></label>
+</div>
+<div class="mk-grid" id="mk-shared"></div>
+<h3>Marketing hours per month</h3>
+<p>Count human review and corrections once. Use the same full hourly rate for each function across configurations.</p>
+<div id="mk-hours"></div>
+<h3>Funnel, staffing and costs</h3>
+<p>Enter comparable monthly totals. Include only incremental AI expenses. Exclude supervision already counted above and labour or media already included in contribution.</p>
+<div id="mk-funnel"></div>
+<h3>Quality and attribution</h3>
+<p>Check brand compliance, accuracy, creative diversity and human sign-off independently. Select independent benefits only when the credited time is distinct from the work generating sales. Otherwise keep the effects separate.</p>
+<div id="mk-checks" class="mk-grid"></div>
+<div class="note">Review monthly or quarterly. Keep the same acceptance criteria, attribution window and return policy. Test independent judgement on a follow-up task without AI.</div>
+<h3>Calculation boundaries</h3>
+<p>Marketing effect = realised value of freed hours − added labour − AI costs − additional media spend. For each team, multiply qualified leads by conversion and contribution per order. The commercial effect is the difference between those totals less changes in Sales and Operations labour costs.</p>
+<p>ROI divides the combined effect by incremental AI spending including setup and training. Thresholds require unchanged assumptions. The lead buffer uses the alternative conversion and margin at baseline volume. A dash means unavailable or not comparable.</p>
+<p>Unit costs and CPL include full marketing labour, media and AI costs spread over the horizon. CAC also includes Sales labour. Use a matched acquisition cohort. These ratios assume all related costs serve the specified outputs.</p>
+<div class="buttons"><button type="button" id="mk-view">Review results</button><button type="button" id="mk-save">Save local snapshot (.json)</button><button type="button" id="mk-print">Print / Save PDF</button><a href="research-library.html#agentic-marketing">Study design and evidence</a></div>
 </details>
 <form id="wizard" autocomplete="off" hidden>
 <p class="note" hidden id="savedNotice"></p>

@@ -127,7 +127,7 @@
 #industrial-cases summary{color:#24578a}
 #industrial-cases details[open]{padding-bottom:1rem}
 </style>
-<script defer src="/assets/js/site-language.js?v=1"></script>
+<script defer src="/assets/js/site-language.js?v=2"></script>
 </head>
 <body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
 
@@ -480,6 +480,33 @@
 </div>
 <noscript>Browse the cases below, the <a href="research-lab.html#benchmark-evidence">registry</a> or the <a href="/about/story.html#publications">publications</a>.</noscript>
 </section>
+<section id="marketing-study" class="research-card" style="text-align:left;scroll-margin-top:100px">
+<small>Marketing Intelligence · Open model v0.1</small>
+<h2>Can a smaller human–AI marketing team create greater economic value?</h2>
+<p>A team can halve its workload while the business loses money. Follow one campaign from approved creative work to retained orders.</p>
+<details id="agentic-marketing" style="scroll-margin-top:100px" data-tags="Marketing KI-Marketing Kampagnen Leadgenerierung Wirtschaftlichkeit Prozessoptimierung Arbeitsaufwand CPL CAC marketing funnel campaign conversion creative advertising MeshTrust">
+<summary>Agentic Marketing — From Content Production to Business Value</summary>
+<h3>One month, three configurations</h3>
+<p>Compare a human team (A), a human–AI team (B) and a smaller team coordinating agents (C). Hold scope, media spend, audience and acceptance rules constant. The following example is a model scenario. No corporate pilot has been completed here.</p>
+<p>A to B: 640 → 320 hours. Production frees 360 hours while review adds 40. Two FTE of work at 160 hours each do not imply two posts can be removed.</p>
+<p>At €45/h and 50% realisation, monthly value is €8,100 less €1,800 for review and €3,000 for AI. Subtract €12,000 once for setup. Year one yields €27,600 before commercial changes.</p>
+<p>At 20% conversion and €2,500 contribution per order, moving from 60 to 54 qualified leads costs €36,000 annually. Independent effects sum to −€8,400. Break-even rises from 35.80% to 54.32%. The monthly buffer is 4.6 leads.</p>
+<p>C is a separate stress test. Check whether two people can cover review peaks, specialist skills and absences at a sustainable load. Compare staffing by market and channel before pooling teams across an enterprise.</p>
+<h3>What external studies support</h3>
+<p>Compare profit, creative quality and conversion separately. None of these studies supplies the rates in the example.</p>
+<p><a href="research-lab.html#benchmark-b010">GTN-B010 · Wine Access</a> · <a href="research-lab.html#benchmark-b011">GTN-B011 · Ju &amp; Aral</a> · <a href="research-lab.html#benchmark-b012">GTN-B012 · Li &amp; Li</a></p>
+<h3>Does corporate context improve judgement?</h3>
+<p><a href="https://openai.com/ru-RU/business/plugins/marketing/">OpenAI Marketing</a> · <a href="https://www.youtube.com/watch?v=TjQjNBFBHRA&amp;t=409s">Anton Saburov · Demo</a></p>
+<p>Product capabilities and demonstrations motivate this question. A changed partner rating on different scales cannot establish accuracy. Compare blind reviews with and without context against the same criteria, scale and later outcomes.</p>
+<p>Record the date, source, data version, access permissions and rationale. Flag missing evidence. PRG, DNA Cloud and MeshTrust are proposed ways to trace contributions. Provenance alone cannot validate a recommendation.</p>
+<h3>Voluntary pilot protocol</h3>
+<p>Choose one campaign and register a baseline period, budget, volume, target audience, acceptance rules and data sources. Randomise comparable variants where feasible. Otherwise document differences in season, channel and audience.</p>
+<p>Track impressions, clicks, qualified leads, accepted orders, returns, margin, review and downstream hours. Check claims, brand fit and diversity independently. Require human approval for consequential decisions.</p>
+<p>Repeat monthly or quarterly. Log changes in demand, context, access and costs. Test unaided judgement on a new matched task. Cumulative learning in the Triundral Loop-Spiral remains a hypothesis.</p>
+<p>Keep aggregate records locally. Obtain separate permission for transfer and publication. Use no personal data.</p>
+</details>
+<div class="actions"><a class="action" href="ai-value-assessment.html?demo=marketing">Compare marketing teams</a><a href="economic-impact.html">Economic Impact</a></div>
+</section>
 <section id="project-study" class="research-card" style="text-align:left;scroll-margin-top:90px">
 <small>Project research · 27 December 2026 · Open model v0.1</small>
 <h2>How much engineering effort reaches the next project?</h2>
@@ -635,6 +662,9 @@ const items=[];
 function add(type,title,href,keywords=''){
   const directions=new Set();
   const topic=normal(title+' '+href);
+  if(/agenticmarketing|demomarketing/.test(topic))for(const d of ['economic','process','development','trust'])directions.add(d);
+  if(/benchmarkb01[02]/.test(topic))directions.add('economic');
+  if(/benchmarkb011/.test(topic))directions.add('development');
   if(type==='Economic Impact'||type==='Model scenarios'||/assessment|insurancecalls|timeisnotyetvalue|sharedcapacity|scheduling|resilience/.test(topic))directions.add('economic');
   if(type==='Model scenarios'||type==='External evidence'||/workflow|assessment|sharedcapacity|scheduling|humanintheloop|taskef|collaboration/.test(topic))directions.add('process');
   if(/xeophysics|triundr|tetyanamode|resonance|resilience|sharedcapacity|learning|symbiosis|language|copilot|b00[23468]|accessisnotenough/.test(topic))directions.add('development');
@@ -643,8 +673,9 @@ function add(type,title,href,keywords=''){
   const aliases=directions.has('development')?'Entwicklung Lernen ':'';
   items.push({type,title,href,directions,words:normal(title+' '+type+' '+keywords+' '+[...directions].join(' ')+' '+aliases+(directions.has('trust')?'Vertrauen ':'')+(/xeophysics/.test(topic)?'XeoPhysics ':''))});
 }
-document.querySelectorAll('#project-intelligence, #industrial-cases details[id]').forEach(d=>add('Model scenarios',d.querySelector('summary').textContent,'#'+d.id,d.dataset.tags+' '+d.textContent));
+document.querySelectorAll('#agentic-marketing, #project-intelligence, #industrial-cases details[id]').forEach(d=>add('Model scenarios',d.querySelector('summary').textContent,'#'+d.id,d.dataset.tags+' '+d.textContent));
 for(const [title,key,words] of [
+ ['Marketing Intelligence Assessment','marketing','Kampagnen KI-Marketing Leadgenerierung Wirtschaftlichkeit Prozessoptimierung Arbeitsaufwand'],
  ['Project Intelligence Assessment · Calculator','project','Projektkosten Projektzeit проект часы оценка'],
  ['Engineering → QA · Scheduling','engineering-qa','Zeichnung чертежи интервалы workflow'],
  ['19 teams · Shared capacity','shared-qa','QA Engpass ресурс обучение'],
@@ -684,10 +715,10 @@ el('more-results').onclick=()=>{limit+=8;render(false)};
 types();el('finder').hidden=false;
 function reveal(){
  const target=el(location.hash.slice(1));
- if(target?.matches('#project-intelligence, #industrial-cases details')){target.open=true;target.scrollIntoView()}
+ if(target?.matches('#agentic-marketing, #project-intelligence, #industrial-cases details')){target.open=true;target.scrollIntoView()}
 }
 window.addEventListener('hashchange',reveal);
-hits.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash&&a.pathname===location.pathname){const t=el(a.hash.slice(1));if(t?.matches('#project-intelligence, #industrial-cases details'))t.open=true;if(a.hash===location.hash)reveal()}};
+hits.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash&&a.pathname===location.pathname){const t=el(a.hash.slice(1));if(t?.matches('#agentic-marketing, #project-intelligence, #industrial-cases details'))t.open=true;if(a.hash===location.hash)reveal()}};
 fetch('/about/story.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
  const template=document.createElement('template');
  template.innerHTML=html;
