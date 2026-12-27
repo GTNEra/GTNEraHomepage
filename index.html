@@ -100,7 +100,7 @@
       }
     }
     .gtn-intro { max-width: 62rem; margin: clamp(2rem,6vw,5rem) auto; padding: 0 1.5rem; }
-    .gtn-emblem { width:1.15em; height:auto; flex:none; }
+    #gtn-title .gtn-emblem { width:1.15em; aspect-ratio:1; flex:none; background-color:currentColor; -webkit-mask: url("/assets/images/logo.png") center / contain no-repeat; mask: url("/assets/images/logo.png") center / contain no-repeat; }
     #gtn-title { display:flex; align-items:center; gap:.22em; white-space:nowrap; color:#1E3651; font-weight:750; font-size:clamp(2.4rem,5vw,4rem); line-height:1.05; letter-spacing:-.04em; margin-bottom:.65rem; }
     .gtn-start { display:flex; flex-wrap:wrap; align-items:center; gap:1.1rem; margin-top:1.45rem; }
     .gtn-start a { color:#233b56; font-weight:650; text-decoration:underline; text-underline-offset:.2em; }
@@ -445,7 +445,7 @@
  <!-- INTRO -->
 <section class="gtn-intro" aria-labelledby="gtn-title">
   <div>
-    <h1 id="gtn-title"><img class="gtn-emblem" src="/assets/images/logo.png" width="72" height="72" alt="">GTNEra®</h1>
+    <h1 id="gtn-title"><span class="gtn-emblem" aria-hidden="true"></span>GTNEra®</h1>
     <p class="mission">Making <span style="white-space:nowrap">human–AI</span> collaboration measurable, effective and accountable.</p>
     <p class="founder"><a href="/about/team.html">Tetyana Leyendecker</a>, founder of GTNEra® and the <a href="https://tenai.tech/">TeNAI® platform</a>, brings process engineering, business administration and AI development together to improve how organizations work with AI.</p>
     <details class="more">
