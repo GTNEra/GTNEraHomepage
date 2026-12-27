@@ -24,6 +24,8 @@ function assess({volume, stages, setup, fixed, unit, share}) {
 
 if(typeof document!=='undefined'){
 const model='1.1';
+const stageIntro=document.getElementById('stageIntro');
+if(stageIntro)stageIntro.dataset.original=stageIntro.textContent;
 const calculator=document.querySelector('link[rel="canonical"]').href;
 const $=id=>document.getElementById(id);
 const form=$('wizard'), sections=[...form.querySelectorAll('section')];
@@ -351,8 +353,8 @@ function start(sample){
   }else stage();
   show(0,!form.hidden);
 }
-for(const id of ['sample','drawings']) $(id).onclick=()=>{if(![$('process'),$('criteria'),$('volume'),$('industry')].some(e=>e.value)||confirm('Replace your entries with the example?'))start(id)};
-$('restart').onclick=()=>{if(confirm('Clear the entire assessment?'))start(false)};
+for(const id of ['sample','drawings']) $(id).onclick=()=>{if(![$('process'),$('criteria'),$('volume'),$('industry')].some(e=>e.value)||confirm(window.gtnText?.('Replace your entries with the example?') ?? 'Replace your entries with the example?'))start(id)};
+$('restart').onclick=()=>{if(confirm(window.gtnText?.('Clear the entire assessment?') ?? 'Clear the entire assessment?'))start(false)};
 // Include all input rows even if the user collapsed them before printing.
 let collapsed;
 window.addEventListener('beforeprint',()=>{

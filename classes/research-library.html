@@ -127,6 +127,7 @@
 #industrial-cases summary{color:#24578a}
 #industrial-cases details[open]{padding-bottom:1rem}
 </style>
+<script defer src="/assets/js/site-language.js?v=1"></script>
 </head>
 <body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
 
@@ -466,6 +467,13 @@
 <p>Find a question, a publication or a model. Search titles and topics in English, or try selected German and Russian keywords.</p>
 <div id="finder" hidden>
 <label>Keywords<input type="search" id="research-search" placeholder="QA, Zeichnung, Angebot, чертежи …" autocomplete="off"></label>
+<label>Research direction<select id="research-direction">
+<option value="">All directions</option>
+<option value="economic">Economic Intelligence</option>
+<option value="process">Process Intelligence</option>
+<option value="development">Development Intelligence</option>
+<option value="trust">Trust Intelligence</option>
+</select></label>
 <label>Collection<select id="research-type"><option value="">All collections</option></select></label>
 <div class="lib-row"><span id="matches" role="status"></span><button type="button" id="reset-search">Clear search</button></div>
 <div id="hits"></div><button type="button" id="more-results">Show more</button>
@@ -625,7 +633,15 @@ const el=id=>document.getElementById(id);
 const normal=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9а-я]/g,'');
 const items=[];
 function add(type,title,href,keywords=''){
-  items.push({type,title,href,words:normal(title+' '+type+' '+keywords)});
+  const directions=new Set();
+  const topic=normal(title+' '+href);
+  if(type==='Economic Impact'||type==='Model scenarios'||/assessment|insurancecalls|timeisnotyetvalue|sharedcapacity|scheduling|resilience/.test(topic))directions.add('economic');
+  if(type==='Model scenarios'||type==='External evidence'||/workflow|assessment|sharedcapacity|scheduling|humanintheloop|taskef|collaboration/.test(topic))directions.add('process');
+  if(/xeophysics|triundr|tetyanamode|resonance|resilience|sharedcapacity|learning|symbiosis|language|copilot|b00[23468]|accessisnotenough/.test(topic))directions.add('development');
+  if(/gdpr|sovereignty|prg|meshtrust|ethical|alignment|ideakey/.test(topic))directions.add('trust');
+  if(!directions.size)directions.add('development');
+  const aliases=directions.has('development')?'Entwicklung Lernen ':'';
+  items.push({type,title,href,directions,words:normal(title+' '+type+' '+keywords+' '+[...directions].join(' ')+' '+aliases+(directions.has('trust')?'Vertrauen ':'')+(/xeophysics/.test(topic)?'XeoPhysics ':''))});
 }
 document.querySelectorAll('#project-intelligence, #industrial-cases details[id]').forEach(d=>add('Model scenarios',d.querySelector('summary').textContent,'#'+d.id,d.dataset.tags+' '+d.textContent));
 for(const [title,key,words] of [
@@ -643,12 +659,12 @@ fetch('research-lab.html').then(r=>{if(!r.ok)throw Error();return r.text()}).the
 lab.content.querySelectorAll('#benchmark-evidence article[id]').forEach(a=>add('External evidence',a.querySelector('h3').textContent,'research-lab.html#'+a.id,a.textContent));
  types();
 }).catch(()=>{add('External evidence','Browse the Lab registry and reports','research-lab.html#benchmark-reports');types()});
-const query=el('research-search'),filter=el('research-type'),hits=el('hits');
+const query=el('research-search'),direction=el('research-direction'),filter=el('research-type'),hits=el('hits');
 let limit=4;
 function render(reset=true){
  if(reset)limit=4;
  const terms=query.value.trim().split(/\s+/).map(normal);
- const results=items.filter(x=>(!filter.value||filter.value===x.type)&&terms.every(w=>x.words.includes(w)));
+ const results=items.filter(x=>(!direction.value||x.directions.has(direction.value))&&(!filter.value||filter.value===x.type)&&terms.every(w=>x.words.includes(w)||normal(window.gtnText?.(x.title)||x.title).includes(w)));
  hits.replaceChildren();
  for(const x of results.slice(0,limit)){
   const a=document.createElement('a'), tag=document.createElement('small');
@@ -661,8 +677,9 @@ function types(){
  for(const type of new Set(items.map(x=>x.type)))if(!Array.from(filter.options).some(o=>o.value===type))filter.add(new Option(type,type));
  render();
 }
-query.oninput=filter.onchange=()=>render();
-el('reset-search').onclick=()=>{query.value=filter.value='';render();query.focus()};
+window.addEventListener("gtn-language",()=>render(false));
+query.oninput=direction.onchange=filter.onchange=()=>render();
+el('reset-search').onclick=()=>{query.value=direction.value=filter.value='';render();query.focus()};
 el('more-results').onclick=()=>{limit+=8;render(false)};
 types();el('finder').hidden=false;
 function reveal(){

@@ -16,6 +16,13 @@ function numeric(input,max=1000000,step='0.01'){
  input.min=0;input.max=max;input.step=step;input.required=true;
 }
 for(const id of fields)numeric(by(id),id==='pShare'?100:id==='pUnit'?1e8:1e9,id==='pUnits'?1:0.01);
+// Keep snapshot labels and user edits intact in either language.
+function phaseCaption(input){
+ const label=input.parentElement.firstChild;
+ const de=document.documentElement.lang==='de';
+ label.data=de&&sample.some(([name])=>name===input.value)?'Phase · '+window.gtnText(input.value):'Phase';
+}
+window.addEventListener('gtn-language',()=>phases.querySelectorAll('label:first-child input').forEach(phaseCaption));
 function add(values=['','','','']){
  const div=document.createElement('div');
  div.className='phase';
@@ -24,6 +31,7 @@ function add(values=['','','','']){
   label.textContent=text;
   if(i){input.type='number';numeric(input)}else{input.maxLength=80;input.required=true}
   input.value=values[i];label.append(input);div.append(label);
+  if(!i){phaseCaption(input);input.oninput=()=>phaseCaption(input)}
  }
  const remove=document.createElement('button');
  remove.type='button';remove.textContent='Remove';
@@ -78,7 +86,7 @@ function setData(d){
 }
 const initial={phases:sample,quality:'assumed',...Object.fromEntries(fields.map(id=>[id,by(id).defaultValue]))};
 function replace(d){
- if(confirm('Replace the current project inputs?'))setData(d);
+ if(confirm(window.gtnText?.('Replace the current project inputs?') ?? 'Replace the current project inputs?'))setData(d);
 }
 by('projectBlank').onclick=()=>replace({...Object.fromEntries(fields.map(id=>[id,''])),phases:[['','','','']],quality:'unknown',pUnits:0,pUnit:0});
 by('projectReset').onclick=()=>replace(initial);
