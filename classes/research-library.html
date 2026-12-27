@@ -470,7 +470,26 @@
 <div class="lib-row"><span id="matches" role="status"></span><button type="button" id="reset-search">Clear search</button></div>
 <div id="hits"></div><button type="button" id="more-results">Show more</button>
 </div>
-<noscript>Browse the two cases below, the <a href="research-lab.html#benchmark-evidence">registry</a> or the <a href="/about/story.html#publications">publications</a>.</noscript>
+<noscript>Browse the cases below, the <a href="research-lab.html#benchmark-evidence">registry</a> or the <a href="/about/story.html#publications">publications</a>.</noscript>
+</section>
+<section id="project-study" class="research-card" style="text-align:left;scroll-margin-top:90px">
+<small>Project research · 27 December 2026 · Open model v0.1</small>
+<h2>How much engineering effort reaches the next project?</h2>
+<p>When a manufacturer sells engineering know-how, a faster drawing check tells only part of the story. Follow the project from the first customer requirement to an accepted production handover. Use the existing project time records (Projektzeiterfassung) and include work that moves between teams.</p>
+<details id="project-intelligence" style="scroll-margin-top:90px" data-tags="Projektkalkulation Projektcontrolling Projektzeiterfassung Nachkalkulation Entwicklungsprojekt Mittelstand проекты проект трудозатраты рентабельность производство опыт обучение производственный риск QA Triundral Loop-Spiral">
+<summary>Project Intelligence Assessment · Method and worked example</summary>
+<p><strong>Illustrative scenario by Tetyana Leyendecker · GTNEra® Research Lab.</strong> The hours and prices below are assumptions. No enterprise results are reported.</p>
+<h3>One project, two views</h3>
+<p>At €100 per person-hour, the example goes from 600 hours to 490. Seven phases release 120 hours while review adds 10 hours. If every released hour has a productive use, the labour difference is €11,000. After €3,000 of AI costs, the full-cost difference is €8,000.</p>
+<p>At 50% realisation, the model credits €6,000, charges €1,000 for additional checks and subtracts €3,000 for AI. The result is €2,000. Break-even requires one third of the released labour value. These views describe the same project and must not be added together.</p>
+<h3>How to test it in a manufacturing firm</h3>
+<p>Agree on a comparable handover, technical scope, independent checks and acceptance criteria before starting. Compare projects with similar novelty, product family, complexity, staffing and existing CAD automation. Identify where AI was actually used. Mark time logs as self-reported or system-recorded. Check totals against project controlling and count each person's hours once. Track queues in elapsed days.</p>
+<p>Record rejected releases, downstream corrections and critical defects. Compare review depth against unit cost, series volume and consequences of failure. A €10,000 component and 100,000 components at €0.10 give the same batch value but can require different safeguards. Keep the approved review process in place.</p>
+<h3>What carries forward?</h3>
+<p>At the next comparable project, record which method or check was reused and who can apply it independently on a new problem. Compare time and errors with a matched team using its ordinary tools. Separate repeat variants from novel work. Record changes in specifications, costs and staffing at each milestone. The Triundral Loop-Spiral motivates this question. A faster second project alone cannot establish that AI caused learning.</p>
+<p>Keep source drawings, customer data and individual time sheets inside the company. Use fictional or authorised aggregate figures here.</p>
+<a href="ai-value-assessment.html?demo=project">Run the project comparison</a>
+</details>
 </section>
 <section class="research-card" id="industrial-cases">
 <small>Industrial case studies · 27 December 2026</small>
@@ -608,8 +627,9 @@ const items=[];
 function add(type,title,href,keywords=''){
   items.push({type,title,href,words:normal(title+' '+type+' '+keywords)});
 }
-document.querySelectorAll('#industrial-cases details[id]').forEach(d=>add('Model scenarios',d.querySelector('summary').textContent,'#'+d.id,d.dataset.tags+' '+d.textContent));
+document.querySelectorAll('#project-intelligence, #industrial-cases details[id]').forEach(d=>add('Model scenarios',d.querySelector('summary').textContent,'#'+d.id,d.dataset.tags+' '+d.textContent));
 for(const [title,key,words] of [
+ ['Project Intelligence Assessment · Calculator','project','Projektkosten Projektzeit проект часы оценка'],
  ['Engineering → QA · Scheduling','engineering-qa','Zeichnung чертежи интервалы workflow'],
  ['19 teams · Shared capacity','shared-qa','QA Engpass ресурс обучение'],
  ['Competence resilience','resilience','QA риск устойчивость Vertretung'],
@@ -647,10 +667,10 @@ el('more-results').onclick=()=>{limit+=8;render(false)};
 types();el('finder').hidden=false;
 function reveal(){
  const target=el(location.hash.slice(1));
- if(target?.matches('#industrial-cases details')){target.open=true;target.scrollIntoView()}
+ if(target?.matches('#project-intelligence, #industrial-cases details')){target.open=true;target.scrollIntoView()}
 }
 window.addEventListener('hashchange',reveal);
-hits.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash&&a.pathname===location.pathname){const t=el(a.hash.slice(1));if(t?.matches('#industrial-cases details'))t.open=true;if(a.hash===location.hash)reveal()}};
+hits.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash&&a.pathname===location.pathname){const t=el(a.hash.slice(1));if(t?.matches('#project-intelligence, #industrial-cases details'))t.open=true;if(a.hash===location.hash)reveal()}};
 fetch('/about/story.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
  const template=document.createElement('template');
  template.innerHTML=html;

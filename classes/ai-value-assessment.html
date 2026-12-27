@@ -37,6 +37,8 @@
 </script>
 <script defer src="/assets/js/assessment.js?v=11"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
+<link rel="stylesheet" href="/assets/css/project-assessment.css?v=1">
+<script defer src="/assets/js/project-assessment.js?v=1"></script>
 </head>
 <body>
 <header class="bg-white shadow sticky top-0 z-50">
@@ -342,6 +344,49 @@
 <h1>AI Value Assessment</h1>
 <p>Would AI pay for itself in your workflow? Follow the work from the first request to the accepted result, including every check and correction.</p></div>
 <noscript>This assessment requires JavaScript. <a href="economic-impact.html">Read the published scenarios.</a></noscript>
+<details class="method" id="project" hidden>
+<summary>Project Intelligence Assessment <span>Compare a whole engineering project</span></summary>
+<small>GTNEra® Research Lab · Open model v0.1 · EUR</small>
+<h2>What changes from requirements to production handover?</h2>
+<p>Compare two ways of delivering the same scope at the same acceptance standard. This fictional example covers one project. Use totals from project time records. Keep customer names, drawings and technical specifications out of this tool.</p>
+<div id="projectReport" aria-live="polite"></div>
+<div class="buttons"><button type="button" id="projectBlank">Clear example</button><button type="button" id="projectReset">Restore example</button></div>
+<h3>1 · Project hours by phase</h3>
+<p>Use person-hours, including corrections and independent checks. Two people working together for one hour contribute two hours. Exclude queue time. Split shared staff time across projects once. Replace phase labels or add rows for separate departments.</p>
+<div id="projectStages"></div>
+<button type="button" id="projectAdd">Add phase</button>
+<h3>2 · Project economics</h3>
+<div class="fields">
+<label>Contract value (€)<input id="pRevenue" type="number" value="100000"></label>
+<label>Other costs common to both (€)<input id="pOther" type="number" value="25000"></label>
+<label>AI costs allocated to this project (€)<input id="pAI" type="number" value="3000"><span>Include setup allocation, usage, integration and training once.</span></label>
+<label>Released labour value put to use (%)<input id="pShare" type="number" value="50"><span>Base this on evidence such as avoided overtime or additional accepted work.</span></label>
+<label>Baseline elapsed days<input id="pBefore" type="number" value="90"></label>
+<label>AI-assisted elapsed days<input id="pAfter" type="number" value="85"><span>Include delays in both durations.</span></label>
+</div>
+<h3>3 · Can the results be compared?</h3>
+<label>Scope, quality and required sign-offs<select id="pQuality">
+<option value="assumed">Equivalent by assumption · scenario only</option>
+<option value="checked">Checked against the same criteria</option>
+<option value="unknown">Unknown or different · withhold economic comparison</option>
+</select></label>
+<p>Keep all required checks. Record returns, missed defects and changes in scope separately. If a critical check fails, choose “Unknown or different”.</p>
+<details id="lot">
+<summary>Review context · production exposure</summary>
+<p>Compare a single €10,000 component with 100,000 units at €0.10. The batch totals match. Failure consequences may differ.</p>
+<div class="fields"><label>Unit cost (€)<input type="number" id="pUnit" value="0.10"></label><label>Units potentially affected<input id="pUnits" type="number" value="100000"></label></div>
+<p id="lotTotal"></p>
+<p>This is the value of the affected volume only. Review criticality, detectability, containment and downstream consequences with the responsible team. This tool cannot set inspection levels or authorise release.</p>
+</details>
+<div class="buttons"><button type="button" id="projectView" class="primary">Review results</button><button type="button" id="projectSave">Save local snapshot (.json)</button></div>
+<p id="projectStatus" role="status"></p>
+<p>Snapshots include phase labels and commercial figures. Store them locally. To revisit a project, open a saved snapshot below. This tool does not send your entries to GTNEra®.</p>
+<label>Restore a project snapshot<input id="projectLoad" type="file" accept=".json,application/json"></label>
+<details><summary>Method and limits</summary>
+<p>For each phase, multiply hours by the same full labour rate in each scenario. The cost comparison values all hours. The decision estimate credits only the usable share of released labour value, charges added hours in full and deducts allocated AI costs once. These are alternative views. Do not add them together.</p>
+<p>Contract value and other project costs are held constant. The margin shown covers only entered costs. A shorter schedule has no automatic monetary credit. Check scope, quality, team experience and project complexity before interpreting differences. Revisit at milestones and compare similar projects over time.</p>
+<a href="research-library.html#project-intelligence">Read the research design</a></details>
+</details>
 <form id="wizard" autocomplete="off" hidden>
 <p class="note" hidden id="savedNotice"></p>
 <ol id="steps"><li>Scope</li><li>Workflow</li><li>Costs</li><li>Results</li></ol>

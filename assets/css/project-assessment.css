@@ -1,0 +1,25 @@
+#project{background:linear-gradient(125deg,#eff5fb,#fbf8fc 55%,#fff8ef);scroll-margin-top:85px;overflow-wrap:anywhere}
+#project>summary{font-size:1.12rem;color:#58446b}
+#project>summary span{display:block;color:var(--ink);font-size:.94rem}
+#project small{display:block;margin:20px 0 8px}
+#project label span{display:block;font-size:.86rem;margin-top:5px;color:#485d71}
+#project details,#projectReport{background:white;border-radius:16px;padding:15px;margin:18px 0}
+#projectReport{scroll-margin-top:90px}
+#projectReport .row span{flex:1 1 200px}
+#project .phase{display:grid;grid-template-columns:2fr repeat(3,1fr) auto;align-items:end;gap:8px;margin-bottom:12px}
+#project .phase>*{min-width:0;font-size:.85rem}
+#project .phase input{padding:8px}
+#project .phase button{padding:5px}
+#project .buttons{justify-content:flex-start;margin:14px 0}
+#project .primary{margin:0}
+#project .bar div{background:#275d88}
+#project .bar.assisted div{background:#994000}
+#project .metric strong{font-size:1.38rem}
+#project button:disabled{opacity:.55}
+@media(max-width:740px){
+ #project .phase{grid-template-columns:repeat(3,minmax(0,1fr));padding:10px;background:white;border-radius:12px}
+ #project .phase label:first-child{grid-column:1/3}
+ #project .phase button{grid-area:1/3}
+ #project .phase input{padding:4px}
+ #project .phase label{font-size:.77rem}
+}
