@@ -132,8 +132,23 @@
 #industrial-cases details{margin-top:.85rem;padding:.5rem .9rem;background:#f8fafc;border-radius:.8rem}
 #industrial-cases summary{color:#24578a}
 #industrial-cases details[open]{padding-bottom:1rem}
+
+.library-collection{text-align:left;scroll-margin-top:90px}
+.library-report-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.library-report{display:flex;flex-direction:column;gap:.55rem;border:1px solid #d8e1eb;border-radius:.85rem;padding:.65rem;background:#fff;color:#1E3651;text-decoration:none;min-width:0;font-size:.95rem;line-height:1.35}
+.library-report img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;display:block;border-radius:.4rem}
+.library-report:hover,.library-report:focus-visible{border-color:#24578a;background:#f3f6fa;text-decoration:underline}
+.library-direction-label{font-weight:600;margin-top:.7rem}
+.library-directions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.4rem;margin-top:.35rem}
+.library-directions button{text-align:left;min-width:0;overflow-wrap:anywhere}
+.library-directions button:first-child{grid-column:1/-1}
+#finder .library-directions button[aria-pressed=true]{background:#1E3651;color:white;border-color:#1E3651}
+.library-disclosure{margin-top:.75rem;padding:.65rem .85rem;background:#f8fafc;border:1px solid #e0e6ee;border-radius:.8rem;scroll-margin-top:90px}
+.library-disclosure>summary{cursor:pointer;color:#24578a;font-weight:650}
+.library-disclosure[open]>summary{margin-bottom:.75rem}
+@media(max-width:480px){.library-report-grid{grid-template-columns:1fr}.library-report{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);align-items:center;font-size:.87rem}.library-directions button{font-size:.87rem;padding:.5rem}}
 </style>
-<script defer src="/assets/js/site-language.js?v=5"></script>
+<script defer src="/assets/js/site-language.js?v=6"></script>
 </head>
 <body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
 
@@ -473,26 +488,41 @@
 <p>Find a question, a publication or a model. Search titles and topics in English, or try selected German and Russian keywords.</p>
 <div id="finder" hidden>
 <label>Keywords<input type="search" id="research-search" placeholder="QA, Zeichnung, Angebot, чертежи …" autocomplete="off"></label>
-<label>Research direction<select id="research-direction">
+<div class="library-direction-label">Research direction</div>
+<div class="library-directions" role="group" aria-label="Research direction">
+<button type="button" data-library-direction="" aria-pressed="true">All directions</button>
+<button type="button" data-library-direction="economic" aria-pressed="false">Economic Intelligence</button>
+<button type="button" data-library-direction="process" aria-pressed="false">Process Intelligence</button>
+<button type="button" data-library-direction="development" aria-pressed="false">Development Intelligence</button>
+<button type="button" data-library-direction="trust" aria-pressed="false">Trust Intelligence</button>
+</div>
+<div hidden><label>Research direction<select id="research-direction">
 <option value="">All directions</option>
 <option value="economic">Economic Intelligence</option>
 <option value="process">Process Intelligence</option>
 <option value="development">Development Intelligence</option>
 <option value="trust">Trust Intelligence</option>
-</select></label>
+</select></label></div>
 <label>Collection<select id="research-type"><option value="">All collections</option></select></label>
 <div class="lib-row"><span id="matches" role="status"></span><button type="button" id="reset-search">Clear search</button></div>
 <div id="hits"></div><button type="button" id="more-results">Show more</button>
 </div>
 <noscript>Browse the cases below, the <a href="research-lab.html#benchmark-evidence">registry</a> or the <a href="/about/story.html#publications">publications</a>.</noscript>
 </section>
-<section class="research-card" id="issue-004" style="text-align:left;scroll-margin-top:100px">
-<small>Economic Impact Benchmark Report · Issue 004 · 28 December 2026</small><h2>Beyond Efficiency: The Economic Value of Organisational Resilience in Human–AI Systems</h2>
-<a href="economic-impact.html#issue-004"><img width="1920" height="1080" loading="lazy" src="/assets/economic-impact/issue-004-cover.png" alt="Economic Impact Benchmark Report · Issue 004 — Beyond Efficiency, Tetyana Leyendecker" style="max-width:100%;height:auto"></a><p>Explore how released capacity, shared resources and backup competence affect organisational resilience. The report combines external evidence with illustrative economic models, not measured company returns.</p>
+<section class="research-card library-collection" id="economic-reports">
+<h2>Economic Impact Benchmark Reports</h2>
+<div class="library-report-grid"><a class="library-report" href="/classes/economic-impact.html#issue-001"><img width="1920" height="1080" loading="lazy" src="/assets/economic-impact/issue-001-cover.webp" alt="Issue 001 cover"><strong>Issue 001 · Measuring the Economic Value of Human–AI Collaboration</strong></a>
+<a class="library-report" href="/classes/economic-impact.html#issue-002"><img width="1920" height="1080" loading="lazy" src="/assets/economic-impact/00-cover-LinkedIn-1920x1080.png" alt="Issue 002 cover"><strong>Issue 002 · When AI Access Is Not Enough: The Economics of Human–AI Collaboration</strong></a>
+<a class="library-report" href="/classes/economic-impact.html#capacity-expansion"><img width="1920" height="1080" loading="lazy" src="/assets/economic-impact/issue-003-cover.png" alt="Issue 003 cover"><strong>Issue 003 · Beyond Task Efficiency: The Economic Value of Human–AI Capacity Expansion</strong></a>
+<a class="library-report" href="/classes/economic-impact.html#issue-004"><img width="1920" height="1080" loading="lazy" src="/assets/economic-impact/issue-004-cover.png" alt="Issue 004 cover"><strong>Issue 004 · Beyond Efficiency: The Economic Value of Organisational Resilience in Human–AI Systems</strong></a></div>
+<details id="issue-004" class="library-disclosure"><summary>Issue 004 · Related models and publication</summary>
+<small>Economic Impact Benchmark Report · Issue 004 · 28 December 2026</small><p>Explore how released capacity, shared resources and backup competence affect organisational resilience. The report combines external evidence with illustrative economic models, not measured company returns.</p>
 <div class="actions"><a class="action" href="https://www.linkedin.com/pulse/beyond-efficiency-economic-value-organisational-resilience-humanai-p8cfe">Read Issue 004 on LinkedIn ↗</a><a href="economic-impact.html#issue-004">Explore Issue 004 and its models ↗</a></div>
-<div class="actions"><a href="ai-value-assessment.html?demo=engineering-qa">Advanced Workflow Analysis ↗</a><a href="ai-value-assessment.html?demo=shared-qa">Shared Capacity &amp; Competence Analysis ↗</a><a href="ai-value-assessment.html?demo=resilience">Competence Resilience Analysis ↗</a></div><p>The interactive scenarios are illustrative and are not empirical corporate results.</p></section>
+<div class="actions"><a href="ai-value-assessment.html?demo=engineering-qa">Advanced Workflow Analysis ↗</a><a href="ai-value-assessment.html?demo=shared-qa">Shared Capacity &amp; Competence Analysis ↗</a><a href="ai-value-assessment.html?demo=resilience">Competence Resilience Analysis ↗</a></div><p>The interactive scenarios are illustrative and are not empirical corporate results.</p></details>
+</section>
 <section id="development-intelligence" class="research-card gtn-bench" style="text-align:left">
 <h2>Development Intelligence · Independent skills</h2>
+<details class="library-disclosure"><summary>Study details and independent skills test</summary>
 <p>The three studies below inform this proposed test. Only Dahmani et al. compared all four workflows. None evaluated Tetyana Mode.</p><p><strong translate="no">No AI / AI Before / AI After / AI Throughout</strong></p><p>Compare four workflows on matched tasks. Use no AI, use AI only to prepare, introduce AI after an independent first draft, or allow AI throughout.</p><p>Test independent skill separately. After a delay, give everyone a new comparable task without AI and apply the same quality criteria.</p>
 <p><a href="tetyana-mode-training.html#workflow-test">Tetyana Mode · Test independent skills</a> · <a href="economic-impact.html#research-update-004">Issue 004 · Research update</a></p>
 <article id="study-b013" class="bn-card" style="margin-top:1rem;scroll-margin-top:7rem" data-tags="KI Einsatzzeitpunkt Arbeitsablauf Beteiligung рабочий процесс"><h3>GTN-B013 · Workflow configuration</h3><p class="bn-meta">Dahmani et al. · 23 December 2026 · arXiv preprint</p>
@@ -504,6 +534,7 @@
 <article id="study-b015" class="bn-card" style="margin-top:1rem;scroll-margin-top:7rem" data-tags="IT Auszubildende KI-Kompetenz AI literacy задачи навыки"><h3>GTN-B015 · Task expansion</h3><p class="bn-meta">Brosch et al. · 7 October 2026 · CESifo Working Paper 13045</p>
 <p><strong>Method</strong> Researchers randomised AI access for 673 final-year IT apprentices at 12 German vocational schools.</p><p><strong>Finding</strong> On two tasks outside the curriculum, AI access increased the share of available points earned by 26 and 31 percentage points. Gains were generally larger for participants with above-median AI literacy.</p>
 <p class="bn-note"><strong>Limit</strong> Immediate comprehension showed no decline. Later performance without AI remains an open question.</p><p class="bn-source"><a href="https://www.ifo.de/en/cesifo/publications/2026/working-paper/task-expansion-generative-ai-experimental-evidence-middle-skilled">CESifo study</a> · <a href="research-lab.html#benchmark-b015">Registry entry</a></p></article>
+</details>
 </section>
 <section id="marketing-study" class="research-card" style="text-align:left;scroll-margin-top:100px">
 <small>Marketing Intelligence · Open model v0.1</small>
@@ -554,6 +585,7 @@
 <section class="research-card" id="industrial-cases">
 <small>Industrial case studies · 27 December 2026</small>
 <h2>How much extra review can a workflow absorb?</h2>
+<details class="library-disclosure"><summary>Industrial scenarios, sensitivity and calculation method</summary>
 <p>By Tetyana Leyendecker · GTNEra® Research Lab</p>
 <p>Two scenarios for German manufacturers. Both value time only when it can be put to productive use. The calculations use illustrative inputs from AI Value Assessment v1.1. No company pilot has been conducted for these cases.</p>
 <p><strong>Measure the process. Protect the knowledge.</strong> Start with fictional documents. Keep drawings, quotes and employee records on site. Share only authorised aggregates. The controls below need no uploads.</p>
@@ -597,6 +629,7 @@
 <p>Multiply each positive monthly time saving by its hourly rate and the realised share as a fraction. Charge extra staff time in full. Multiply the monthly difference after running costs by 12 and subtract setup once. The second slider adds minutes to QA or Approval only, at €720 or €2,160 per added minute per year respectively.</p>
 <p>Count rejected attempts and retries in the effort and charges per accepted result. A ten-minute joint review costs twenty person-minutes for two people but takes ten elapsed minutes. Record queues separately. Do not equate time released with cash saved.</p>
 <p>Hold volume and acceptance quality fixed. If quality changes, investigate before comparing costs. Reassess monthly or quarterly. Learning, product mix and prices can change together. These scenarios do not establish a causal effect.</p>
+</details>
 </details>
 </section>
 </main>
@@ -711,10 +744,11 @@ for(const [title,key,words] of [
  ['Triundral Loop-Spiral',null,'XeoPhysics learning спираль развитие']
 ])add('Interactive tools',title,key===null?'research-lab.html#interactive-models':'ai-value-assessment.html'+(key?'?demo='+key:''),words);
 document.querySelectorAll('#development-intelligence article[id]').forEach(a=>add('External evidence',a.querySelector('h3').textContent,'#'+a.id,a.dataset.tags+' '+a.textContent+' Tetyana Mode Issue 004'));
+document.querySelectorAll('#economic-reports .library-report').forEach(a=>add('Economic Impact',a.querySelector('strong').textContent,a.getAttribute('href'),a.textContent+(a.getAttribute('href').endsWith('#issue-004')?' QA Engpass Kapazität Kompetenz Resilienz organisatorische Widerstandsfähigkeit резерв устойчивость':'')));
 fetch('research-lab.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
  const lab=document.createElement('template');
  lab.innerHTML=html;
- lab.content.querySelectorAll('#benchmark-reports .bn-report').forEach(a=>add('Economic Impact',a.querySelector('strong').textContent,a.getAttribute('href'),a.textContent+(a.getAttribute('href').endsWith('#issue-004')?' QA Engpass Kapazität Kompetenz Resilienz organisatorische Widerstandsfähigkeit резерв устойчивость':'')));
+ 
 lab.content.querySelectorAll('#benchmark-evidence article[id]').forEach(a=>{
  const local=el(a.id.replace(/^benchmark-/,'study-'));
  if(!local)add('External evidence',a.querySelector('h3').textContent,'research-lab.html#'+a.id,a.textContent);
@@ -725,6 +759,7 @@ const query=el('research-search'),direction=el('research-direction'),filter=el('
 let limit=4;
 function render(reset=true){
  if(reset)limit=4;
+ document.querySelectorAll('[data-library-direction]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.libraryDirection===direction.value)));
  const terms=query.value.trim().split(/\s+/).map(normal);
  const results=items.filter(x=>(!direction.value||x.directions.has(direction.value))&&(!filter.value||filter.value===x.type)&&terms.every(w=>x.words.includes(w)||normal(window.gtnText?.(x.title)||x.title).includes(w)));
  hits.replaceChildren();
@@ -741,15 +776,19 @@ function types(){
 }
 window.addEventListener("gtn-language",()=>render(false));
 query.oninput=direction.onchange=filter.onchange=()=>render();
+document.querySelectorAll('[data-library-direction]').forEach(b=>b.onclick=()=>{direction.value=b.dataset.libraryDirection;render()});
 el('reset-search').onclick=()=>{query.value=direction.value=filter.value='';render();query.focus()};
 el('more-results').onclick=()=>{limit+=8;render(false)};
 types();el('finder').hidden=false;
 function reveal(){
  const target=el(location.hash.slice(1));
- if(target?.matches('#agentic-marketing, #project-intelligence, #industrial-cases details')){target.open=true;target.scrollIntoView()}
+ if(!target||!target.closest('main.research-page'))return;
+ if(target.matches('#development-intelligence,#industrial-cases')){const disclosure=target.querySelector(':scope > details.library-disclosure');if(disclosure)disclosure.open=true;}
+ for(let node=target;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;
+ if(location.hash)target.scrollIntoView();
 }
 window.addEventListener('hashchange',reveal);
-hits.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash&&a.pathname===location.pathname){const t=el(a.hash.slice(1));if(t?.matches('#agentic-marketing, #project-intelligence, #industrial-cases details'))t.open=true;if(a.hash===location.hash)reveal()}};
+hits.onclick=e=>{const a=e.target.closest('a');if(a&&a.hash&&a.pathname===location.pathname){const t=el(a.hash.slice(1));for(let node=t;node;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;if(a.hash===location.hash)reveal()}};
 fetch('/about/story.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
  const template=document.createElement('template');
  template.innerHTML=html;
