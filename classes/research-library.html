@@ -133,7 +133,7 @@
 #industrial-cases summary{color:#24578a}
 #industrial-cases details[open]{padding-bottom:1rem}
 </style>
-<script defer src="/assets/js/site-language.js?v=3"></script>
+<script defer src="/assets/js/site-language.js?v=4"></script>
 </head>
 <body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
 
@@ -491,6 +491,20 @@
 <a href="economic-impact.html#issue-004"><img width="1920" height="1080" loading="lazy" src="/assets/economic-impact/issue-004-cover.png" alt="Economic Impact Benchmark Report · Issue 004 — Beyond Efficiency, Tetyana Leyendecker" style="max-width:100%;height:auto"></a><p>Explore how released capacity, shared resources and backup competence affect organisational resilience. The report combines external evidence with illustrative economic models, not measured company returns.</p>
 <div class="actions"><a class="action" href="https://www.linkedin.com/pulse/beyond-efficiency-economic-value-organisational-resilience-humanai-p8cfe">Read Issue 004 on LinkedIn ↗</a><a href="economic-impact.html#issue-004">Explore Issue 004 and its models ↗</a></div>
 <div class="actions"><a href="ai-value-assessment.html?demo=engineering-qa">Advanced Workflow Analysis ↗</a><a href="ai-value-assessment.html?demo=shared-qa">Shared Capacity &amp; Competence Analysis ↗</a><a href="ai-value-assessment.html?demo=resilience">Competence Resilience Analysis ↗</a></div><p>The interactive scenarios are illustrative and are not empirical corporate results.</p></section>
+<section id="development-intelligence" class="research-card gtn-bench" style="text-align:left">
+<h2>Development Intelligence · Independent skills</h2>
+<p>The three studies below inform this proposed test. Only Dahmani et al. compared all four workflows. None evaluated Tetyana Mode.</p><p><strong translate="no">No AI / AI Before / AI After / AI Throughout</strong></p><p>Compare four workflows on matched tasks. Use no AI, use AI only to prepare, introduce AI after an independent first draft, or allow AI throughout.</p><p>Test independent skill separately. After a delay, give everyone a new comparable task without AI and apply the same quality criteria.</p>
+<p><a href="tetyana-mode-training.html#workflow-test">Tetyana Mode · Test independent skills</a> · <a href="economic-impact.html#research-update-004">Issue 004 · Research update</a></p>
+<article id="study-b013" class="bn-card" style="margin-top:1rem;scroll-margin-top:7rem" data-tags="KI Einsatzzeitpunkt Arbeitsablauf Beteiligung рабочий процесс"><h3>GTN-B013 · Workflow configuration</h3><p class="bn-meta">Dahmani et al. · 23 December 2026 · arXiv preprint</p>
+<p><strong>Method</strong> 103 workers were randomly assigned to four workflows across three task types. A model rated 100 responses, with a human cross-check on a sample.</p><p><strong>Finding</strong> Continuous AI access had the highest average quality score and the lowest self-reported cognitive engagement. All three AI groups scored higher on average than the unaided group.</p>
+<p class="bn-note"><strong>Limit</strong> The ranking is descriptive. A single session cannot establish lasting skill gains or losses.</p><p class="bn-source"><a href="https://arxiv.org/abs/2612.39877">arXiv preprint</a> · <a href="research-lab.html#benchmark-b013">Registry entry</a></p></article>
+<article id="study-b014" class="bn-card" style="margin-top:1rem;scroll-margin-top:7rem" data-tags="Personalbindung Vertrieb Fluktuation обучение удержание"><h3>GTN-B014 · Training &amp; retention</h3><p class="bn-meta">Manzoor et al. · 4 December 2026 · Author manuscript</p>
+<p><strong>Method</strong> At one medical equipment firm, 187 new sales recruits in 12 cohorts were randomly assigned to practise with AI or with peers.</p><p><strong>Finding</strong> Two weeks after training, retention was 13.1 percentage points higher with AI practice. From hire to that point, recruits made 29.3% more calls on average.</p>
+<p class="bn-note"><strong>Limit</strong> By week five the retention gap was 6.9 percentage points (p = 0.176). More days employed explain much of the call gain. Sales skill and ROI remain unproven.</p><p class="bn-source"><a href="https://emaadmanzoor.com/salestraining.pdf">Author PDF · Tables 3–4 and 6</a> · <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7789018">SSRN record</a> · <a href="research-lab.html#benchmark-b014">Registry entry</a></p></article>
+<article id="study-b015" class="bn-card" style="margin-top:1rem;scroll-margin-top:7rem" data-tags="IT Auszubildende KI-Kompetenz AI literacy задачи навыки"><h3>GTN-B015 · Task expansion</h3><p class="bn-meta">Brosch et al. · 7 October 2026 · CESifo Working Paper 13045</p>
+<p><strong>Method</strong> Researchers randomised AI access for 673 final-year IT apprentices at 12 German vocational schools.</p><p><strong>Finding</strong> AI access raised productivity by 26 and 31 percentage points on two tasks outside the curriculum. Gains were generally larger for participants with above-median AI literacy.</p>
+<p class="bn-note"><strong>Limit</strong> Immediate comprehension showed no decline. Later performance without AI remains an open question.</p><p class="bn-source"><a href="https://www.ifo.de/en/cesifo/publications/2026/working-paper/task-expansion-generative-ai-experimental-evidence-middle-skilled">CESifo study</a> · <a href="research-lab.html#benchmark-b015">Registry entry</a></p></article>
+</section>
 <section id="marketing-study" class="research-card" style="text-align:left;scroll-margin-top:100px">
 <small>Marketing Intelligence · Open model v0.1</small>
 <h2>Can a smaller human–AI marketing team create greater economic value?</h2>
@@ -673,6 +687,7 @@ const items=[];
 function add(type,title,href,keywords=''){
   const directions=new Set();
   const topic=normal(title+' '+href);
+  if(/gtnb01[345]/.test(topic))directions.add('development');
   if(/issue004|organisationalresilience/.test(topic))for(const d of ['economic','process','development'])directions.add(d);
   if(/agenticmarketing|demomarketing/.test(topic))for(const d of ['economic','process','development','trust'])directions.add(d);
   if(/benchmarkb01[02]/.test(topic))directions.add('economic');
@@ -695,11 +710,15 @@ for(const [title,key,words] of [
  ['AI Value Assessment','','ROI калькулятор Wirtschaftlichkeit'],
  ['Triundral Loop-Spiral',null,'XeoPhysics learning спираль развитие']
 ])add('Interactive tools',title,key===null?'research-lab.html#interactive-models':'ai-value-assessment.html'+(key?'?demo='+key:''),words);
+document.querySelectorAll('#development-intelligence article[id]').forEach(a=>add('External evidence',a.querySelector('h3').textContent,'#'+a.id,a.dataset.tags+' '+a.textContent+' Tetyana Mode Issue 004'));
 fetch('research-lab.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
  const lab=document.createElement('template');
  lab.innerHTML=html;
  lab.content.querySelectorAll('#benchmark-reports .bn-report').forEach(a=>add('Economic Impact',a.querySelector('strong').textContent,a.getAttribute('href'),a.textContent+(a.getAttribute('href').endsWith('#issue-004')?' QA Engpass Kapazität Kompetenz Resilienz organisatorische Widerstandsfähigkeit резерв устойчивость':'')));
-lab.content.querySelectorAll('#benchmark-evidence article[id]').forEach(a=>add('External evidence',a.querySelector('h3').textContent,'research-lab.html#'+a.id,a.textContent));
+lab.content.querySelectorAll('#benchmark-evidence article[id]').forEach(a=>{
+ const local=el(a.id.replace(/^benchmark-/,'study-'));
+ if(!local)add('External evidence',a.querySelector('h3').textContent,'research-lab.html#'+a.id,a.textContent);
+});
  types();
 }).catch(()=>{add('External evidence','Browse the Lab registry and reports','research-lab.html#benchmark-reports');types()});
 const query=el('research-search'),direction=el('research-direction'),filter=el('research-type'),hits=el('hits');
