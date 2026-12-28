@@ -133,7 +133,7 @@
 #industrial-cases summary{color:#24578a}
 #industrial-cases details[open]{padding-bottom:1rem}
 </style>
-<script defer src="/assets/js/site-language.js?v=2"></script>
+<script defer src="/assets/js/site-language.js?v=3"></script>
 </head>
 <body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
 
@@ -486,6 +486,11 @@
 </div>
 <noscript>Browse the cases below, the <a href="research-lab.html#benchmark-evidence">registry</a> or the <a href="/about/story.html#publications">publications</a>.</noscript>
 </section>
+<section class="research-card" id="issue-004" style="text-align:left;scroll-margin-top:100px">
+<small>Economic Impact Benchmark Report · Issue 004 · 28 December 2026</small><h2>Beyond Efficiency: The Economic Value of Organisational Resilience in Human–AI Systems</h2>
+<a href="economic-impact.html#issue-004"><img width="1920" height="1080" loading="lazy" src="/assets/economic-impact/issue-004-cover.png" alt="Economic Impact Benchmark Report · Issue 004 — Beyond Efficiency, Tetyana Leyendecker" style="max-width:100%;height:auto"></a><p>Explore how released capacity, shared resources and backup competence affect organisational resilience. The report combines external evidence with illustrative economic models, not measured company returns.</p>
+<div class="actions"><a class="action" href="https://www.linkedin.com/pulse/beyond-efficiency-economic-value-organisational-resilience-humanai-p8cfe">Read Issue 004 on LinkedIn ↗</a><a href="economic-impact.html#issue-004">Explore Issue 004 and its models ↗</a></div>
+<div class="actions"><a href="ai-value-assessment.html?demo=engineering-qa">Advanced Workflow Analysis ↗</a><a href="ai-value-assessment.html?demo=shared-qa">Shared Capacity &amp; Competence Analysis ↗</a><a href="ai-value-assessment.html?demo=resilience">Competence Resilience Analysis ↗</a></div><p>The interactive scenarios are illustrative and are not empirical corporate results.</p></section>
 <section id="marketing-study" class="research-card" style="text-align:left;scroll-margin-top:100px">
 <small>Marketing Intelligence · Open model v0.1</small>
 <h2>Can a smaller human–AI marketing team create greater economic value?</h2>
@@ -668,6 +673,7 @@ const items=[];
 function add(type,title,href,keywords=''){
   const directions=new Set();
   const topic=normal(title+' '+href);
+  if(/issue004|organisationalresilience/.test(topic))for(const d of ['economic','process','development'])directions.add(d);
   if(/agenticmarketing|demomarketing/.test(topic))for(const d of ['economic','process','development','trust'])directions.add(d);
   if(/benchmarkb01[02]/.test(topic))directions.add('economic');
   if(/benchmarkb011/.test(topic))directions.add('development');
@@ -692,7 +698,7 @@ for(const [title,key,words] of [
 fetch('research-lab.html').then(r=>{if(!r.ok)throw Error();return r.text()}).then(html=>{
  const lab=document.createElement('template');
  lab.innerHTML=html;
- lab.content.querySelectorAll('#benchmark-reports .bn-report').forEach(a=>add('Economic Impact',a.querySelector('strong').textContent,a.getAttribute('href'),a.textContent));
+ lab.content.querySelectorAll('#benchmark-reports .bn-report').forEach(a=>add('Economic Impact',a.querySelector('strong').textContent,a.getAttribute('href'),a.textContent+(a.getAttribute('href').endsWith('#issue-004')?' QA Engpass Kapazität Kompetenz Resilienz organisatorische Widerstandsfähigkeit резерв устойчивость':'')));
 lab.content.querySelectorAll('#benchmark-evidence article[id]').forEach(a=>add('External evidence',a.querySelector('h3').textContent,'research-lab.html#'+a.id,a.textContent));
  types();
 }).catch(()=>{add('External evidence','Browse the Lab registry and reports','research-lab.html#benchmark-reports');types()});

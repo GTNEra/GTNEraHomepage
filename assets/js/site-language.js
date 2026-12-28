@@ -137,7 +137,7 @@
     const id=++request;
     if(lang==='de'){
       try{
-        pending??=fetch('/assets/js/site-de.json?v=2').then(r=>r.json()).then(data=>{words=data;prepare()});
+        pending??=fetch('/assets/js/site-de.json?v=3').then(r=>r.json()).then(data=>{words=data;prepare()});
         await pending;
       }catch{
         pending=null;
