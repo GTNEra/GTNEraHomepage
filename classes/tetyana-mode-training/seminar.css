@@ -215,19 +215,53 @@ main {
   color: var(--muted);
   line-height: 1.1;
 }
-.seat.featured .view {
-  color: var(--purple);
+
+.seat[aria-pressed="true"]::after {
+  content: "✓";
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 20px;
+  line-height: 20px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
   font-weight: 700;
 }
-.seat.featured:after {
-  content: "";
-  position: absolute;
-  width: 7px;
-  height: 7px;
-  top: 7px;
-  right: 7px;
-  border-radius: 50%;
-  background: #a78bc3;
+#review {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px;
+  color: var(--ink);
+  border: 1px solid var(--purple);
+  border-radius: 8px;
+  scroll-margin-top: 9rem;
+  font-size: 16px;
+}
+#empty {
+  margin-top: 12px;
+  font-size: 14px;
+}
+#count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--purple);
+}
+.audience-top {
+  flex-wrap: wrap;
+}
+.review-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+#seminar [hidden] {
+  display: none;
+}
+.room .caption {
+  margin-bottom: 8px;
 }
 .side {
   display: grid;
@@ -422,12 +456,7 @@ main {
   .seat .view {
     display: none;
   }
-  .seat.featured:after {
-    width: 5px;
-    height: 5px;
-    right: 4px;
-    top: 4px;
-  }
+
   .side {
     grid-template-columns: 1fr;
   }
@@ -492,4 +521,7 @@ main {
     white-space: normal;
   }
 }
-#expert-name { display:block; scroll-margin: 9rem 0; }
+#expert-name {
+  display: block;
+  scroll-margin: 9rem 0;
+}

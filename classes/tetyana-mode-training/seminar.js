@@ -217,7 +217,13 @@
       scripted: "Statisches Beispiel",
       host: "LER Cloud · Moderation (Konzept)",
       audience: "GTNEra® Expertenpanel",
-      seats: "25 Plätze · Profil anklicken",
+      seats:
+        "Profile antippen, um sie auszuwählen oder abzuwählen. Die Auswahl gilt nur für diese Demo. Zurücksetzen leert die Auswahl.",
+      count: "Ausgewählt",
+      jump: "Beispielfragen ansehen ↓",
+      empty:
+        "Wähle ein oder mehrere Profile aus, um die vorbereiteten Fragen zu lesen.",
+      review: "Beispielfrage aus deiner Auswahl",
       perspective: "Fachperspektive · Beispiel",
       sample:
         "Beispiel einer möglichen Rückfrage (vorab geschrieben, nicht live generiert):",
@@ -233,7 +239,7 @@
       footer:
         "GTNEra® Research · Konzeptprototyp v0.1. Die dargestellten Fragen sind illustrative Beispiele, keine Antworten laufender AI-Agenten. Kein Nutzerkonto, kein API-Schlüssel, keine Speicherung von Vorträgen.",
       profile: "Profil",
-      example: "Beispiel-Q&A",
+      chosen: "Ausgewählt",
       steps: [
         "Thema und Lernziel definieren",
         "Unabhängiger Kurzvortrag",
@@ -244,7 +250,7 @@
       details: [
         "Ziel: An einem Prüfauftrag zeigen, ob KI die Gesamtkosten senkt.",
         "Tetyana: „Mit KI dauert der Entwurf 20 statt 60 Minuten. Die Prüfung dauert 30 statt 10 Minuten.“",
-        "Work: „Wie viel Zeit bleibt nach der Prüfung tatsächlich übrig?“ Wähle weitere Profile für zusätzliche Fragen.",
+        "„Wie viel Zeit bleibt nach der Prüfung tatsächlich übrig?“ Wähle weitere Profile für zusätzliche Fragen.",
         "LER Cloud: „Die Gesamtzeit sinkt von 70 auf 50 Minuten. Für eine Kostenbilanz fehlen noch Lizenzkosten und Angaben zur Qualität.“",
         "Ohne KI: Ein zweiter Auftrag spart 15 Minuten beim Entwurf und braucht 20 Minuten mehr Prüfung. Ergebnis: fünf Minuten Mehraufwand.",
       ],
@@ -262,7 +268,12 @@
       scripted: "Scripted example",
       host: "LER Cloud · moderation (concept)",
       audience: "GTNEra® expert panel",
-      seats: "25 seats · select a profile",
+      seats:
+        "Tap profiles to select or remove them. Your choices apply only to this demo. Reset clears your selection.",
+      count: "Selected",
+      jump: "Review example questions ↓",
+      empty: "Select one or more profiles to read their prewritten questions.",
+      review: "Example question from your selection",
       perspective: "Expert perspective · example",
       sample:
         "Example of a possible question (prewritten, not generated live):",
@@ -278,7 +289,7 @@
       footer:
         "GTNEra® Research · concept prototype v0.1. The questions are illustrative examples, not outputs from running AI agents. No user account, no API key, no presentation storage.",
       profile: "Profile",
-      example: "Example Q&A",
+      chosen: "Selected",
       steps: [
         "Define topic and learning goal",
         "Independent short presentation",
@@ -289,15 +300,35 @@
       details: [
         "Goal: use a review task to show whether AI reduces total cost.",
         "Tetyana: “With AI, drafting takes 20 minutes instead of 60. Review takes 30 minutes instead of 10.”",
-        "Work: “How much time do we actually save after review?” Select other profiles to explore their questions.",
+        "“How much time do we actually save after review?” Select other profiles to explore their questions.",
         "LER Cloud: “Total time falls from 70 to 50 minutes. To assess cost, we still need licence fees and quality checks.”",
         "Without AI, assess a second case. Drafting saves 15 minutes but review adds 20. The task takes five minutes longer overall.",
       ],
     },
   };
-  let selected = 18,
+  const panel = new Set();
+  const review = document.getElementById("review");
+  let selected,
     step = 0;
-  const featured = new Set([2, 18, 19, 24]);
+
+  function toggle(i) {
+    if (panel.delete(i)) {
+      if (selected === i) selected = [...panel].at(-1);
+    } else {
+      panel.add(i);
+      selected = i;
+    }
+    review.replaceChildren(
+      ...Array.from(panel, (id) => new Option("GTNEra " + profiles[id][0], id)),
+    );
+    render();
+  }
+
+  review.addEventListener("change", () => {
+    selected = Number(review.value);
+    render();
+  });
+
   function render() {
     const lang = document.documentElement.lang === "de" ? "de" : "en";
     const t = translations[lang];
@@ -310,7 +341,7 @@
       let b = box.children[i];
       if (!b) {
         b = document.createElement("button");
-        b.className = "seat" + (featured.has(i) ? " featured" : "");
+        b.className = "seat";
         b.type = "button";
         const im = new Image();
         im.src = "/assets/images/" + (i + 1) + ".png";
@@ -321,30 +352,33 @@
         const tag = document.createElement("span");
         tag.className = "view";
         b.append(im, title, tag);
-        b.addEventListener("click", () => {
-          selected = i;
-          render();
-          if (matchMedia("(max-width:850px)").matches)
-            document.getElementById("expert-name").focus();
-        });
+        b.addEventListener("click", () => toggle(i));
         box.append(b);
       }
-      b.setAttribute("aria-pressed", String(i === selected));
+      b.setAttribute("aria-pressed", String(panel.has(i)));
       b.setAttribute(
         "aria-label",
         "GTNEra " + p[0] + ": " + p[lang === "de" ? 2 : 1],
       );
-      b.lastElementChild.textContent = featured.has(i) ? t.example : t.profile;
+      b.lastElementChild.textContent = panel.has(i) ? t.chosen : t.profile;
     });
-    const p = profiles[selected];
-    document.getElementById("expert-name").href = p[5];
-    document.getElementById("expert-img").src =
-      "/assets/images/" + (selected + 1) + ".png";
-    document.getElementById("expert-name").textContent = "GTNEra " + p[0];
-    document.getElementById("expert-role").textContent =
-      p[lang === "de" ? 2 : 1];
-    document.getElementById("expert-question").textContent =
-      p[lang === "de" ? 4 : 3];
+    document.getElementById("count").textContent =
+      t.count + ": " + panel.size + " / " + profiles.length;
+    document.querySelector(".review-link").hidden = !panel.size;
+    document.getElementById("empty").hidden = !!panel.size;
+    document.getElementById("details").hidden = !panel.size;
+    if (panel.size) {
+      review.value = selected;
+      const p = profiles[selected];
+      document.getElementById("expert-name").href = p[5];
+      document.getElementById("expert-img").src =
+        "/assets/images/" + (selected + 1) + ".png";
+      document.getElementById("expert-name").textContent = "GTNEra " + p[0];
+      document.getElementById("expert-role").textContent =
+        p[lang === "de" ? 2 : 1];
+      document.getElementById("expert-question").textContent =
+        p[lang === "de" ? 4 : 3];
+    }
     const st = document.getElementById("steps");
     st.replaceChildren(
       ...t.steps.map((s, i) => {
@@ -366,13 +400,14 @@
   document.getElementById("next").addEventListener("click", () => {
     if (step < 4) {
       step++;
-      if (step === 2) selected = 19;
       render();
     }
   });
   document.getElementById("reset").addEventListener("click", () => {
     step = 0;
-    selected = 18;
+    panel.clear();
+    selected = undefined;
+    review.replaceChildren();
     render();
   });
   render();

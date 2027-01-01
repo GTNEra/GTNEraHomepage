@@ -104,8 +104,8 @@
   </style>
 <script defer src="/assets/js/ler-guide.js"></script>
 
-<link rel="stylesheet" href="seminar.css">
-<script defer src="seminar.js"></script>
+<link rel="stylesheet" href="seminar.css?v=2">
+<script defer src="seminar.js?v=2"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 <script defer src="/assets/js/site-language.js?v=5"></script>
 </head>
@@ -447,8 +447,16 @@
 
 <main id="seminar" translate="no"><a href="../tetyana-mode-training.html#seminar">← Tetyana Mode Training</a><div class="hero"><div><div class="eyebrow" data-tr="eyebrow">Development Intelligence · Konzeptvorschau</div><h1>Expert Seminar Room</h1><p data-tr="intro">25 fachlich spezialisierte AI-Partner. Eine virtuelle Bühne für Vorträge, fachliche Rückfragen und die Entwicklung eigener Kompetenzen.</p></div><span class="status"><span class="dot"></span><span data-tr="status">Öffentliche Demo · keine API-Aufrufe</span></span></div>
 <div class="room-layout"><section class="panel room" aria-labelledby="topic"><div class="stage"><small data-tr="stage">Beispielseminar · virtuelle Bühne</small><h2 id="topic" data-tr="topic">Wie misst man den wirtschaftlichen Mehrwert von KI im Unternehmen?</h2><p data-tr="speaker">Tetyana Leyendecker · Beispielvortrag</p><div class="stage-foot"><span class="stage-pill" data-tr="mode">Mikrofon aus</span><span class="stage-pill"><span id="phase"></span></span><span class="stage-pill" data-tr="scripted">Statisches Beispiel</span></div></div>
-<div class="host"><span class="host-icon" aria-hidden="true">LER</span><span data-tr="host">LER Cloud · Moderation (Konzept)</span></div><div class="audience-top"><strong data-tr="audience">GTNEra® Expertenpanel</strong><span data-tr="seats">25 Plätze · Profil anklicken</span></div><div class="seats" id="seats"></div></section>
-<aside class="side"><section class="panel box"><div class="kicker" data-tr="perspective">Fachperspektive · Beispiel</div><div class="speakerline"><img id="expert-img" src="/assets/images/19.png" alt=""><div><a id="expert-name"></a><span id="expert-role">Technik und Engineering</span></div></div><div class="caption" data-tr="sample">Beispiel einer möglichen Rückfrage (vorab geschrieben, nicht live generiert):</div><div class="q" id="expert-question" aria-live="polite"></div></section>
+<div class="host"><span class="host-icon" aria-hidden="true">LER</span><span data-tr="host">LER Cloud · Moderation (Konzept)</span></div><div class="audience-top"><strong data-tr="audience">GTNEra® Expertenpanel</strong><span id="count" role="status"></span></div>
+<p class="caption" data-tr="seats"></p>
+<a class="review-link" href="#review" data-tr="jump"></a>
+<div class="seats" id="seats"></div></section>
+<aside class="side"><section class="panel box"><div class="kicker" data-tr="perspective">Fachperspektive · Beispiel</div>
+<p id="empty" data-tr="empty"></p>
+<div id="details" hidden>
+<label for="review" class="caption" data-tr="review"></label>
+<select id="review"></select>
+<div class="speakerline"><img id="expert-img" alt=""><div><a id="expert-name"></a><span id="expert-role"></span></div></div><div class="caption" data-tr="sample">Beispiel einer möglichen Rückfrage (vorab geschrieben, nicht live generiert):</div><div class="q" id="expert-question" aria-live="polite"></div></div></section>
 <section class="panel box"><h3 data-tr="flow">Ablauf eines Seminars</h3><div class="caption" data-tr="flowcaption">Erkunde einen vorbereiteten Beispieldurchlauf. Es werden keine Aufnahmen, Anmeldedaten oder Modellanfragen verarbeitet.</div><ol class="steps" id="steps"></ol><div class="track"><div id="progress"></div></div><div class="caption" id="step-detail" aria-live="polite"></div><div class="controls"><button class="primary" id="next" data-tr="next">Nächster Schritt</button><button class="secondary" id="reset" data-tr="reset">Zurücksetzen</button></div></section>
 <section class="owner"><strong data-tr="owner">Privater Speaker-Modus</strong><p data-tr="ownertext">Nur für die Inhaberin. Aktivierung erst nach serverseitiger Authentifizierung, begrenztem API-Budget und Freigabe. Die öffentliche Demo hat keinen Zugriff auf das Mikrofon oder private Sitzungen.</p><button class="locked" disabled data-tr="locked">Zutritt gesperrt · noch nicht verbunden</button></section>
 </aside></div><div class="footer" data-tr="footer">GTNEra® Research · Konzeptprototyp v0.1. Die dargestellten Fragen sind illustrative Beispiele, keine Antworten laufender AI-Agenten. Kein Nutzerkonto, kein API-Schlüssel, keine Speicherung von Vorträgen.</div></main>
