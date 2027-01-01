@@ -134,7 +134,7 @@
 #tm .langs button {border:1px solid #cdd6e2;border-radius:.6rem;padding:.55rem 1rem;min-height:44px;color:#1e3651;font-weight:600}
 #tm .langs [aria-pressed=true] {color:#fff;background:#1e3651;border-color:#1e3651}
 #tm :focus-visible {outline:3px solid #355f8b;outline-offset:3px}
-#tm .langs[hidden]{display:none}
+html[lang=en] #seminar [lang=de],html[lang=de] #seminar [lang=en],#tm .langs[hidden]{display:none}
 </style>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 <script defer src="/assets/js/site-language.js?v=5"></script>
@@ -508,6 +508,12 @@
     <p>In Tetyana Mode, you bring a task and decide what counts as a good result. Either you or the AI can challenge an assumption, suggest a shorter route or change the next question. You decide which changes to keep and check the result against your criteria.</p>
     <p>Try it on one task you repeat. Track the work from the first instruction to the moment someone accepts the result.</p>
     <nav aria-label="Training options"><a class="button" href="#handbook">10 free practices · EN / DE</a><a href="#training">Request training</a></nav>
+  </section>
+  <section class="training" id="seminar" translate="no">
+    <h2>GTNEra® Expert Seminar Room</h2>
+    <p lang="en">Explore 25 expert profiles and step through a scripted seminar on the value of AI. Read-only demo.</p>
+    <p lang="de">Entdecke 25 Fachprofile und ein vorbereitetes Beispielseminar zum Mehrwert von KI. Demo nur zum Anschauen.</p>
+    <a class="button" href="tetyana-mode-training/expert-seminar-room.html"><span lang="en">Explore the room →</span><span lang="de">Seminarraum ansehen →</span></a>
   </section>
   <section id="examples">
     <h2>Try a different next question</h2>
