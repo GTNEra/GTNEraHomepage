@@ -219,6 +219,20 @@
       audience: "GTNEra® Expertenpanel",
       seats:
         "Profile antippen, um sie auszuwählen oder abzuwählen. Die Auswahl gilt nur für diese Demo. Zurücksetzen leert die Auswahl.",
+      enter: "Demoraum betreten →",
+      backHall: "← Zurück ins Foyer",
+      flat: "2D-Sitzplan",
+      hint: "Zum Umsehen ziehen. Mit Fokus im Raum: WASD zum Gehen, Pfeiltasten zum Umsehen. Tab verlässt die Steuerung.",
+      west: "← Seitwärts",
+      east: "Seitwärts →",
+      left: "↶ Links",
+      right: "Rechts ↷",
+      forward: "Vorwärts",
+      reverse: "Zurück",
+      podium: "Bühne",
+      home: "Übersicht",
+      inspect:
+        "Vorbereitetes Beispiel · Wähle einen Platz oder ein Profil im Menü für die Beispielfrage.",
       count: "Ausgewählt",
       jump: "Beispielfragen ansehen ↓",
       empty:
@@ -270,6 +284,20 @@
       audience: "GTNEra® expert panel",
       seats:
         "Tap profiles to select or remove them. Your choices apply only to this demo. Reset clears your selection.",
+      enter: "Enter Demo Room →",
+      backHall: "← Back to foyer",
+      flat: "2D seating plan",
+      hint: "Drag to look around. Focus the room to walk with WASD and look with arrow keys. Tab leaves the controls.",
+      west: "← Sidestep",
+      east: "Sidestep →",
+      left: "↶ Left",
+      right: "Right ↷",
+      forward: "Forward",
+      reverse: "Back",
+      podium: "Stage",
+      home: "Overview",
+      inspect:
+        "Scripted demo · Choose a seat or a profile in the menu to read its example question.",
       count: "Selected",
       jump: "Review example questions ↓",
       empty: "Select one or more profiles to read their prewritten questions.",
@@ -329,9 +357,135 @@
     render();
   });
 
+  const byId = (id) => document.getElementById(id);
+  const hall = byId("hall"),
+    foyer = byId("foyer"),
+    enter = byId("enter"),
+    back = byId("back");
+  const canvas = byId("walk"),
+    map = byId("places"),
+    flat = byId("flat");
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  let engine,
+    failed = false,
+    drag;
+  function showMap() {
+    hall.classList.add("map");
+    byId("navigation").hidden = true;
+    byId("hint").hidden = true;
+    byId("screenTitle").hidden = false;
+    byId("screenTitle").removeAttribute("style");
+    for (const el of map.children) {
+      el.hidden = false;
+      el.removeAttribute("style");
+    }
+    flat.hidden = failed || motion.matches;
+    flat.setAttribute("aria-pressed", "true");
+  }
+  function unavailable() {
+    failed = true;
+    showMap();
+  }
+  function showScene() {
+    if (failed || motion.matches) return showMap();
+    try {
+      engine ||= createHall(canvas, unavailable);
+      if (!engine) return unavailable();
+      hall.classList.remove("map");
+      byId("navigation").hidden = false;
+      byId("hint").hidden = false;
+      flat.hidden = false;
+      flat.setAttribute("aria-pressed", "false");
+      engine.setSeats([...map.children]);
+    } catch {
+      unavailable();
+    }
+  }
+  motion.addEventListener("change", () => {
+    if (!hall.hidden) showMap();
+  });
+  flat.onclick = () =>
+    hall.classList.contains("map") ? showScene() : showMap();
+  enter.onclick = () => {
+    if (!panel.size) return;
+    map.replaceChildren(
+      ...Array.from(panel, (id) => {
+        const button = document.createElement("button");
+        button.dataset.id = id;
+        button.title = profiles[id][0];
+        button.setAttribute("aria-label", "GTNEra " + profiles[id][0]);
+        button.append(
+          byId("seats").children[id].querySelector("img").cloneNode(),
+          profiles[id][0],
+        );
+        button.onclick = () => {
+          selected = id;
+          render();
+          byId("review").focus();
+        };
+        return button;
+      }),
+    );
+    foyer.hidden = true;
+    hall.hidden = false;
+    byId("seminar").classList.add("inside");
+    render();
+    showScene();
+    back.focus();
+    hall.scrollIntoView({ block: "start" });
+  };
+  back.onclick = () => {
+    hall.hidden = true;
+    foyer.hidden = false;
+    byId("seminar").classList.remove("inside");
+    enter.focus();
+    enter.scrollIntoView({ block: "center" });
+  };
+  byId("navigation").onclick = (e) => {
+    if (e.target.dataset.key) engine.move(e.target.dataset.key);
+  };
+  canvas.onkeydown = (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const key = e.key.toLowerCase();
+    if (
+      [
+        "w",
+        "a",
+        "s",
+        "d",
+        "arrowleft",
+        "arrowright",
+        "arrowup",
+        "arrowdown",
+        "home",
+      ].includes(key)
+    ) {
+      e.preventDefault();
+      engine.move(key);
+    }
+  };
+  canvas.onpointerdown = (e) => {
+    if (!e.isPrimary) return;
+    canvas.setPointerCapture(e.pointerId);
+    drag = [e.clientX, e.clientY];
+  };
+  canvas.onpointermove = (e) => {
+    if (!drag || !canvas.hasPointerCapture(e.pointerId)) return;
+    engine.look((drag[0] - e.clientX) * 0.006, (e.clientY - drag[1]) * 0.005);
+    drag = [e.clientX, e.clientY];
+  };
+  canvas.onlostpointercapture = () => (drag = null);
+
   function render() {
     const lang = document.documentElement.lang === "de" ? "de" : "en";
     const t = translations[lang];
+    enter.disabled = !panel.size;
+    canvas.setAttribute("aria-label", t.stage);
+    for (const seat of map.children)
+      seat.setAttribute(
+        "aria-pressed",
+        String(Number(seat.dataset.id) === selected),
+      );
     document
       .querySelectorAll("#seminar [data-tr]")
       .forEach((el) => (el.textContent = t[el.dataset.tr]));
@@ -405,6 +559,7 @@
   });
   document.getElementById("reset").addEventListener("click", () => {
     step = 0;
+    if (!hall.hidden) back.click();
     panel.clear();
     selected = undefined;
     review.replaceChildren();

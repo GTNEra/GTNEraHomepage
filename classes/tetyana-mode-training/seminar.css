@@ -525,3 +525,149 @@ main {
   display: block;
   scroll-margin: 9rem 0;
 }
+#enter {
+  margin-top: 14px;
+  width: 100%;
+  min-height: 46px;
+}
+#enter:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+#hall {
+  scroll-margin-top: 88px;
+}
+.hallbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.hallbar button {
+  min-height: 44px;
+}
+#navigation button {
+  flex: 1 0 auto;
+  background: white;
+  border: 1px solid #bac9d3;
+  border-radius: 9px;
+  padding: 6px 10px;
+  font-size: 14px;
+}
+#navigation button:hover,
+#navigation button:active,
+#flat[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+#scene {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  isolation: isolate;
+  background: #edf2f5;
+}
+#walk {
+  width: 100%;
+  height: clamp(315px, 48vw, 560px);
+  display: block;
+  cursor: grab;
+  touch-action: pan-y;
+}
+#walk:focus-visible {
+  outline-offset: -4px;
+}
+#screenTitle {
+  color: white;
+  font-size: 32px;
+  line-height: 1.1;
+  text-align: center;
+  font-weight: bold;
+  pointer-events: none;
+}
+#screenTitle small {
+  font-size: 17px;
+}
+#places button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  border: 2px solid #dce4ec;
+  border-radius: 12px;
+  font-size: 13px;
+  line-height: 1.15;
+  font-weight: 700;
+  min-height: 48px;
+  padding: 4px;
+  box-shadow: 0 5px 12px #112e452e;
+}
+#places button[aria-pressed="true"] {
+  border-color: var(--orange);
+  background: #fff3e8;
+}
+#places img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+#hall:not(.map) :is(#screenTitle, #places button) {
+  position: absolute;
+}
+#hall:not(.map) #places button {
+  width: 90px;
+}
+#hall:not(.map) #screenTitle {
+  width: 260px;
+}
+#hint {
+  margin-top: 10px;
+}
+.map #walk {
+  display: none;
+}
+.map #screenTitle {
+  background: var(--ink);
+  padding: 14px;
+  border-bottom: 5px solid #c78f61;
+}
+.map #places {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+}
+.inside .room-layout {
+  grid-template-columns: 1fr;
+}
+.inside .side {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.inside .owner {
+  grid-column: auto;
+}
+.inside .room {
+  min-width: 0;
+}
+@media (max-width: 560px) {
+  #walk {
+    height: 275px;
+  }
+  .hallbar button {
+    flex: auto;
+  }
+}
+#hall:not(.map) #places button.compact:not(:focus-visible):not(:hover) {
+  width: 52px;
+  height: 52px;
+  padding: 2px;
+  border-radius: 50%;
+  font-size: 0;
+}
+#hall:not(.map) #places button:is(:focus-visible, :hover) {
+  z-index: 1100 !important;
+  transform: translate(-50%, -50%) !important;
+}

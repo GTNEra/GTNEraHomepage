@@ -104,8 +104,9 @@
   </style>
 <script defer src="/assets/js/ler-guide.js"></script>
 
-<link rel="stylesheet" href="seminar.css?v=2">
-<script defer src="seminar.js?v=2"></script>
+<link rel="stylesheet" href="seminar.css?v=3">
+<script defer src="hall.js"></script>
+<script defer src="seminar.js?v=3"></script>
 <link rel="stylesheet" href="/assets/css/classes-switcher.css">
 <script defer src="/assets/js/site-language.js?v=5"></script>
 </head>
@@ -447,10 +448,30 @@
 
 <main id="seminar" translate="no"><a href="../tetyana-mode-training.html#seminar">← Tetyana Mode Training</a><div class="hero"><div><div class="eyebrow" data-tr="eyebrow">Development Intelligence · Konzeptvorschau</div><h1>Expert Seminar Room</h1><p data-tr="intro">25 fachlich spezialisierte AI-Partner. Eine virtuelle Bühne für Vorträge, fachliche Rückfragen und die Entwicklung eigener Kompetenzen.</p></div><span class="status"><span class="dot"></span><span data-tr="status">Öffentliche Demo · keine API-Aufrufe</span></span></div>
 <div class="room-layout"><section class="panel room" aria-labelledby="topic"><div class="stage"><small data-tr="stage">Beispielseminar · virtuelle Bühne</small><h2 id="topic" data-tr="topic">Wie misst man den wirtschaftlichen Mehrwert von KI im Unternehmen?</h2><p data-tr="speaker">Tetyana Leyendecker · Beispielvortrag</p><div class="stage-foot"><span class="stage-pill" data-tr="mode">Mikrofon aus</span><span class="stage-pill"><span id="phase"></span></span><span class="stage-pill" data-tr="scripted">Statisches Beispiel</span></div></div>
-<div class="host"><span class="host-icon" aria-hidden="true">LER</span><span data-tr="host">LER Cloud · Moderation (Konzept)</span></div><div class="audience-top"><strong data-tr="audience">GTNEra® Expertenpanel</strong><span id="count" role="status"></span></div>
+<div class="host"><span class="host-icon" aria-hidden="true">LER</span><span data-tr="host">LER Cloud · Moderation (Konzept)</span></div><div id="foyer"><div class="audience-top"><strong data-tr="audience">GTNEra® Expertenpanel</strong><span id="count" role="status"></span></div>
 <p class="caption" data-tr="seats"></p>
 <a class="review-link" href="#review" data-tr="jump"></a>
-<div class="seats" id="seats"></div></section>
+<div class="seats" id="seats"></div>
+<button id="enter" class="primary" disabled data-tr="enter"></button></div>
+<div id="hall" hidden>
+<div class="hallbar"><button class="primary" id="back" data-tr="backHall"></button>
+<button class="secondary" id="flat" data-tr="flat"></button></div>
+<div id="scene">
+<canvas tabindex="0" id="walk" aria-describedby="hint"></canvas>
+<div id="screenTitle">GTNEra®<br><small>Expert Seminar Room</small></div>
+<div id="places"></div></div>
+<p class="caption" id="hint" data-tr="hint"></p>
+<div class="hallbar" id="navigation">
+<button data-key="arrowleft" data-tr="left"></button>
+<button data-key="w" data-tr="forward"></button>
+<button data-key="s" data-tr="reverse"></button>
+<button data-key="arrowright" data-tr="right"></button>
+<button data-key="a" data-tr="west"></button><button data-key="d" data-tr="east"></button>
+<button data-key="stage" data-tr="podium"></button>
+<button data-key="home" data-tr="home"></button>
+</div>
+<p class="caption" data-tr="inspect"></p>
+</div></section>
 <aside class="side"><section class="panel box"><div class="kicker" data-tr="perspective">Fachperspektive · Beispiel</div>
 <p id="empty" data-tr="empty"></p>
 <div id="details" hidden>
