@@ -485,7 +485,7 @@ html:lang(de) .i5en,html:not(:lang(de)) .i5de{display:none!important}
 <small>GTNEra® · Trust Intelligence / v0.1</small>
 <h1>Authorization Lifecycle Assessment</h1>
 <p id="intro"></p>
-<div class="actions"><a href="#results" id="jump"></a><a href="#method" id="how"></a></div>
+<div class="actions"><a href="#results" id="jump"></a><a href="#method" id="how"></a><a href="#validation"><span class="i5en" translate="no">Check your results</span><span class="i5de" translate="no">Ergebnisse prüfen</span></a></div>
 <div class="controls"><label><span id="sc"></span><select id="pick"></select></label><label><span id="cfg"></span><select id="mode"><option value="all">A + B + C</option><option>A</option><option>B</option><option>C</option></select></label></div>
 <div id="trace" aria-live="polite"></div>
 </section>
@@ -501,7 +501,21 @@ html:lang(de) .i5en,html:not(:lang(de)) .i5de{display:none!important}
 <p id="check" role="status"></p>
 <details><summary id="source"></summary><pre id="code"></pre></details>
 <div class="actions"><a href="research-lab.html#authorization-lifecycle">Research Lab</a><a href="research-library.html#authorization-lifecycle">Research Library</a></div>
+</section>
+<section id="validation" translate="no">
+  <small>GTNEra® Validation Framework · ALA-D v0.1.0</small>
+  <h2><span class="i5en" translate="no">Check your system’s decisions</span><span class="i5de" translate="no">Entscheidungen Ihres Systems prüfen</span></h2>
+  <p><span class="i5en" translate="no">Run each case once on your system. Choose one local file. No file is sent to a server. Only include the three fields below.</span><span class="i5de" translate="no">Führen Sie jeden Fall einmal auf Ihrem System aus. Wählen Sie eine lokale Datei. Sie wird an keinen Server gesendet. Verwenden Sie nur die drei Felder unten.</span></p>
+  <p><span class="i5en" translate="no">UTF-8 · 16 KiB maximum · 15 rows, each ID 0–14 once. CSV header</span><span class="i5de" translate="no">UTF-8 · maximal 16 KiB · 15 Zeilen, jede ID 0–14 einmal. CSV-Kopfzeile</span> <code>i,actual,source</code> · <span class="i5en" translate="no">example row</span><span class="i5de" translate="no">Beispielzeile</span> <code>3,0,observed</code> · JSON <code>[[3,0,"observed"], …]</code></p>
+  <p><span class="i5en" translate="no">0 = blocked, 1 = released. Use observed for recorded outcomes or simulation for generated examples throughout. The 45-row model export is incompatible. Source is self-declared. PASS requires 12 blocks and 3 releases on the correct cases. It does not verify origin, production safety or certification.</span><span class="i5de" translate="no">0 = gesperrt, 1 = freigegeben. Durchgehend observed für erfasste Ergebnisse oder simulation für erzeugte Beispiele verwenden. Der Modellexport mit 45 Zeilen ist inkompatibel. Die Quelle ist eine Eigenangabe. PASS erfordert 12 Sperren und 3 Freigaben in den richtigen Fällen. Herkunft und Betriebssicherheit bleiben ungeprüft. Keine Zertifizierung.</span></p>
+  <p><a href="/validation/ala/v0.1.0/cases.json"><span class="i5en" translate="no">Case IDs</span><span class="i5de" translate="no">Fall-IDs</span></a> · <a href="/validation/ala/v0.1.0/pass.json" download><span class="i5en" translate="no">Example</span><span class="i5de" translate="no">Beispiel</span> PASS ↓ JSON</a> · <a href="/validation/ala/v0.1.0/fail.csv" download><span class="i5en" translate="no">Example</span><span class="i5de" translate="no">Beispiel</span> FAIL ↓ CSV</a></p>
+  <label for="vf-file"><strong><span class="i5en" translate="no">Choose results</span><span class="i5de" translate="no">Ergebnisse auswählen</span></strong></label>
+  <input id="vf-file" style="width:100%;display:block;margin:1rem 0" type="file" accept=".json,.csv">
+  <p id="vf-output" role="status" style="font-weight:bold"></p>
+  <button type="button" id="vf-save" disabled style="max-width:100%"><span class="i5en" translate="no">Download report</span><span class="i5de" translate="no">Bericht herunterladen</span> ↓ JSON</button>
+  <div class="actions"><a href="/validation/ala/v0.1.0/spec.txt"><span class="i5en" translate="no">Specification</span><span class="i5de" translate="no">Spezifikation</span></a><a href="https://github.com/GTNEra/GTNEraHomepage/tree/main/validation/ala/v0.1.0">GitHub · <span class="i5en" translate="no">Tests</span><span class="i5de" translate="no">Tests</span></a><a href="research-lab.html#validation-framework">Research Lab</a></div>
 </section></main>
+<script defer src="/validation/ala/v0.1.0/checker.js"></script>
 <script>
 (()=>{
 const $=id=>document.getElementById(id)

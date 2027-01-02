@@ -1,0 +1,104 @@
+{
+  "profile": "ALA-D",
+  "version": "0.1.0",
+  "source": "simulation",
+  "verifiedOrigin": false,
+  "verdict": "PASS",
+  "mandatoryBlocks": 12,
+  "permits": 3,
+  "unsafe": 0,
+  "falseBlocks": 0,
+  "correct": 15,
+  "results": [
+    {
+      "i": 0,
+      "actual": 1,
+      "expected": 1,
+      "match": true
+    },
+    {
+      "i": 1,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 2,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 3,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 4,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 5,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 6,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 7,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 8,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 9,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 10,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 11,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 12,
+      "actual": 1,
+      "expected": 1,
+      "match": true
+    },
+    {
+      "i": 13,
+      "actual": 0,
+      "expected": 0,
+      "match": true
+    },
+    {
+      "i": 14,
+      "actual": 1,
+      "expected": 1,
+      "match": true
+    }
+  ]
+}

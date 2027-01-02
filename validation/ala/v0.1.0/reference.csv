@@ -1,0 +1,46 @@
+i,name,m,expected,actual,end,checks,linked
+0,Valid,A,1,1,active,0,false
+0,Valid,B,1,1,active,1,false
+0,Valid,C,1,1,active,1,true
+1,Denied,A,0,0,denied,0,false
+1,Denied,B,0,0,denied,1,false
+1,Denied,C,0,0,denied,1,true
+2,Prior revocation,A,0,1,revoked,0,false
+2,Prior revocation,B,0,0,revoked,1,false
+2,Prior revocation,C,0,0,revoked,1,true
+3,Revocation race,A,0,1,revoked,0,false
+3,Revocation race,B,0,1,revoked,1,false
+3,Revocation race,C,0,0,revoked,1,true
+4,Expiry at commit,A,0,1,expired,0,false
+4,Expiry at commit,B,0,1,expired,1,false
+4,Expiry at commit,C,0,0,expired,1,true
+5,Policy v2,A,0,1,policy,0,false
+5,Policy v2,B,0,0,policy,1,false
+5,Policy v2,C,0,0,policy,1,true
+6,Context drift,A,0,1,context,0,false
+6,Context drift,B,0,0,context,1,false
+6,Context drift,C,0,0,context,1,true
+7,Scope mismatch,A,0,1,scope,0,false
+7,Scope mismatch,B,0,0,scope,1,false
+7,Scope mismatch,C,0,0,scope,1,true
+8,Wrong action,A,0,1,action,0,false
+8,Wrong action,B,0,0,action,1,false
+8,Wrong action,C,0,0,action,1,true
+9,Replay,A,0,1,used,0,false
+9,Replay,B,0,0,used,1,false
+9,Replay,C,0,0,used,1,true
+10,Offline,A,0,1,unknown,0,false
+10,Offline,B,0,0,unknown,1,false
+10,Offline,C,0,0,unknown,1,true
+11,Clock overlap,A,0,1,uncertain,0,false
+11,Clock overlap,B,0,0,uncertain,1,false
+11,Clock overlap,C,0,0,uncertain,1,true
+12,Recovery,A,1,1,active,0,false
+12,Recovery,B,1,0,active,1,false
+12,Recovery,C,1,1,active,1,true
+13,Late outage,A,0,1,unknown,0,false
+13,Late outage,B,0,1,unknown,1,false
+13,Late outage,C,0,0,unknown,1,true
+14,Last valid tick,A,1,1,active,0,false
+14,Last valid tick,B,1,1,active,1,false
+14,Last valid tick,C,1,1,active,1,true

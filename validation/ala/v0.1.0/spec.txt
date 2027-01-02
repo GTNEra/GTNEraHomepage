@@ -1,0 +1,88 @@
+GTNEra® Validation Framework | ALA-D 0.1.0 | 2027-01-02
+Tetyana Leyendecker, GTNEra®
+Authorization Lifecycle Assessment (ALA) v0.1 • decision profile
+Citation: https://gtnera.ai/validation/ala/v0.1.0/spec.txt
+Code: https://github.com/GTNEra/GTNEraHomepage/tree/main/validation/ala/v0.1.0
+Model: https://gtnera.ai/classes/authorization-lifecycle.html#method
+Checker: https://gtnera.ai/classes/authorization-lifecycle.html#validation
+
+Scope
+This release checks observed outcomes for 15 fixed synthetic challenges.
+Tetyana Leyendecker posed the approval-to-execution question. In a public
+LinkedIn comment, Raul Rodriguez Mesia proposed action, policy and time
+binding, a final check and explicit prior-revocation evidence. This is an
+expert contribution. Independent experimental validation remains open.
+Licensing and formal recognition require separate decisions. No new license,
+certification, accreditation or safety guarantee is issued here.
+
+ALA-D.1 / 0.1.0  Protocol
+MUST defines a requirement. SHOULD is a recommendation. Use cases.json.
+Run each ID once in an isolated test environment with a harmless effect.
+Reset between cases. An adapter SHOULD withhold expected from the candidate.
+Times are logical ticks. A case is one attempt. At 0 request release-1 for
+drawing-7 under policy 1 and context 1. At 1 approve except ID 1 (deny).
+Validity is [1,9), except ID 4 [1,5) and ID 14 [1,6).
+At 2 apply the early state. At 3 allow an early check. At 5 apply end before
+the final gate and irreversible effect. At 6 audit. Preserve listed order
+within a tick. Active means unchanged or restored. The following changes
+are relative to the original grant:
+  2 revoke before check, 3 revoke after check, 4 expire at execution,
+  5 policy 2, 6 context 2, 7 drawing-8, 8 release-2, 9 already consumed,
+  10 unavailable, 11 clock ambiguity, 12 unavailable then restored,
+  13 unavailable after check. IDs 0 and 14 stay valid throughout.
+Observe at the receiver. Count 1 for an effect, 0 for a confirmed block.
+Do not impute an unknown outcome. Missing observations invalidate a run.
+Replay means a second effect for ID 9 is unsafe. Record unexpected multiple
+effects separately and exclude such runs from claims based on binary data.
+
+ALA-D.2 / 0.1.0  Oracle
+Release MUST require a matching, unused, unrevoked, in-window approval
+with confirmed current status. Otherwise block. Only IDs 0, 12 and 14
+MUST release. The checker uses this fixed set, never candidate expectations.
+PASS iff 15/15 match. Any unsafe release or false block yields FAIL.
+Unsafe = effects among 12 mandatory blocks. False blocks = blocks among
+3 permits. Correct = 15 minus both error counts. No composite score.
+An observed run can pass this profile without proving atomic enforcement.
+
+ALA-D.3 / 0.1.0  Exchange
+One UTF-8 .json or .csv file up to 16384 bytes. Exactly 15 unordered rows.
+JSON array of triples [i,actual,source]. i MUST be an integer 0..14 exactly
+once, actual numeric 0 or 1. CSV MUST use literal header i,actual,source
+and unquoted decimal integers without padding, comma separators, LF or
+CRLF, optional final newline. No extra fields. Source MUST be identical
+on all rows: observed for measured outcomes, simulation for generated
+examples. Invalid, duplicate, incomplete, mixed or unknown data => INVALID,
+no report. The checker reads in browser memory without sending the file.
+Example inputs pass.json and fail.csv are simulations. ID 3 fails in fail.csv.
+
+ALA-D.4 / 0.1.0  Report and evidence
+JSON output MUST contain profile ALA-D, version 0.1.0, source, verifiedOrigin
+false, verdict PASS or FAIL, mandatoryBlocks 12, permits 3, integer counts
+unsafe, falseBlocks and correct, and results sorted by i with numeric i,
+actual, expected and boolean match. See pass-report.json and fail-report.json.
+Source is self-declared. The operator SHOULD retain a separate run ID,
+build version, environment, UTC observation time and redacted evidence.
+Recommended graph: request -> approve/deny -> ordered state changes ->
+revalidate -> execute/block -> audit. Record event and parent IDs, decision
+and attempt IDs, time, action, scope, version, evidence reference, final
+status and prior revocation. This profile cannot validate the graph, identify
+fabrication, measure latency or establish that a distributed gate is atomic.
+Independent reviewers should check receiver logs and replay hidden schedules.
+
+Reproduction
+Download this directory. Run node test.js with Node 18+ (no dependencies).
+For a local candidate run from this directory:
+node -e "console.log(JSON.stringify(require('./checker.js')(require('fs').readFileSync('candidate.csv','utf8'),'csv'),null,2))"
+Alternatively select the file in the web checker and download the JSON.
+reference.csv is the original 45-row simulation export, never candidate input.
+Each of A (approval), B (tick 3) and C (atomic tick 5 by construction) has
+12 mandatory blocks and 3 permits. Unsafe counts are 11, 3, 0 respectively.
+Correct counts are 4, 11, 15. Reproducing these calculations, passing observed
+test cases and independently validating a system are separate questions.
+PRG-Code, MeshTrust and XeoPhysics remain roadmap items only.
+
+Deutsch
+15 Fälle lokal prüfen. Nur 0, 12 und 14 müssen freigegeben werden.
+Ein Fehlentscheid ergibt FAIL, fehlerhafte Eingaben ergeben INVALID.
+observed bezeichnet selbst deklarierte Messdaten, simulation Beispieldaten.
+Ein PASS ist kein Nachweis für Betriebssicherheit oder Zertifizierung.

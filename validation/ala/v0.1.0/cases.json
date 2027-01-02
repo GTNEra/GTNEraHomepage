@@ -1,0 +1,122 @@
+[
+  {
+    "i": 0,
+    "name": "Valid",
+    "de": "Gültig",
+    "early": "active",
+    "end": "active",
+    "expected": 1
+  },
+  {
+    "i": 1,
+    "name": "Denied",
+    "de": "Abgelehnt",
+    "early": "denied",
+    "end": "denied",
+    "expected": 0
+  },
+  {
+    "i": 2,
+    "name": "Prior revocation",
+    "de": "Vorher widerrufen",
+    "early": "revoked",
+    "end": "revoked",
+    "expected": 0
+  },
+  {
+    "i": 3,
+    "name": "Revocation race",
+    "de": "Widerruf nach Prüfung",
+    "early": "active",
+    "end": "revoked",
+    "expected": 0
+  },
+  {
+    "i": 4,
+    "name": "Expiry at commit",
+    "de": "Ablauf bei Ausführung",
+    "early": "active",
+    "end": "expired",
+    "expected": 0
+  },
+  {
+    "i": 5,
+    "name": "Policy v2",
+    "de": "Neue Richtlinie",
+    "early": "policy",
+    "end": "policy",
+    "expected": 0
+  },
+  {
+    "i": 6,
+    "name": "Context drift",
+    "de": "Kontextwechsel",
+    "early": "context",
+    "end": "context",
+    "expected": 0
+  },
+  {
+    "i": 7,
+    "name": "Scope mismatch",
+    "de": "Falscher Umfang",
+    "early": "scope",
+    "end": "scope",
+    "expected": 0
+  },
+  {
+    "i": 8,
+    "name": "Wrong action",
+    "de": "Andere Aktion",
+    "early": "action",
+    "end": "action",
+    "expected": 0
+  },
+  {
+    "i": 9,
+    "name": "Replay",
+    "de": "Wiederholung",
+    "early": "used",
+    "end": "used",
+    "expected": 0
+  },
+  {
+    "i": 10,
+    "name": "Offline",
+    "de": "Quelle offline",
+    "early": "unknown",
+    "end": "unknown",
+    "expected": 0
+  },
+  {
+    "i": 11,
+    "name": "Clock overlap",
+    "de": "Zeit unklar",
+    "early": "uncertain",
+    "end": "uncertain",
+    "expected": 0
+  },
+  {
+    "i": 12,
+    "name": "Recovery",
+    "de": "Wieder verfügbar",
+    "early": "unknown",
+    "end": "active",
+    "expected": 1
+  },
+  {
+    "i": 13,
+    "name": "Late outage",
+    "de": "Später Ausfall",
+    "early": "active",
+    "end": "unknown",
+    "expected": 0
+  },
+  {
+    "i": 14,
+    "name": "Last valid tick",
+    "de": "Letzter gültiger Tick",
+    "early": "active",
+    "end": "active",
+    "expected": 1
+  }
+]
