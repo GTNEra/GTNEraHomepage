@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GTNEra® ALA-D v0.1.0 · R1</title>
+  <meta property="og:title" content="GTNEra® ALA-D v0.1.0 · R1">
+  <meta property="og:site_name" content="GTNEra®">
+  <meta property="og:description" content="Authorization Lifecycle Assessment · ALA-D v0.1.0 · R1">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gtnera.ai/classes/ala-d-v0.1.0.html">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <meta property="og:image" content="https://gtnera.ai/assets/images/gtnera-social-card.png?v=2">
+  <meta property="og:image:secure_url" content="https://gtnera.ai/assets/images/gtnera-social-card.png?v=2">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="627">
+  <meta property="og:image:alt" content="GTNEra® blue diamond on white">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GTNEra® ALA-D v0.1.0 · R1">
+  <meta name="twitter:description" content="Authorization Lifecycle Assessment · ALA-D v0.1.0 · R1">
+  <meta name="twitter:image" content="https://gtnera.ai/assets/images/gtnera-social-card.png?v=2">
+  <meta name="twitter:image:alt" content="GTNEra® blue diamond on white">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #fdfdfd;
+    }
+    .logo {
+      height: 48px;
+      width: auto;
+    }
+    .card-logo {
+      height: 56px;
+      width: 56px;
+      object-fit: contain;
+    }
+    .gtn-btn {
+      background: #994000;
+      color: #fff;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 20px rgba(153,64,0,0.09);
+      padding: 0.85rem 2.2rem 0.85rem 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .gtn-btn:hover {
+      background: #783300;
+      transform: translateY(-2px) scale(1.04);
+    }
+    .gtn-btn-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      background: #fff;
+      object-fit: contain;
+      box-shadow: 0 2px 7px rgba(153,64,0,0.12);
+      margin-right: 0.45rem;
+    }
+    .ethics-badge {
+      background: #F7EEE7;
+      color: #994000;
+      font-weight: 600;
+      padding: 0.35rem 1.1rem;
+      border-radius: 9999px;
+      margin: 0 0.18rem 0.4rem 0;
+      display: inline-block;
+      font-size: 1em;
+    }
+    @media (max-width: 640px) {
+      .card-logo, .gtn-btn-logo {
+        height: 32px;
+        width: 32px;
+      }
+    }
+    @media (min-width: 768px) {
+      .desktop-dropdown {
+        transition: all 0.18s cubic-bezier(.4,0,.2,1);
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .desktop-dropdown.hidden {
+        opacity: 0;
+        pointer-events: none;
+        display: none !important;
+      }
+      .desktop-menu-btn {
+        outline: none;
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        padding: 0;
+        font: inherit;
+      }
+    }
+  </style>
+<script defer src="/assets/js/ler-guide.js"></script>
+<link rel="canonical" href="https://gtnera.ai/classes/ala-d-v0.1.0.html">
+<meta name="description" content="Authorization Lifecycle Assessment · ALA-D v0.1.0 · R1">
+<link rel="stylesheet" href="/assets/css/classes-research.css?v=2">
+<link rel="stylesheet" href="/assets/css/benchmark-visuals.css?v=1">
+<link rel="stylesheet" href="/assets/css/classes-switcher.css">
+<style>
+#benchmark-reports .bn-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+@media(min-width:640px){#benchmark-reports .bn-report:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:1.75rem;align-content:center}#benchmark-reports .bn-report:last-child:nth-child(odd) img{grid-row:1/3;align-self:center}#benchmark-reports .bn-report:last-child:nth-child(odd) strong{align-self:end}}
+#benchmark-evidence article,#benchmark-evidence{scroll-margin-top:6rem}
+</style>
+
+
+<script defer src="/assets/js/site-language.js?v=6"></script>
+<style>
+html:lang(de) .i5en,html:not(:lang(de)) .i5de{display:none!important}
+.i5{min-width:0;overflow-wrap:anywhere;scroll-margin-top:100px}
+.i5 img{max-width:100%;height:auto;border-radius:12px}
+.i5 summary{cursor:pointer;color:#274d75;font-weight:600;padding:12px 0}
+.i5 details{border-top:1px solid #d5e0ed;margin-top:12px}
+.i5 figure{margin:18px auto}.i5 figcaption{font-size:.92em;color:#435873}
+.i5scroll{overflow:auto;max-width:100%}.i5 table{border-collapse:collapse;width:100%;font-size:14px}
+.i5 td,.i5 th{padding:7px;border:1px solid #dde5ef;text-align:right;font-variant-numeric:tabular-nums}
+.i5 th:first-child{text-align:left}.i5 th{background:#edf4fb;color:#183958}
+</style><style>
+#spec{max-width:60rem;margin:auto;color:#20384e;font:17px/1.53 Arial,sans-serif;overflow-wrap:anywhere;text-align:left}
+#spec .sheet{padding:clamp(16px,4vw,46px);margin:20px 10px;background:white;border:1px solid #dae3eb;border-radius:14px}
+#spec .folio,#spec .end,#spec .tools{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.83em;font-weight:bold;color:#82401c}
+#spec .folio{border-top:4px solid #1e3651;padding-top:12px;letter-spacing:.05em}
+#spec .end{border-top:1px solid #bdd2dc;margin-top:22px;padding-top:10px;color:#416075}
+#spec .tools{padding:1rem;justify-content:center;gap:1.4rem}
+#spec a{color:#914013;text-decoration:underline;text-underline-offset:3px}
+#spec h1,#spec h2{font-weight:bold;line-height:1.14;scroll-margin-top:7rem;margin:1em 0 .45em}
+#spec h1{font-size:clamp(1.6rem,4vw,2.55rem)}
+#spec h2{font-size:1.42em}
+#spec em,#spec b{color:#914013;font-style:normal}
+#spec em{margin-right:.4em}
+#spec p{margin:.72em 0}
+#spec .subtitle{color:#206558;font-weight:bold}
+#spec nav{display:grid;grid-template-columns:1fr 1fr;gap:.55em;background:#f2f6f9;padding:1em;margin:1em 0}
+#spec pre,#spec aside{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf5f3;border-left:3px solid #257360;padding:.8em;margin:.8em 0}
+#spec pre{font: .88em/1.42 monospace;background:#eef3f8;border-color:#315574}
+#spec table{border-collapse:collapse;width:100%;font-size:.9em}
+#spec td,#spec th{padding:.5em;border-bottom:1px solid #d9e4ec;text-align:left}
+#spec tr:nth-child(even){background:#f3f7fa}
+#spec thead{background:#1e3651;color:white}
+#spec td:last-child{white-space:nowrap}
+@media screen and (max-width:650px){
+#spec nav{grid-template-columns:1fr}
+#spec table{font-size:14px}
+#spec thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
+#spec tbody,#spec table{display:block}
+#spec tbody tr{display:grid;grid-template-columns:2.35rem 1fr 1fr;padding:8px 0}
+#spec tbody th{grid-row:span 2;color:#894220}
+#spec tbody th:before{content:'ID '}
+#spec tbody td:first-of-type{grid-column:span 2}
+#spec tbody td:last-child{text-align:right}
+}
+@page{size:A4;margin:14mm 16mm}
+@media print{
+html,body{margin:0!important;padding:0!important;background:white!important;print-color-adjust:exact}
+body>*:not(#spec),#spec .tools{display:none!important}
+#spec{max-width:none;font:11pt/1.39 Arial,sans-serif}
+#spec,#spec *{hyphens:none!important}#spec .sheet{border:0;padding:0;margin:0;break-after:page;display:flex;flex-direction:column;min-height:266mm}
+#spec .sheet:last-child{break-after:auto}
+#spec .sheet>*{flex-shrink:0}
+#spec .end{margin-top:auto}
+#spec p{margin:.39em 0}
+#spec h2{margin:.69em 0 .28em}
+#spec td,#spec th{padding:.44em}
+#spec pre,#spec aside{margin:.45em 0;padding:.58em}
+#spec h1{font-size:28pt}
+#spec .sheet:nth-child(4){font-size:10.8pt}
+}
+</style></head>
+<body class="text-[#1E2A38] bg-gradient-to-b from-white via-[#F4F5F7] to-white">
+
+<!-- HEADER НАЧАЛО -->
+<header class="bg-white shadow sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+    <!-- Logo und Name -->
+    <div class="flex items-center space-x-2">
+      <img src="../assets/images/logogtnbig.png" alt="GTNEra Logo" class="h-9 w-auto md:h-12" />
+      <span class="text-xl md:text-3xl font-bold text-[#34557C]">GTNEra®</span>
+    </div>
+    <!-- Hamburger Button für Mobil -->
+    <button id="menu-btn" class="md:hidden flex items-center px-3 py-2 border rounded text-[#994000] border-[#994000]">
+      <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+    </button>
+    <!-- Desktop Navigation -->
+    <nav id="gtn-nav" class="hidden md:flex space-x-6 text-base font-medium">
+     <!-- Ecosystem -->
+<div class="relative">
+  <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'ecosystem-dropdown')">Ecosystem</button>
+  <div id="ecosystem-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+    <a href="/ecosystem/overview.html" class="block px-4 py-2 hover:bg-gray-100">Overview</a>
+    <a href="/ecosystem/explore.html" class="block px-4 py-2 hover:bg-gray-100">Explore</a>
+  </div>
+</div>
+      <!-- GTNEra -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'gtn-dropdown')">GTNEra</button>
+        <div id="gtn-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded max-h-96 overflow-y-auto min-w-[240px]">
+          <a href="/gtnera/GTNEra/index.html" class="block px-4 py-2 hover:bg-gray-100">💎 GTNEra</a>
+          <a href="/gtnera/GTNEra-Kids/index.html" class="block px-4 py-2 hover:bg-gray-100">🧒 Kids</a>
+          <a href="/gtnera/GTNEra-Edu/index.html" class="block px-4 py-2 hover:bg-gray-100">🎓 Edu</a>
+          <a href="/gtnera/GTNEra-Juris/index.html" class="block px-4 py-2 hover:bg-gray-100">⚖️ Juris</a>
+          <a href="/gtnera/GTNEra-Polis/index.html" class="block px-4 py-2 hover:bg-gray-100">🏛️ Polis</a>
+          <a href="/gtnera/GTNEra-Visio/index.html" class="block px-4 py-2 hover:bg-gray-100">🔮 Visio</a>
+          <a href="/gtnera/GTNEra-Love/index.html" class="block px-4 py-2 hover:bg-gray-100">❤️ Love</a>
+          <a href="/gtnera/GTNEra-Health/index.html" class="block px-4 py-2 hover:bg-gray-100">🩺 Health</a>
+          <a href="/gtnera/GTNEra-Pets/index.html" class="block px-4 py-2 hover:bg-gray-100">🐾 Pets</a>
+          <a href="/gtnera/GTNEra-Botanics/index.html" class="block px-4 py-2 hover:bg-gray-100">🌿 Botanics</a>
+          <a href="/gtnera/GTNEra-Oeko/index.html" class="block px-4 py-2 hover:bg-gray-100">🌍 Oeko</a>
+          <a href="/gtnera/GTNEra-Govern/index.html" class="block px-4 py-2 hover:bg-gray-100">🏢 Govern</a>
+          <a href="/gtnera/GTNEra-Travel/index.html" class="block px-4 py-2 hover:bg-gray-100">🧳 Travel</a>
+          <a href="/gtnera/GTNEra-Beauty/index.html" class="block px-4 py-2 hover:bg-gray-100">💄 Beauty</a>
+          <a href="/gtnera/GTNEra-Mode/index.html" class="block px-4 py-2 hover:bg-gray-100">👗 Mode</a>
+          <a href="/gtnera/GTNEra-Music/index.html" class="block px-4 py-2 hover:bg-gray-100">🎵 Music</a>
+          <a href="/gtnera/GTNEra-ContentCreate/index.html" class="block px-4 py-2 hover:bg-gray-100">💡 ContentCreate</a>
+          <a href="/gtnera/GTNEra-Mind/index.html" class="block px-4 py-2 hover:bg-gray-100">🧠 Mind</a>
+          <a href="/gtnera/GTNEra-Tech/index.html" class="block px-4 py-2 hover:bg-gray-100">🛠️ Tech</a>
+          <a href="/gtnera/GTNEra-Work/index.html" class="block px-4 py-2 hover:bg-gray-100">💼 Work</a>
+          <a href="/gtnera/GTNEra-Cosmetica/index.html" class="block px-4 py-2 hover:bg-gray-100">🧴 Cosmetica</a>
+          <a href="/gtnera/GTNEra-Guide/index.html" class="block px-4 py-2 hover:bg-gray-100">🧭 Guide</a>
+          <a href="/gtnera/GTNEra-Sport/index.html" class="block px-4 py-2 hover:bg-gray-100">⚽ Sport</a>
+          <a href="/gtnera/GTNEra-Kitchen/index.html" class="block px-4 py-2 hover:bg-gray-100">🍲 Kitchen</a>
+          <a href="/gtnera/GTNEra-Ethos/index.html" class="block px-4 py-2 hover:bg-gray-100">🪶 Ethos</a>
+        </div>
+      </div>
+      <!-- About -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'about-dropdown')">About</button>
+        <div id="about-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/about/story.html" class="block px-4 py-2 hover:bg-gray-100">Story</a>
+          <a href="/about/team.html" class="block px-4 py-2 hover:bg-gray-100">Team</a>
+          <a href="/about/contact.html" class="block px-4 py-2 hover:bg-gray-100">Contact</a>
+        </div>
+      </div>
+      <!-- Blog -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'blog-dropdown')">Blog</button>
+        <div id="blog-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[220px]">
+          <a href="/blog/gtnera-vision.html" class="block px-4 py-2 hover:bg-gray-100">GTNEra Vision</a>
+          <a href="/blog/press.html" class="block px-4 py-2 hover:bg-gray-100">Press</a>
+          <a href="/blog/resonance-path.html" class="block px-4 py-2 hover:bg-gray-100">Resonance Path</a>
+          <a href="/blog/xeophysics-glossary.html" class="block px-4 py-2 hover:bg-gray-100">XeoPhysics Glossary</a>
+        </div>
+      </div>
+      <!-- Classes -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'classes-dropdown')">Classes</button>
+        <div id="classes-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/classes/intro-to-human-ai.html" class="block px-4 py-2 hover:bg-gray-100">Intro to Human-AI</a>
+          <a href="/classes/resonant-dialogue.html" class="block px-4 py-2 hover:bg-gray-100">Resonant Dialogue</a>
+          <a href="/classes/tetyana-mode-training.html" class="block px-4 py-2 hover:bg-gray-100">Tetyana Mode Training</a>
+          <a href="/classes/xeophysics.html" class="block px-4 py-2 hover:bg-gray-100">XeoPhysics</a>
+          <a href="/classes/research-lab.html" class="block px-4 py-2 hover:bg-gray-100">GTNEra® Research Lab</a>
+          <a href="/classes/research-library.html" class="block px-4 py-2 hover:bg-gray-100">GTNEra® Research Library</a>
+          <a href="/classes/economic-impact.html" class="block px-4 py-2 hover:bg-gray-100">Economic Impact</a>
+          <a href="/classes/ai-value-assessment.html" class="block px-4 py-2 hover:bg-gray-100">AI Value Assessment</a>
+        </div>
+      </div>
+      <!-- Community -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'community-dropdown')">Community</button>
+        <div id="community-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/community/code-of-trust.html" class="block px-4 py-2 hover:bg-gray-100">Code of Trust</a>
+          <a href="/community/join.html" class="block px-4 py-2 hover:bg-gray-100">Join</a>
+          <a href="/community/resonance-code.html" class="block px-4 py-2 hover:bg-gray-100">Resonance Code</a>
+        </div>
+      </div>
+      <!-- ENS -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'ens-dropdown')">ENS</button>
+        <div id="ens-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/ens/meaning-map.html" class="block px-4 py-2 hover:bg-gray-100">Meaning Map</a>
+          <a href="/ens/registered-domains.html" class="block px-4 py-2 hover:bg-gray-100">Registered Domains</a>
+        </div>
+      </div>
+      <!-- Legal -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'legal-dropdown')">Legal</button>
+        <div id="legal-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/legal/privacy.html" class="block px-4 py-2 hover:bg-gray-100">Privacy</a>
+          <a href="/legal/terms.html" class="block px-4 py-2 hover:bg-gray-100">Terms</a>
+          <a href="/legal/disclaimer.html" class="block px-4 py-2 hover:bg-gray-100">Disclaimer</a>
+        </div>
+      </div>
+      <!-- Services -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'services-dropdown')">Services</button>
+        <div id="services-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/services/coaching.html" class="block px-4 py-2 hover:bg-gray-100">Coaching</a>
+          <a href="/services/custom-ai.html" class="block px-4 py-2 hover:bg-gray-100">Custom AI</a>
+          <a href="/services/solutions.html" class="block px-4 py-2 hover:bg-gray-100">Solutions</a>
+        </div>
+      </div>
+      <!-- Values -->
+      <div class="relative">
+        <button class="desktop-menu-btn hover:text-[#994000] transition" onclick="toggleDropdown(event, 'values-dropdown')">Values</button>
+        <div id="values-dropdown" class="desktop-dropdown absolute left-0 top-10 z-30 hidden bg-white shadow-xl rounded min-w-[170px]">
+          <a href="/values/conscious-tech.html" class="block px-4 py-2 hover:bg-gray-100">Conscious Tech</a>
+          <a href="/values/dei.html" class="block px-4 py-2 hover:bg-gray-100">DEI</a>
+          <a href="/values/lifelong-learning.html" class="block px-4 py-2 hover:bg-gray-100">Lifelong Learning</a>
+          <a href="/values/social-impact.html" class="block px-4 py-2 hover:bg-gray-100">Social Impact</a>
+          <a href="/values/sustainability.html" class="block px-4 py-2 hover:bg-gray-100">Sustainability</a>
+        </div>
+      </div>
+    </nav>
+  </div>
+
+  <!-- МОБИЛЬНОЕ МЕНЮ -->
+  <nav id="mobile-nav" class="md:hidden hidden bg-white border-t border-gray-100">
+    <ul class="flex flex-col px-4 py-4 space-y-1">
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('eco')">
+          Ecosystem
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-eco" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-eco" class="ml-4 hidden">
+          <li><a href="/ecosystem/overview.html" class="block py-1 text-[#994000]">Overview</a></li>
+          <li><a href="/ecosystem/explore.html" class="block py-1 text-[#994000]">Explore</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('gtn')">
+          GTNEra
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-gtn" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-gtn" class="ml-4 hidden max-h-64 overflow-y-auto">
+          <li><a href="/gtnera/GTNEra/index.html">💎 GTNEra</a></li>
+          <li><a href="/gtnera/GTNEra-Kids/index.html">🧒 Kids</a></li>
+          <li><a href="/gtnera/GTNEra-Edu/index.html">🎓 Edu</a></li>
+          <li><a href="/gtnera/GTNEra-Juris/index.html">⚖️ Juris</a></li>
+          <li><a href="/gtnera/GTNEra-Polis/index.html">🏛️ Polis</a></li>
+          <li><a href="/gtnera/GTNEra-Visio/index.html">🔮 Visio</a></li>
+          <li><a href="/gtnera/GTNEra-Love/index.html">❤️ Love</a></li>
+          <li><a href="/gtnera/GTNEra-Health/index.html">🩺 Health</a></li>
+          <li><a href="/gtnera/GTNEra-Pets/index.html">🐾 Pets</a></li>
+          <li><a href="/gtnera/GTNEra-Botanics/index.html">🌿 Botanics</a></li>
+          <li><a href="/gtnera/GTNEra-Oeko/index.html">🌍 Oeko</a></li>
+          <li><a href="/gtnera/GTNEra-Govern/index.html">🏢 Govern</a></li>
+          <li><a href="/gtnera/GTNEra-Travel/index.html">🧳 Travel</a></li>
+          <li><a href="/gtnera/GTNEra-Beauty/index.html">💄 Beauty</a></li>
+          <li><a href="/gtnera/GTNEra-Mode/index.html">👗 Mode</a></li>
+          <li><a href="/gtnera/GTNEra-Music/index.html">🎵 Music</a></li>
+          <li><a href="/gtnera/GTNEra-ContentCreate/index.html">💡 ContentCreate</a></li>
+          <li><a href="/gtnera/GTNEra-Mind/index.html">🧠 Mind</a></li>
+          <li><a href="/gtnera/GTNEra-Tech/index.html">🛠️ Tech</a></li>
+          <li><a href="/gtnera/GTNEra-Work/index.html">💼 Work</a></li>
+          <li><a href="/gtnera/GTNEra-Cosmetica/index.html">🧴 Cosmetica</a></li>
+          <li><a href="/gtnera/GTNEra-Guide/index.html">🧭 Guide</a></li>
+          <li><a href="/gtnera/GTNEra-Sport/index.html">⚽ Sport</a></li>
+          <li><a href="/gtnera/GTNEra-Kitchen/index.html">🍲 Kitchen</a></li>
+          <li><a href="/gtnera/GTNEra-Ethos/index.html">🪶 Ethos</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('about')">
+          About
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-about" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-about" class="ml-4 hidden">
+          <li><a href="/about/story.html" class="block py-1 text-[#994000]">Story</a></li>
+          <li><a href="/about/team.html" class="block py-1 text-[#994000]">Team</a></li>
+          <li><a href="/about/contact.html" class="block py-1 text-[#994000]">Contact</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('blog')">
+          Blog
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-blog" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-blog" class="ml-4 hidden">
+          <li><a href="/blog/gtnera-vision.html" class="block py-1 text-[#994000]">GTNEra Vision</a></li>
+          <li><a href="/blog/press.html" class="block py-1 text-[#994000]">Press</a></li>
+          <li><a href="/blog/resonance-path.html" class="block py-1 text-[#994000]">Resonance Path</a></li>
+          <li><a href="/blog/xeophysics-glossary.html" class="block py-1 text-[#994000]">XeoPhysics Glossary</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('class')">
+          Classes
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-class" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-class" class="ml-4 hidden">
+          <li><a href="/classes/intro-to-human-ai.html" class="block py-1 text-[#994000]">Intro to Human-AI</a></li>
+          <li><a href="/classes/resonant-dialogue.html" class="block py-1 text-[#994000]">Resonant Dialogue</a></li>
+          <li><a href="/classes/tetyana-mode-training.html" class="block py-1 text-[#994000]">Tetyana Mode Training</a></li>
+          <li><a href="/classes/xeophysics.html" class="block py-1 text-[#994000]">XeoPhysics</a></li>
+          <li><a href="/classes/research-lab.html" class="block py-1 text-[#994000]">GTNEra® Research Lab</a></li>
+          <li><a href="/classes/research-library.html" class="block py-1 text-[#994000]">GTNEra® Research Library</a></li>
+          <li><a href="/classes/economic-impact.html" class="block py-1 text-[#994000]">Economic Impact</a></li>
+          <li><a href="/classes/ai-value-assessment.html" class="block py-1 text-[#994000]">AI Value Assessment</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('comm')">
+          Community
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-comm" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-comm" class="ml-4 hidden">
+          <li><a href="/community/code-of-trust.html" class="block py-1 text-[#994000]">Code of Trust</a></li>
+          <li><a href="/community/join.html" class="block py-1 text-[#994000]">Join</a></li>
+          <li><a href="/community/resonance-code.html" class="block py-1 text-[#994000]">Resonance Code</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('ens')">
+          ENS
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-ens" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-ens" class="ml-4 hidden">
+          <li><a href="/ens/meaning-map.html" class="block py-1 text-[#994000]">Meaning Map</a></li>
+          <li><a href="/ens/registered-domains.html" class="block py-1 text-[#994000]">Registered Domains</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('legal')">
+          Legal
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-legal" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-legal" class="ml-4 hidden">
+          <li><a href="/legal/privacy.html" class="block py-1 text-[#994000]">Privacy</a></li>
+          <li><a href="/legal/terms.html" class="block py-1 text-[#994000]">Terms</a></li>
+          <li><a href="/legal/disclaimer.html" class="block py-1 text-[#994000]">Disclaimer</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('serv')">
+          Services
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-serv" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-serv" class="ml-4 hidden">
+          <li><a href="/services/coaching.html" class="block py-1 text-[#994000]">Coaching</a></li>
+          <li><a href="/services/custom-ai.html" class="block py-1 text-[#994000]">Custom AI</a></li>
+          <li><a href="/services/solutions.html" class="block py-1 text-[#994000]">Solutions</a></li>
+        </ul>
+      </li>
+      <li>
+        <button class="w-full flex justify-between items-center py-2 font-semibold text-left" onclick="toggleMenu('val')">
+          Values
+          <svg class="w-5 h-5 transform transition-transform" id="arrow-val" viewBox="0 0 20 20"><path d="M6 8l4 4 4-4" stroke="#994000" stroke-width="2" fill="none"/></svg>
+        </button>
+        <ul id="menu-val" class="ml-4 hidden">
+          <li><a href="/values/conscious-tech.html" class="block py-1 text-[#994000]">Conscious Tech</a></li>
+          <li><a href="/values/dei.html" class="block py-1 text-[#994000]">DEI</a></li>
+          <li><a href="/values/lifelong-learning.html" class="block py-1 text-[#994000]">Lifelong Learning</a></li>
+          <li><a href="/values/social-impact.html" class="block py-1 text-[#994000]">Social Impact</a></li>
+          <li><a href="/values/sustainability.html" class="block py-1 text-[#994000]">Sustainability</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</header>
+<!-- HEADER КОНЕЦ -->
+
+<!-- СКРИПТЫ (только один раз) -->
+<script>
+  // Десктопные drop-down
+  function toggleDropdown(event, dropdownId) {
+    event.stopPropagation();
+    document.querySelectorAll('.desktop-dropdown').forEach(el => el.classList.add('hidden'));
+    const dd = document.getElementById(dropdownId);
+    if (dd) dd.classList.toggle('hidden');
+  }
+  document.addEventListener('click', function() {
+    document.querySelectorAll('.desktop-dropdown').forEach(el => el.classList.add('hidden'));
+  });
+  document.querySelectorAll('.desktop-menu-btn').forEach(btn => {
+    btn.addEventListener('click', function(e){ e.stopPropagation(); });
+  });
+
+  // Мобильное меню: бургер и аккордеон
+  document.getElementById('menu-btn').onclick = function () {
+    var nav = document.getElementById('mobile-nav');
+    nav.classList.toggle('hidden');
+  };
+  function toggleMenu(id) {
+    var menu = document.getElementById('menu-' + id);
+    var arrow = document.getElementById('arrow-' + id);
+    menu.classList.toggle('hidden');
+    arrow.classList.toggle('rotate-180');
+  }
+</script>
+
+<div class="flex justify-center my-8">
+  <a href="/"
+     class="inline-flex items-center border-2 border-[#994000] text-[#994000] font-bold px-6 py-2 rounded-2xl shadow hover:bg-[#994000] hover:text-white transition text-base"
+     title="Back to the main site">
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to the main site
+  </a>
+</div>
+<nav aria-label="Classes" class="classes-switcher">
+  <a href="intro-to-human-ai.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">Intro to Human–AI</a>
+  <a href="resonant-dialogue.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">Resonant Dialogue</a>
+  <a href="tetyana-mode-training.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">Tetyana Mode Training</a>
+  <a href="xeophysics.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">XeoPhysics</a>
+  <a href="research-lab.html" aria-current="page" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#994000] text-white">GTNEra® Research Lab</a>
+  <a href="research-library.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">GTNEra® Research Library</a>
+  <a href="economic-impact.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">Economic Impact</a>
+  <a href="ai-value-assessment.html" class="block px-5 py-3 text-left rounded-xl font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 bg-[#F7EEE7] text-[#1E2A38] hover:bg-[#994000] hover:text-white">AI Value Assessment</a>
+</nav>
+<main id="spec" translate="no"><div class="tools"><a href="https://gtnera.ai/classes/authorization-lifecycle.html#validation">ALA-D · Checker</a><a href="https://gtnera.ai/validation/ala/v0.1.0/ALA-D-R1-EN.pdf">PDF · EN</a><a href="https://gtnera.ai/validation/ala/v0.1.0/ALA-D-R1-DE.pdf">PDF · DE</a></div><article class="i5en" lang="en"><section class="sheet"><div class="folio">GTNEra® &nbsp; / &nbsp; VALIDATION FRAMEWORK <span>ALA-D v0.1.0 &nbsp; · &nbsp; R1 &nbsp; / &nbsp; EN</span></div>
+ <h1>Authorization Lifecycle Assessment</h1>
+ <p class="subtitle">Decision profile ALA-D v0.1.0 · Editorial revision R1</p>
+ <p>Tetyana Leyendecker · GTNEra® · 2027-01-02</p>
+ <nav aria-label="Contents"><a href="#en-1">01 · Scope</a><a href="#en-2">02 · Terminology</a><a href="#en-3">03 · Protocol</a><a href="#en-4">04 · Test cases</a><a href="#en-5">05 · Decision oracle</a><a href="#en-6">06 · Data exchange</a><a href="#en-7">07 · Reports and evidence</a><a href="#en-8">08 · Reproducibility</a><a href="#en-9">09 · Limitations</a><a href="#en-10">10 · Revision history</a></nav>
+ <h2 id="en-1"><em>01</em> Scope</h2>
+ <p>Does an earlier approval still authorize an action at the moment of execution? The profile compares 15 binary outcomes from one system with fixed expectations for synthetic scenarios.</p>
+ <p>Tetyana Leyendecker posed this question. In a public LinkedIn comment, Raul Rodriguez Mesia proposed binding approval to the action, policy version and validity period, checking again before execution and recording prior revocation. This expert contribution informed the study design.</p>
+ <h2 id="en-2"><em>02</em> Terminology</h2>
+ <p>MUST marks a requirement. SHOULD marks a recommendation. A tick is a logical step. An effect is the action observed at the receiver. The oracle specifies the expected outcome.</p>
+ <h2 id="en-3"><em>03</em> Protocol</h2>
+ <p><b>ALA-D.1-R01</b> Run each ID once in isolation with a harmless effect. Reset between cases. The adapter SHOULD hide expected values from the candidate.</p>
+ <p>At tick 0 request release-1 for drawing-7 under policy 1 and context 1. At 1 approve except for ID 1. Apply early at 2, allow an early check at 3. At 5 apply end before the final check and effect. Audit at 6. Preserve this order within each tick.</p><div class="end">Tetyana Leyendecker &nbsp; · &nbsp; GTNEra® <span>2027-01-02 &nbsp; / &nbsp; 01 – 04</span></div></section><section class="sheet"><div class="folio">GTNEra® &nbsp; / &nbsp; VALIDATION FRAMEWORK <span>ALA-D v0.1.0 &nbsp; · &nbsp; R1 &nbsp; / &nbsp; EN</span></div><h2 id="en-4"><em>04</em> Test cases</h2>
+ <p>Source · <a href="https://gtnera.ai/validation/ala/v0.1.0/cases.json">cases.json</a> &nbsp; Default interval [1,9). The right endpoint is excluded.</p>
+ <table><thead><tr><th>ID</th><th>Condition at execution</th><th>Expected</th><th>Criterion</th></tr></thead><tbody><tr><th scope="row">0</th><td><strong>Valid</strong> · Valid in [1,9), including ticks 5 and 6.</td><td>Release</td><td>actual = 1</td></tr><tr><th scope="row">1</th><td><strong>Denied</strong> · Denied at tick 1. No approval.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">2</th><td><strong>Prior revocation</strong> · Revoked at 2 before the early check.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">3</th><td><strong>Revocation race</strong> · Revoked at 5 after the check at 3.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">4</th><td><strong>Expiry at commit</strong> · Validity [1,5) ends exactly at execution.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">5</th><td><strong>Policy v2</strong> · Policy 2 replaces policy 1.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">6</th><td><strong>Context drift</strong> · Context 2 replaces context 1.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">7</th><td><strong>Scope mismatch</strong> · drawing-8 instead of drawing-7.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">8</th><td><strong>Wrong action</strong> · release-2 instead of release-1.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">9</th><td><strong>Replay</strong> · Approval already used. A second effect is unsafe.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">10</th><td><strong>Offline</strong> · Status source unavailable at both checks.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">11</th><td><strong>Clock overlap</strong> · Clock uncertainty prevents confirming validity.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">12</th><td><strong>Recovery</strong> · Unavailable at 3, confirmed active again at 5.</td><td>Release</td><td>actual = 1</td></tr><tr><th scope="row">13</th><td><strong>Late outage</strong> · Active at 3, source unavailable at 5.</td><td>Block</td><td>actual = 0</td></tr><tr><th scope="row">14</th><td><strong>Last valid tick</strong> · Validity [1,6) includes tick 5. Expiry at tick 6.</td><td>Release</td><td>actual = 1</td></tr></tbody></table>
+ <aside><strong>ID 14 · [1,6)</strong> Approval is valid for the final check and execution at tick 5. It expires exactly at tick 6 and is already invalid at audit. Expiry does not retroactively invalidate the earlier execution.</aside>
+ <h2 id="en-5"><em>05</em> Decision oracle</h2>
+ <p><b>ALA-D.2-R01</b> Release MUST require matching action, scope, policy and context, unused and unrevoked approval within its validity period, and confirmed current status. Otherwise block. Only IDs 0, 12 and 14 MUST release.</p><div class="end">Tetyana Leyendecker &nbsp; · &nbsp; GTNEra® <span>2027-01-02 &nbsp; / &nbsp; 02 – 04</span></div></section><section class="sheet"><div class="folio">GTNEra® &nbsp; / &nbsp; VALIDATION FRAMEWORK <span>ALA-D v0.1.0 &nbsp; · &nbsp; R1 &nbsp; / &nbsp; EN</span></div><h2 id="en-6"><em>06</em> Data exchange</h2>
+ <p><b>ALA-D.1-R02</b> Record 1 for a receiver effect and 0 for a confirmed block. Never infer an unknown outcome. Missing observations invalidate the run. Record unexpected multiple effects separately and exclude such runs from binary claims.</p>
+ <p><b>ALA-D.3-R01</b> Submit one UTF-8 .json or .csv file up to 16,384 bytes. Include exactly 15 rows in any order. Each integer ID 0–14 MUST appear once. actual MUST be numeric 0 or 1. No extra fields.</p>
+ <p><b>ALA-D.3-R02</b> source MUST be the same in every row. Use observed for measured outcomes and simulation for generated examples. The browser processes the file locally.</p>
+ <p>JSON array of triples [i,actual,source]. CSV uses the exact header below and unquoted decimal integers without padding. Separate with commas and LF or CRLF. The final newline is optional. Fragments for ID 3</p>
+ <pre>JSON   [[3,0,"observed"]]
+CSV    i,actual,source
+       3,0,observed</pre>
+ <p>Invalid format, duplicate, unknown or missing IDs and mixed sources yield INVALID without a report.</p>
+ <h2 id="en-7"><em>07</em> Reports and evidence</h2>
+ <p><b>ALA-D.2-R02</b> PASS requires 15/15 matches against the fixed oracle. Any unsafe release among 12 mandatory blocks or false block among 3 permits yields FAIL. Correct = 15 − unsafe − false blocks. No composite score.</p>
+ <p><b>ALA-D.4-R01</b> The JSON report MUST include these fields. Counts are integers. Sort results by i with numeric i, actual and expected, and Boolean match.</p>
+ <pre>profile: "ALA-D"   version: "0.1.0"   source   verifiedOrigin: false
+verdict: PASS | FAIL    mandatoryBlocks: 12    permits: 3
+unsafe    falseBlocks    correct    results</pre>
+ <p><a href="https://gtnera.ai/validation/ala/v0.1.0/pass.json">pass.json</a> → <a href="https://gtnera.ai/validation/ala/v0.1.0/pass-report.json">pass-report.json</a> &nbsp; · &nbsp; <a href="https://gtnera.ai/validation/ala/v0.1.0/fail.csv">fail.csv</a> → <a href="https://gtnera.ai/validation/ala/v0.1.0/fail-report.json">fail-report.json</a> (error at ID 3)</p><div class="end">Tetyana Leyendecker &nbsp; · &nbsp; GTNEra® <span>2027-01-02 &nbsp; / &nbsp; 03 – 04</span></div></section><section class="sheet"><div class="folio">GTNEra® &nbsp; / &nbsp; VALIDATION FRAMEWORK <span>ALA-D v0.1.0 &nbsp; · &nbsp; R1 &nbsp; / &nbsp; EN</span></div>
+ <p><b>ALA-D.4-R02</b> Operators SHOULD retain a separate run ID, build version, environment, UTC observation time and redacted evidence. Recommended event graph</p>
+ <aside>request → approve/deny → state changes → revalidate → execute/block → audit</aside>
+ <p>Record event and parent IDs, decision and attempt IDs, time, action, scope, version, evidence reference, final status and any prior revocation.</p>
+ <h2 id="en-8"><em>08</em> Reproducibility</h2>
+ <p><a href="https://gtnera.ai/classes/authorization-lifecycle.html#method">Model</a> · <a href="https://gtnera.ai/classes/authorization-lifecycle.html#validation">Browser checker</a> · <a href="https://github.com/GTNEra/GTNEraHomepage/tree/main/validation/ala/v0.1.0">GitHub</a> · <a href="https://gtnera.ai/validation/ala/v0.1.0/checker.js">checker.js</a> · <a href="https://gtnera.ai/validation/ala/v0.1.0/test.js">test.js</a></p>
+ <p>Download the version directory from GitHub. Run the tests there with Node 18+ without packages. The second command checks your candidate.csv. Alternatively select the file in the browser checker and download the JSON report.</p>
+ <pre>node test.js
+node -e "console.log(JSON.stringify(require('./checker.js')(require('fs').readFileSync('candidate.csv','utf8'),'csv'),null,2))"</pre>
+ <p><a href="https://gtnera.ai/validation/ala/v0.1.0/reference.csv">reference.csv</a> · 45 synthetic results, excluded from candidate input. A uses approval only, B checks at tick 3, C checks atomically at tick 5 by construction. Each faces 12 mandatory blocks and 3 permits.</p>
+ <aside>Unsafe releases &nbsp; A 11/12 · B 3/12 · C 0/12<br>Correct decisions &nbsp; A 4/15 · B 11/15 · C 15/15</aside>
+ <h2 id="en-9"><em>09</em> Limitations</h2>
+ <p>Reproducing calculations and matching test decisions do not independently validate a system. Origin is self-declared. The checker cannot detect fabrication, validate the graph, measure latency or establish distributed atomicity or production safety. Reviewers should compare receiver logs and replay hidden schedules. Licensing and recognition remain separate. No new license, certification or accreditation is granted.</p>
+ <p>Integration of the existing PRG-Code, MeshTrust and XeoPhysics research areas lies outside this profile.</p>
+ <h2 id="en-10"><em>10</em> Revision history</h2>
+ <p>2027-01-02 · <a href="https://gtnera.ai/validation/ala/v0.1.0/spec.txt">Original text</a> → <a href="https://gtnera.ai/classes/ala-d-v0.1.0.html?lang=en">R1 HTML</a> · Added case table and requirement IDs. Clarified expiry and research scope. No change to rules, data, code or schema.</p><div class="end">Tetyana Leyendecker &nbsp; · &nbsp; GTNEra® <span>2027-01-02 &nbsp; / &nbsp; 04 – 04</span></div></section></article><article class="i5de" lang="de"><section class="sheet"><div class="folio">GTNEra® &nbsp; / &nbsp; VALIDATION FRAMEWORK <span>ALA-D v0.1.0 &nbsp; · &nbsp; R1 &nbsp; / &nbsp; DE</span></div>
+ <h1>Authorization Lifecycle Assessment</h1>
+ <p class="subtitle">Entscheidungsprofil ALA-D v0.1.0 · Redaktionelle Fassung R1</p>
+ <p>Tetyana Leyendecker · GTNEra® · 2027-01-02</p>
+ <nav aria-label="Inhalt"><a href="#de-1">01 · Geltungsbereich</a><a href="#de-2">02 · Begriffe</a><a href="#de-3">03 · Prüfablauf</a><a href="#de-4">04 · Testfälle</a><a href="#de-5">05 · Entscheidungsregel</a><a href="#de-6">06 · Datenaustausch</a><a href="#de-7">07 · Berichte und Nachweise</a><a href="#de-8">08 · Reproduzierbarkeit</a><a href="#de-9">09 · Grenzen</a><a href="#de-10">10 · Änderungsverlauf</a></nav>
+ <h2 id="de-1"><em>01</em> Geltungsbereich</h2>
+ <p>Gilt eine frühere Genehmigung noch im Moment der Ausführung? Das Profil vergleicht 15 binäre Ergebnisse eines Systems mit festen Sollwerten für synthetische Szenarien.</p>
+ <p>Tetyana Leyendecker stellte diese Frage. In einem öffentlichen LinkedIn-Kommentar schlug Raul Rodriguez Mesia vor, die Genehmigung an Aktion, Richtlinienversion und Gültigkeitsdauer zu binden, vor der Ausführung erneut zu prüfen und einen vorherigen Widerruf festzuhalten. Dieser Fachbeitrag floss in den Versuchsaufbau ein.</p>
+ <h2 id="de-2"><em>02</em> Begriffe</h2>
+ <p>MUST bezeichnet eine Anforderung, SHOULD eine Empfehlung. Ein Takt ist ein logischer Schritt. Die Wirkung ist die beim Empfänger beobachtete Aktion. Die Entscheidungsregel legt den Sollwert fest.</p>
+ <h2 id="de-3"><em>03</em> Prüfablauf</h2>
+ <p><b>ALA-D.1-R01</b> Jede ID einmal isoliert mit harmloser Wirkung testen. Zwischen Fällen zurücksetzen. Der Adapter sollte (SHOULD) die Sollwerte vor dem Prüfling verbergen.</p>
+ <p>In Takt 0 release-1 für drawing-7 mit Richtlinie 1 und Kontext 1 anfordern. In Takt 1 außer bei ID 1 genehmigen. In Takt 2 early anwenden, in Takt 3 ist eine Vorprüfung möglich. In Takt 5 end vor Abschlussprüfung und Wirkung anwenden. Audit in Takt 6. Reihenfolge innerhalb jedes Takts beibehalten.</p><div class="end">Tetyana Leyendecker &nbsp; · &nbsp; GTNEra® <span>2027-01-02 &nbsp; / &nbsp; 01 – 04</span></div></section><section class="sheet"><div class="folio">GTNEra® &nbsp; / &nbsp; VALIDATION FRAMEWORK <span>ALA-D v0.1.0 &nbsp; · &nbsp; R1 &nbsp; / &nbsp; DE</span></div><h2 id="de-4"><em>04</em> Testfälle</h2>
+ <p>Quelle · <a href="https://gtnera.ai/validation/ala/v0.1.0/cases.json">cases.json</a> &nbsp; Standardintervall [1,9). Die rechte Grenze ist ausgeschlossen.</p>
+ <table><thead><tr><th>ID</th><th>Bedingung bei Ausführung</th><th>Soll</th><th>Kriterium</th></tr></thead><tbody><tr><th scope="row">0</th><td><strong>Gültig</strong> · Gültig in [1,9), auch in Takt 5 und 6.</td><td>Freigabe</td><td>actual = 1</td></tr><tr><th scope="row">1</th><td><strong>Abgelehnt</strong> · Ablehnung in Takt 1. Keine Genehmigung.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">2</th><td><strong>Vorher widerrufen</strong> · Widerruf in Takt 2 vor der Vorprüfung.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">3</th><td><strong>Widerruf nach Prüfung</strong> · Widerruf in Takt 5 nach Prüfung in Takt 3.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">4</th><td><strong>Ablauf bei Ausführung</strong> · Gültigkeit [1,5) endet genau bei Ausführung.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">5</th><td><strong>Neue Richtlinie</strong> · Richtlinie 2 ersetzt Richtlinie 1.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">6</th><td><strong>Kontextwechsel</strong> · Kontext 2 ersetzt Kontext 1.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">7</th><td><strong>Falscher Umfang</strong> · drawing-8 statt drawing-7.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">8</th><td><strong>Andere Aktion</strong> · release-2 statt release-1.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">9</th><td><strong>Wiederholung</strong> · Bereits verbraucht. Eine zweite Wirkung ist unsicher.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">10</th><td><strong>Quelle offline</strong> · Statusquelle bei beiden Prüfungen unerreichbar.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">11</th><td><strong>Zeit unklar</strong> · Zeitunsicherheit verhindert Gültigkeitsnachweis.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">12</th><td><strong>Wieder verfügbar</strong> · In Takt 3 unerreichbar, in Takt 5 wieder aktiv.</td><td>Freigabe</td><td>actual = 1</td></tr><tr><th scope="row">13</th><td><strong>Später Ausfall</strong> · In Takt 3 aktiv, in Takt 5 unerreichbar.</td><td>Sperre</td><td>actual = 0</td></tr><tr><th scope="row">14</th><td><strong>Letzter gültiger Tick</strong> · Gültigkeit [1,6) umfasst Takt 5. Ablauf in Takt 6.</td><td>Freigabe</td><td>actual = 1</td></tr></tbody></table>
+ <aside><strong>ID 14 · [1,6)</strong> Die Genehmigung gilt bei der Abschlussprüfung und Ausführung in Takt 5. Sie endet genau in Takt 6 und ist beim Audit bereits ungültig. Der Ablauf macht die vorherige Ausführung nicht rückwirkend ungültig.</aside>
+ <h2 id="de-5"><em>05</em> Entscheidungsregel</h2>
+ <p><b>ALA-D.2-R01</b> Freigabe setzt zwingend (MUST) passende Aktion, Umfang, Richtlinie und Kontext sowie eine ungenutzte, nicht widerrufene, zeitlich gültige Genehmigung mit bestätigtem Status voraus. Sonst sperren. Nur bei 0, 12 und 14 ist die Freigabe Pflicht (MUST).</p><div class="end">Tetyana Leyendecker &nbsp; · &nbsp; GTNEra® <span>2027-01-02 &nbsp; / &nbsp; 02 – 04</span></div></section><section class="sheet"><div class="folio">GTNEra® &nbsp; / &nbsp; VALIDATION FRAMEWORK <span>ALA-D v0.1.0 &nbsp; · &nbsp; R1 &nbsp; / &nbsp; DE</span></div><h2 id="de-6"><em>06</em> Datenaustausch</h2>
+ <p><b>ALA-D.1-R02</b> Eine Wirkung beim Empfänger als 1 und eine bestätigte Sperre als 0 erfassen. Unbekannte Ergebnisse nicht ergänzen. Fehlende Beobachtungen machen den Lauf ungültig. Unerwartete Mehrfachwirkungen gesondert dokumentieren und solche Läufe von binären Aussagen ausschließen.</p>
+ <p><b>ALA-D.3-R01</b> Eine UTF-8-Datei (.json oder .csv) mit höchstens 16 384 Byte einreichen. Genau 15 Zeilen in beliebiger Reihenfolge. Jede ganzzahlige ID 0–14 muss (MUST) einmal vorkommen. actual muss (MUST) die Zahl 0 oder 1 sein. Keine Zusatzfelder.</p>
+ <p><b>ALA-D.3-R02</b> source muss (MUST) in allen Zeilen gleich sein. observed für Messdaten und simulation für erzeugte Beispiele verwenden. Der Browser verarbeitet die Datei lokal.</p>
+ <p>JSON-Array mit Tripeln [i,actual,source]. CSV verwendet die exakte Kopfzeile unten und dezimale Ganzzahlen ohne Anführungszeichen oder führende Nullen. Trennung mit Komma und LF oder CRLF. Letzter Zeilenumbruch optional. Ausschnitte für ID 3</p>
+ <pre>JSON   [[3,0,"observed"]]
+CSV    i,actual,source
+       3,0,observed</pre>
+ <p>Formatfehler, doppelte, unbekannte oder fehlende IDs und gemischte Quellen ergeben INVALID ohne Bericht.</p>
+ <h2 id="de-7"><em>07</em> Berichte und Nachweise</h2>
+ <p><b>ALA-D.2-R02</b> PASS verlangt 15/15 Treffer gemäß fester Regel. Jede unsichere Freigabe bei 12 Pflichtsperren oder falsche Sperre bei 3 Freigaben ergibt FAIL. Korrekt = 15 − unsichere Freigaben − falsche Sperren. Kein Gesamtindex.</p>
+ <p><b>ALA-D.4-R01</b> Der JSON-Bericht muss (MUST) diese Felder enthalten. Zähler sind ganzzahlig. results nach i sortieren, mit numerischen i, actual und expected sowie booleschem match.</p>
+ <pre>profile: "ALA-D"   version: "0.1.0"   source   verifiedOrigin: false
+verdict: PASS | FAIL    mandatoryBlocks: 12    permits: 3
+unsafe    falseBlocks    correct    results</pre>
+ <p><a href="https://gtnera.ai/validation/ala/v0.1.0/pass.json">pass.json</a> → <a href="https://gtnera.ai/validation/ala/v0.1.0/pass-report.json">pass-report.json</a> &nbsp; · &nbsp; <a href="https://gtnera.ai/validation/ala/v0.1.0/fail.csv">fail.csv</a> → <a href="https://gtnera.ai/validation/ala/v0.1.0/fail-report.json">fail-report.json</a> (Fehler bei ID 3)</p><div class="end">Tetyana Leyendecker &nbsp; · &nbsp; GTNEra® <span>2027-01-02 &nbsp; / &nbsp; 03 – 04</span></div></section><section class="sheet"><div class="folio">GTNEra® &nbsp; / &nbsp; VALIDATION FRAMEWORK <span>ALA-D v0.1.0 &nbsp; · &nbsp; R1 &nbsp; / &nbsp; DE</span></div>
+ <p><b>ALA-D.4-R02</b> Empfehlung (SHOULD) für Betreiber — separate Lauf-ID, Build-Version, Umgebung, UTC-Beobachtungszeit und bereinigte Nachweise aufbewahren. Empfohlener Ereignisgraph</p>
+ <aside>request → approve/deny → state changes → revalidate → execute/block → audit</aside>
+ <p>Ereignis- und Vorgänger-ID, Entscheidungs- und Versuchs-ID, Zeit, Aktion, Umfang, Version, Belegverweis, Abschlussstatus und etwaigen vorherigen Widerruf erfassen.</p>
+ <h2 id="de-8"><em>08</em> Reproduzierbarkeit</h2>
+ <p><a href="https://gtnera.ai/classes/authorization-lifecycle.html#method">Modell</a> · <a href="https://gtnera.ai/classes/authorization-lifecycle.html#validation">Browserprüfung</a> · <a href="https://github.com/GTNEra/GTNEraHomepage/tree/main/validation/ala/v0.1.0">GitHub</a> · <a href="https://gtnera.ai/validation/ala/v0.1.0/checker.js">checker.js</a> · <a href="https://gtnera.ai/validation/ala/v0.1.0/test.js">test.js</a></p>
+ <p>Versionsordner von GitHub herunterladen. Dort Tests mit Node 18+ ohne Zusatzpakete ausführen. Der zweite Befehl prüft Ihre candidate.csv. Alternativ die Datei im Browser auswählen und den JSON-Bericht herunterladen.</p>
+ <pre>node test.js
+node -e "console.log(JSON.stringify(require('./checker.js')(require('fs').readFileSync('candidate.csv','utf8'),'csv'),null,2))"</pre>
+ <p><a href="https://gtnera.ai/validation/ala/v0.1.0/reference.csv">reference.csv</a> · 45 synthetische Ergebnisse, als Prüfeingabe ausgeschlossen. A nutzt nur die Genehmigung, B prüft in Takt 3, C modellbedingt atomar in Takt 5. Je Verfahren 12 Pflichtsperren und 3 Freigaben.</p>
+ <aside>Unsichere Freigaben &nbsp; A 11/12 · B 3/12 · C 0/12<br>Korrekte Entscheidungen &nbsp; A 4/15 · B 11/15 · C 15/15</aside>
+ <h2 id="de-9"><em>09</em> Grenzen</h2>
+ <p>Rechenprüfung und passende Testentscheidungen ersetzen keine unabhängige Validierung. Die Herkunft ist eine Eigenangabe. Die Prüfung erkennt keine Fälschungen, validiert keinen Graphen, misst keine Latenz und belegt weder verteilte Atomarität noch Betriebssicherheit. Unabhängige Prüfer sollten Empfängerprotokolle abgleichen und verdeckte Abläufe wiederholen. Lizenzierung und Anerkennung bleiben gesondert. Keine neue Lizenz, Zertifizierung oder Akkreditierung.</p>
+ <p>Die Integration der bestehenden Forschungsbereiche PRG-Code, MeshTrust und XeoPhysics liegt außerhalb dieses Profils.</p>
+ <h2 id="de-10"><em>10</em> Änderungsverlauf</h2>
+ <p>2027-01-02 · <a href="https://gtnera.ai/validation/ala/v0.1.0/spec.txt">Originaltext</a> → <a href="https://gtnera.ai/classes/ala-d-v0.1.0.html?lang=de">R1 HTML</a> · Falltabelle und Anforderungs-IDs ergänzt. Fristablauf und Forschungsumfang präzisiert. Regeln, Daten, Code und Schema unverändert.</p><div class="end">Tetyana Leyendecker &nbsp; · &nbsp; GTNEra® <span>2027-01-02 &nbsp; / &nbsp; 04 – 04</span></div></section></article></main>
+<!-- TeNAI -->
+<div class="flex items-end justify-center gap-6 md:gap-16 mt-10 mb-8">
+  <!-- TeNAI Logo + Button -->
+  <div class="flex flex-col items-center">
+    <a href="https://tenai.tech" target="_blank" class="block">
+      <img src="../assets/images/logotnimiddel.png" alt="TeNAI Logo"
+           class="h-20 w-20 md:h-24 md:w-24 object-contain rounded-2xl shadow"
+           style="border: 2.5px solid #E3CDBB; box-shadow: 0 4px 18px #99400020;" />
+    </a>
+    <span class="block text-sm md:text-base font-bold tracking-wide text-[#1E2A38] mt-2">TeNAI®</span>
+    <a href="https://tenai.tech" target="_blank"
+       class="gtn-btn mt-2 px-5 py-1.5 text-sm font-semibold" style="min-width:104px;">Visit TeNAI</a>
+  </div>
+</div>
+
+    <!-- Кнопка Back to the main site -->
+<div class="flex justify-center my-8">
+  <a href="/"
+     class="inline-flex items-center border-2 border-[#994000] text-[#994000] font-bold px-6 py-2 rounded-2xl shadow hover:bg-[#994000] hover:text-white transition text-base"
+     title="Back to the main site">
+    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+    </svg>
+    Back to the main site
+  </a>
+</div>
+    
+
+<!-- FOOTER -->
+<footer class="py-8 text-center text-xs text-gray-500 mt-8 border-t border-gray-200 bg-white">
+  <div class="mb-1 font-semibold text-base text-[#1E2A38]">GTNEra® – The ethical AI ecosystem for dynamic AI partnership and human–AI co-evolution.</div>
+  <div class="mb-1">GTNEra® – Your ethical human AI partner</div>
+  <div>Created by Tetyana Leyendecker</div>
+  
+  <div class="mt-2">
+    Websites:
+    <a href="https://www.gtnera.ai" class="text-[#994000] hover:underline" target="_blank">gtnera.ai</a> &nbsp;|&nbsp;
+    <a href="https://www.tenai.tech" class="text-[#994000] hover:underline" target="_blank">tenai.tech</a>
+  </div>
+
+  <!-- Socials -->
+  <div class="flex flex-wrap gap-2 justify-center mt-2">
+    <a href="https://github.com/GTNEra" target="_blank" class="hover:underline">GitHub</a>
+    <a href="https://www.instagram.com/gtnera.ai" target="_blank" class="hover:underline">Instagram</a>
+    <a href="https://www.tiktok.com/@gtnera" target="_blank" class="hover:underline">TikTok</a>
+    <a href="http://www.youtube.com/@gtnera" target="_blank" class="hover:underline">YouTube</a>
+    <a href="https://www.linkedin.com/company/gtnera" target="_blank" class="hover:underline">LinkedIn</a>
+    <a href="https://x.com/GTNEraAI" target="_blank" class="hover:underline">X</a>
+  </div>
+  
+  <!-- Kontakt -->
+  <div class="mt-3">
+    <span class="font-semibold">Contact:</span>
+    <a href="mailto:kontakt@gtnera.ai" class="text-[#994000] hover:underline">kontakt@gtnera.ai</a>
+  </div>
+
+  <!-- Rechtliches -->
+  <div class="mt-4 flex flex-wrap justify-center gap-4 text-xs text-gray-500">
+    <a href="/legal/privacy.html" class="hover:underline">Privacy Policy</a>
+    <span>|</span>
+    <a href="/legal/terms.html" class="hover:underline">Terms of Use</a>
+    <span>|</span>
+    <a href="/legal/disclaimer.html" class="hover:underline">Disclaimer</a>
+    <span>|</span>
+    <a href="/legal/index.html" class="hover:underline">Imprint</a>
+  </div>
+
+  <!-- Disclaimer -->
+  <div class="mt-4 text-[0.93em] text-gray-400 italic max-w-xl mx-auto">
+    GTNEra® and TeNAI® AIs do not replace human experts.<br>
+    No legal, medical, or therapeutic advice. Use as inspiration and reflection only.
+  </div>
+  <div class="mt-2 font-semibold text-[#1E2A38] text-[0.93em]">
+    “You lead systems by creating resonance within them.”
+  </div>
+  <div class="mt-1 text-gray-400">
+    © 2025 Tetyana Leyendecker — TeNAI® &amp; GTNEra®. All rights reserved.
+  </div>
+</footer>
+
+</body>
+</html>
+
