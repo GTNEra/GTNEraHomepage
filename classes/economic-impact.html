@@ -155,20 +155,36 @@ html:lang(de) .i5en,html:not(:lang(de)) .i5de{display:none!important}
 .i5 td,.i5 th{padding:7px;border:1px solid #dde5ef;text-align:right;font-variant-numeric:tabular-nums}
 .i5 th:first-child{text-align:left}.i5 th{background:#edf4fb;color:#183958}
 </style><style>
-.research-page .calculator-intro .action {
-  display:block;
-  box-sizing:border-box;
-  width:fit-content;
-  max-width:100%;
-  margin:.75rem auto 0;
-  line-height:1.45;
-  text-wrap:balance;
-}
-.research-page .calculator-intro nav {margin:1.5rem 0}
-@media (max-width:600px) {
-  .research-page .calculator-intro .action {width:100%}
-  .research-page .calculator-intro nav {flex-direction:column;gap:.5rem}
-  .research-page .calculator-intro nav a {display:block;padding:.35rem 0}
+/* Mobile only: links must remain single, rectangular touch targets even when their labels wrap. */
+@media (max-width:640px) {
+  .research-page .calculator-intro .action {
+    display:block;
+    box-sizing:border-box;
+    width:100%;
+    max-width:100%;
+    min-height:44px;
+    margin:.85rem auto 0;
+    padding:.75rem 1rem;
+    line-height:1.4;
+    white-space:normal;
+    overflow-wrap:anywhere;
+    text-align:center;
+    text-wrap:balance;
+  }
+  .research-page .calculator-intro nav {
+    flex-direction:column;
+    align-items:stretch;
+    gap:.3rem;
+    margin:1.25rem 0;
+  }
+  .research-page .calculator-intro nav a {
+    display:block;
+    box-sizing:border-box;
+    min-height:44px;
+    padding:.6rem .25rem;
+    line-height:1.4;
+    overflow-wrap:anywhere;
+  }
   .research-page .calculator-intro {padding-bottom:2.75rem}
 }
 </style>
