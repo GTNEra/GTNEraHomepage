@@ -5,14 +5,14 @@
 .gtn-strategy .gtn-strategy-de{display:none}
 html:lang(de) .gtn-strategy .gtn-strategy-en{display:none}
 html:lang(de) .gtn-strategy .gtn-strategy-de{display:inline}
-.gtn-tone-blue{--accent:#305d8c;--tint:#eaf1f8}
-.gtn-tone-green{--accent:#416b56;--tint:#edf4ee}
-.gtn-tone-purple{--accent:#71548c;--tint:#f3eef7}
+.gtn-tone-blue{--accent:#1e3651;--tint:#eef2f6}
+.gtn-tone-green{--accent:#416b56;--tint:#f0f4f1}
+.gtn-tone-purple{--accent:#705879;--tint:#f5f1f6}
 .gtn-tone-orange{--accent:#994000;--tint:#fbf0e8}
 .gtn-intelligence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
 .gtn-intelligence-item{position:relative;display:flex;align-items:flex-start;gap:.8rem;min-width:0;padding:1rem .95rem;background:var(--tint);border:1px solid #dfe4ec;border-radius:1rem;color:#1e3651;text-decoration:none;transition:border-color .15s,box-shadow .15s}
 .gtn-intelligence-item:hover{border-color:var(--accent);box-shadow:0 5px 16px #16355212}
-.gtn-strategy-icon{display:inline-grid;place-items:center;flex:none;width:2.65rem;height:2.65rem;border-radius:.85rem;color:var(--accent);background:#ffffffb8}
+.gtn-strategy-icon{display:inline-grid;place-items:center;flex:none;width:2.65rem;height:2.65rem;border-radius:.85rem;color:#fff;background:var(--accent)}
 .gtn-strategy-icon svg{width:1.65rem;height:1.65rem}
 .gtn-intelligence-copy{display:block;min-width:0;padding:.1rem 1rem .1rem 0}
 .gtn-intelligence-copy strong{display:block;font-size:1.03rem;line-height:1.3;color:var(--accent);font-weight:700;overflow-wrap:anywhere}
@@ -35,11 +35,11 @@ html:lang(de) .gtn-strategy .gtn-strategy-de{display:inline}
 .gtn-method-step p,.research-page .gtn-method-step p{font-size:.83rem;line-height:1.55;text-align:left;color:#465970;padding:.1rem .65rem .8rem;margin:0}
 .gtn-method-caption,.research-page .gtn-method-caption{text-align:center;font-size:.9rem;line-height:1.5;color:#536274;margin:.85rem 0 0}
 .gtn-detail-expander{margin-top:1rem;border-top:1px solid #e3e7ed;padding-top:.7rem}
-.gtn-detail-expander>summary{cursor:pointer;list-style:none;font-weight:600;font-size:.9rem;color:#305d8c;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.gtn-detail-expander>summary{cursor:pointer;list-style:none;font-weight:600;font-size:.9rem;color:#1e3651;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:.5rem}
 .gtn-detail-expander>summary::after{content:"+";flex:none;font-size:1.1rem}
 .gtn-detail-expander[open]>summary::after{content:"−"}
 .gtn-detail-expander .method,.gtn-detail-expander .evaluate{margin-top:1rem}
-.gtn-strategy :focus-visible{outline:3px solid #305d8c;outline-offset:3px}
+.gtn-strategy :focus-visible{outline:3px solid #1e3651;outline-offset:3px}
 @media(max-width:760px){.gtn-method-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.gtn-method-step:not(:last-child)::after{content:none}}
 @media(max-width:540px){.gtn-intelligence-item{flex-direction:column;gap:.55rem;padding:.8rem}.gtn-intelligence-copy{padding:0}.gtn-intelligence-copy strong{font-size:.95rem;overflow-wrap:normal;word-break:normal}.gtn-intelligence-desc{font-size:.84rem}.gtn-intelligence-arrow{top:.9rem;right:.7rem}.gtn-strategy-icon{width:2.4rem;height:2.4rem}.gtn-intelligence-grid{gap:.65rem}}
 @media(max-width:350px){.gtn-intelligence-grid{grid-template-columns:1fr}}
@@ -48,9 +48,13 @@ html:lang(de) .gtn-strategy .gtn-strategy-de{display:inline}
 /* Close the methodology cycle without implying an experimentally validated causal model. */
 .gtn-strategy .gtn-strategy-subtitle,.research-page .gtn-strategy .gtn-strategy-subtitle{margin:-.55rem 0 1rem;color:#536274;font-size:.95rem;line-height:1.45}
 .gtn-methodology .gtn-strategy-subtitle{text-align:center}
-.gtn-cycle-return{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:2.35rem;margin:.5rem 0 .1rem;color:#71548c}
-.gtn-cycle-track{position:absolute;left:calc((100% - 3.9rem)/8);right:calc((100% - 3.9rem)/8);top:.35rem;bottom:.6rem;border:1.5px solid #9a8ab0;border-top:0;border-radius:0 0 .75rem .75rem}
-.gtn-cycle-track::before{content:"";position:absolute;left:-4.6px;top:-2px;width:.48rem;height:.48rem;border-top:1.5px solid #9a8ab0;border-left:1.5px solid #9a8ab0;transform:rotate(45deg)}
+.gtn-cycle-return{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:2.35rem;margin:.5rem 0 .1rem;color:#705879}
+.gtn-cycle-track{position:absolute;left:calc((100% - 3.9rem)/8);right:calc((100% - 3.9rem)/8);top:.35rem;bottom:.6rem;border:1.5px solid #8e7798;border-top:0;border-radius:0 0 .75rem .75rem}
+.gtn-cycle-track::before{content:"";position:absolute;left:-4.6px;top:-2px;width:.48rem;height:.48rem;border-top:1.5px solid #8e7798;border-left:1.5px solid #8e7798;transform:rotate(45deg)}
 .gtn-cycle-label{position:relative;display:inline-flex;align-items:center;gap:.45rem;background:#fff;padding:.1rem .7rem;font-size:.84rem;font-weight:600;line-height:1.4;text-align:center;border-radius:1rem}
-.gtn-cycle-icon{font-size:1.15rem;line-height:1;color:#71548c}
-@media(max-width:760px){.gtn-cycle-track{display:none}.gtn-cycle-return{min-height:0;margin:.9rem 0 .4rem}.gtn-cycle-label{background:#f3eef7;padding:.45rem .7rem}}
+.gtn-cycle-icon{font-size:1.15rem;line-height:1;color:#705879}
+@media(max-width:760px){.gtn-cycle-track{display:none}.gtn-cycle-return{min-height:0;margin:.9rem 0 .4rem}.gtn-cycle-label{background:#f5f1f6;padding:.45rem .7rem}}
+
+/* Stronger brand accents, restrained light surfaces. */
+.gtn-intelligence-item,.gtn-method-step{border-color:color-mix(in srgb,var(--accent) 23%,#fff)}
+.gtn-strategy-icon svg{stroke-width:1.8}
