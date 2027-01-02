@@ -655,6 +655,12 @@ html:lang(de) .i5en,html:not(:lang(de)) .i5de{display:none!important}
 </details>
 </details>
 </section>
+<section class="research-card library-collection" id="authorization-lifecycle">
+<h2>Authorization Lifecycle Assessment</h2>
+<p>Trust Intelligence · <span translate="no" class="i5en">Synthetic simulation</span><span translate="no" class="i5de">Synthetische Simulation</span> · v0.1</p>
+<p><span translate="no" class="i5en">What happens between approval and execution? Of 12 actions that must be blocked, approval alone releases 11. An earlier recheck releases 3. A check at the point of execution releases 0 by construction. Three further scenarios require release. These 45 outcomes describe a model, not operational safety.</span><span translate="no" class="i5de">Was geschieht zwischen Genehmigung und Ausführung? Von 12 zu sperrenden Aktionen lässt die ursprüngliche Genehmigung allein 11 zu, eine frühere Nachprüfung 3 und die atomare Prüfung konstruktionsbedingt 0. Drei weitere Fälle erfordern eine Freigabe. Die 45 Ergebnisse belegen keine Sicherheit im Betrieb.</span></p>
+<div class="actions"><a class="action" href="authorization-lifecycle.html#model"><span translate="no" class="i5en">Run the simulation</span><span translate="no" class="i5de">Simulation starten</span></a><a href="authorization-lifecycle.html#method"><span translate="no" class="i5en">Method, data and tests</span><span translate="no" class="i5de">Methode, Daten und Tests</span></a><a href="research-lab.html#authorization-lifecycle">Research Lab</a></div>
+</section>
 </main>
 <!-- TeNAI -->
 <div class="flex items-end justify-center gap-6 md:gap-16 mt-10 mb-8">
@@ -752,10 +758,12 @@ function add(type,title,href,keywords=''){
   if(type==='Model scenarios'||type==='External evidence'||/workflow|assessment|sharedcapacity|scheduling|humanintheloop|taskef|collaboration/.test(topic))directions.add('process');
   if(/xeophysics|triundr|tetyanamode|resonance|resilience|sharedcapacity|learning|symbiosis|language|copilot|b00[23468]|accessisnotenough/.test(topic))directions.add('development');
   if(/gdpr|sovereignty|prg|meshtrust|ethical|alignment|ideakey/.test(topic))directions.add('trust');
+  if(href==='#authorization-lifecycle')directions.add('trust');
   if(!directions.size)directions.add('development');
   const aliases=directions.has('development')?'Entwicklung Lernen ':'';
   items.push({type,title,href,directions,words:normal(title+' '+type+' '+keywords+' '+[...directions].join(' ')+' '+aliases+(directions.has('trust')?'Vertrauen ':'')+(/xeophysics/.test(topic)?'XeoPhysics ':''))});
 }
+add('Model scenarios','Authorization Lifecycle Assessment','#authorization-lifecycle','Trust Intelligence ALA Widerruf Berechtigung revocation audit authorization Freigabe');
 document.querySelectorAll('#agentic-marketing, #project-intelligence, #industrial-cases details[id]').forEach(d=>add('Model scenarios',d.querySelector('summary').textContent,'#'+d.id,d.dataset.tags+' '+d.textContent));
 for(const [title,key,words] of [
  ['Marketing Intelligence Assessment','marketing','Kampagnen KI-Marketing Leadgenerierung Wirtschaftlichkeit Prozessoptimierung Arbeitsaufwand'],
